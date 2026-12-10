@@ -1,6 +1,11 @@
 {
   "id": "2026-12-cross",
   "active": true,
+  "activeByApp": {
+    "com.gua091016.pipecuttingcalculator": true,
+    "com.gua091016.dummy": true,
+    "com.gua091016.boilermaker": true
+  },
   "until": "2027-03-31",
   "minUses": 3,
   "minAgeHours": 24,
@@ -17,13 +22,16 @@
     "id": { "title": "Alat lain untuk di lapangan", "body": "Kalkulator lapangan dari pengembang yang sama, untuk pipe fitter dan fabricator.", "close": "Tutup" },
     "vi": { "title": "Thêm công cụ cho công trường", "body": "Ứng dụng tính toán hiện trường của cùng nhà phát triển, dành cho thợ ống và thợ gò hàn.", "close": "Đóng" },
     "ru": { "title": "Другие инструменты для работы", "body": "Калькуляторы от того же разработчика — для трубопроводчиков и котельщиков.", "close": "Закрыть" },
-    "tr": { "title": "Sahada işinize yarayacak diğer araçlar", "body": "Aynı geliştiriciden borucular ve kazancılar için saha hesaplayıcıları.", "close": "Kapat" }
+    "tr": { "title": "Sahada işinize yarayacak diğer araçlar", "body": "Aynı geliştiriciden borucular ve kazancılar için saha hesaplayıcıları.", "close": "Kapat" },
+    "it": { "title": "Altri strumenti per il cantiere", "body": "Calcolatori da cantiere dello stesso sviluppatore, per tubisti e carpentieri.", "close": "Chiudi" },
+    "pl": { "title": "Więcej narzędzi na budowę", "body": "Kalkulatory od tego samego twórcy dla monterów rurociągów i ślusarzy.", "close": "Zamknij" },
+    "ro": { "title": "Mai multe unelte pentru șantier", "body": "Calculatoare de șantier de la același dezvoltator, pentru instalatori de țevi și lăcătuși.", "close": "Închide" }
   },
   "apps": [
     {
       "key": "iso",
       "package": "com.gua091016.pipecuttingcalculator",
-      "langs": ["ko", "en", "ja", "zh", "es", "pt", "de", "fr", "hi", "id", "vi", "ru", "tr"],
+      "langs": ["ko", "en", "ja", "zh", "es", "pt", "de", "fr", "hi", "id", "vi", "ru", "tr", "it", "pl", "ro"],
       "icon": "https://gua091016.github.io/promo/iso.png",
       "name": { "ko": "현장배관 ISO 계산기", "en": "Pipe Fitter Calc: ISO & Offset" },
       "sub": {
@@ -39,7 +47,10 @@
         "id": "Sketsa ISO pipa, panjang potong, offset",
         "vi": "Phác thảo ISO đường ống, chiều dài cắt, offset",
         "ru": "ISO-эскиз трубопровода, длины резки, смещения",
-        "tr": "Boru ISO çizimi, kesim boyları, ofsetler"
+        "tr": "Boru ISO çizimi, kesim boyları, ofsetler",
+        "it": "Schizzo ISO tubazioni, lunghezze di taglio, offset",
+        "pl": "Szkic ISO rurociągu, długości cięcia, offsety",
+        "ro": "Schiță ISO conducte, lungimi de tăiere, offseturi"
       }
     },
     {
