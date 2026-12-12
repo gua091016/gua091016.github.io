@@ -122,32 +122,33 @@
 <main class="wrap">
   <article class="policy active" data-lang-panel="ko">
     <h1>개인정보처리방침</h1>
-    <p class="meta">Dummy Support Calculator | 최종 업데이트: 2026-10-28</p>
+    <p class="meta">Dummy Support Calculator | 최종 업데이트: 2026-12-12</p>
 
     <p class="summary"><strong>요약:</strong> Dummy Support Calculator는 이름, 이메일, 전화번호, 위치 같은 직접 식별 정보를 자체 수집하지 않습니다. 계산과 PDF 생성은 사용자의 기기에서 처리됩니다. <strong>이 앱에는 광고가 없으며, 광고 ID를 수집하거나 사용하지 않습니다.</strong> 유료 기능은 Google Play 인앱 결제로 제공되며, 결제 정보는 Google Play가 처리합니다.</p>
 
     <h2>1. 수집하는 정보</h2>
     <p>앱은 사용자의 이름, 이메일 주소, 전화번호, 정확한 위치 정보 등 개인을 직접 식별하는 정보를 자체적으로 수집하지 않습니다.</p>
     <p>사용자가 입력한 배관 규격, 치수, 각도, 설정값은 계산과 작업 편의를 위해 기기 내 저장소에 보관될 수 있으며, 앱 자체 서버로 전송되지 않습니다.</p>
+    <p><strong>무료 체험 기록 (Cloud Firestore, 버전 1.7.5부터)</strong>: 3일 무료 체험을 기기당 한 번만 주기 위해, 기기 식별자(Android ID)를 앱 이름과 함께 단방향 암호화(SHA-256)한 값과 체험을 시작한 시각, 앱 구분값, 기록 시각을 Google Firebase 에 저장합니다. 원래의 기기 식별자는 보내지 않으며, 체험 남용 방지에만 씁니다.</p>
 
     <h2>2. 데이터 처리 방식</h2>
     <ul>
       <li>새들 컷 계산, 전개선 계산, PDF 생성은 사용자의 기기에서 처리됩니다.</li>
       <li>핵심 계산 기능은 인터넷 연결 없이도 동작할 수 있습니다.</li>
-      <li>네트워크 연결은 인앱 결제·구매 복원, Play 인앱 업데이트 확인, 오류 진단 정보 전송에만 사용됩니다.</li>
+      <li>네트워크 연결은 인앱 결제·구매 복원, Play 인앱 업데이트 확인, 무료 체험 기록 확인, 사용 통계·오류 진단 정보 전송, 앱 소식 확인에만 사용됩니다.</li>
     </ul>
 
     <h2>3. 데이터 공유</h2>
     <p>사용자가 공유 기능을 사용해 생성된 PDF 또는 이미지를 다른 앱으로 내보내는 경우, 이는 사용자의 명시적인 조작에 따라 이루어집니다. 앱은 해당 파일을 별도 서버에 저장하지 않습니다.</p>
-    <p>진단 정보는 아래 5항에 따라 Google(Firebase)에 전송될 수 있습니다.</p>
+    <p>무료 체험 기록(1항)과 사용 통계·진단 정보(5항)는 Google(Firebase)에 전송되어 처리됩니다. 판매하거나 광고에 쓰지 않습니다.</p>
 
     <h2>4. 광고 및 인앱 결제</h2>
     <p><strong>이 앱은 광고를 표시하지 않습니다.</strong> 광고 SDK를 포함하지 않으며, 광고 ID(AAID)를 수집·사용·공유하지 않습니다.</p>
-    <p>무료로는 일주일에 5회까지 계산 기능을 사용할 수 있고, 횟수는 매주 월요일 0시(기기 기준)에 다시 채워집니다. 횟수 제한 없이 사용하려면 앱 내에서 Pro 월 구독을 할 수 있습니다. 구독은 매월 자동 갱신되며 Google Play에서 언제든 해지할 수 있습니다. 이전에 1회 구매(Pro)를 한 사용자는 계속 제한 없이 사용할 수 있습니다.</p>
+    <p>버전 1.7.5부터 처음 3일은 모든 기능을 무료로 체험할 수 있고, 그 뒤에는 무료로 일주일에 3회까지(이전 버전은 5회) 계산 기능을 사용할 수 있습니다. 횟수는 매주 월요일 0시(기기 기준)에 다시 채워집니다. 횟수 제한 없이 사용하려면 앱 내에서 Pro 월 구독을 할 수 있습니다. 구독은 매월 자동 갱신되며 Google Play에서 언제든 해지할 수 있습니다. 이전에 1회 구매(Pro)를 한 사용자는 계속 제한 없이 사용할 수 있습니다.</p>
     <ul>
       <li>결제 처리와 구매 내역 관리는 Google Play가 담당합니다. 앱은 카드번호 등 결제 수단 정보를 수집하거나 저장하지 않습니다.</li>
       <li>앱은 기기 내에 <em>구매·구독 여부(참/거짓)</em>만 저장해 오프라인에서도 권한을 유지합니다.</li>
-      <li>사용 횟수는 기기 내에만 저장되며 외부로 전송되지 않습니다.</li>
+      <li>주간 무료 사용 횟수는 기기 내에만 저장됩니다.</li>
       <li>Google Play 결제 관련 안내: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
     </ul>
 
@@ -163,6 +164,7 @@
 
     <h2>7. 보관 및 삭제</h2>
     <p>기기 내에 저장된 입력값과 설정값은 앱을 삭제하거나 기기 설정에서 앱 데이터를 지우면 삭제됩니다.</p>
+    <p>무료 체험 기록은 다시 설치했을 때 체험이 반복되지 않도록 앱을 지워도 남습니다.</p>
 
     <h2>8. 정책 변경</h2>
     <p>본 방침은 필요한 경우 변경될 수 있습니다. 변경 사항은 이 페이지에 게시되며, 상단의 최종 업데이트 날짜가 함께 갱신됩니다.</p>
@@ -174,32 +176,33 @@
 
   <article class="policy" data-lang-panel="en">
     <h1>Privacy Policy</h1>
-    <p class="meta">Dummy Support Calculator | Last updated: 2026-10-28</p>
+    <p class="meta">Dummy Support Calculator | Last updated: 2026-12-12</p>
 
     <p class="summary"><strong>Summary:</strong> Dummy Support Calculator itself does not collect direct identifiers such as your name, email address, phone number, or location. Calculations and PDF generation are processed on your device. <strong>This app contains no ads and does not collect or use an advertising ID.</strong> Paid features are offered through Google Play in-app purchases, and payment details are handled by Google Play.</p>
 
     <h2>1. Information We Collect</h2>
     <p>The app itself does not collect personally identifiable information such as name, email address, phone number, or precise location.</p>
     <p>Pipe sizes, dimensions, angles, and settings entered by the user may be stored in local device storage for calculation and convenience. These values are not sent to an app-owned server.</p>
+    <p><strong>Free-trial record (Cloud Firestore, from version 1.7.5)</strong>: to give the 3-day free trial only once per device, we store in Google Firebase a one-way hash (SHA-256) of the device identifier (Android ID) combined with the app name, the time the trial started, an app label, and the time the record was made. The original identifier is never sent, and the record is used only to prevent trial abuse.</p>
 
     <h2>2. How Data Is Processed</h2>
     <ul>
       <li>Saddle-cut calculations, development calculations, and PDF generation are processed on your device.</li>
       <li>Core calculation features can work without an internet connection.</li>
-      <li>A network connection is used only for in-app purchases and restores, Play in-app update checks, and sending diagnostic reports.</li>
+      <li>A network connection is used only for in-app purchases and restores, Play in-app update checks, checking the free-trial record, sending usage statistics and diagnostic reports, and checking for app announcements.</li>
     </ul>
 
     <h2>3. Data Sharing</h2>
     <p>When you use the share feature to export a generated PDF or image to another app, that action is initiated by you. The app does not store those files on a separate server.</p>
-    <p>Diagnostic information may be sent to Google (Firebase) as described in Section 5.</p>
+    <p>The free-trial record (Section 1) and usage statistics and diagnostics (Section 5) are sent to and processed by Google (Firebase). They are never sold or used for advertising.</p>
 
     <h2>4. Advertising and In-App Purchases</h2>
     <p><strong>This app does not display ads.</strong> It contains no advertising SDK and does not collect, use, or share an advertising ID (AAID).</p>
-    <p>The free plan allows up to 5 calculation runs per week, and the allowance refills every Monday at local midnight. A monthly Pro subscription removes the limit; it renews automatically and can be cancelled anytime in Google Play. Users who bought the earlier one-time Pro unlock keep unlimited use.</p>
+    <p>From version 1.7.5, all features are free to try for the first 3 days. After that, the free plan allows up to 3 calculation runs per week (5 in earlier versions), and the allowance refills every Monday at local midnight. A monthly Pro subscription removes the limit; it renews automatically and can be cancelled anytime in Google Play. Users who bought the earlier one-time Pro unlock keep unlimited use.</p>
     <ul>
       <li>Payment processing and purchase records are handled by Google Play. The app does not collect or store payment method details such as card numbers.</li>
       <li>The app stores only <em>purchased / subscribed</em> flags on your device so entitlement works offline.</li>
-      <li>Usage counts are stored on your device only and are not transmitted anywhere.</li>
+      <li>The weekly free-use count is stored on your device only.</li>
       <li>Google Play privacy information: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
     </ul>
 
@@ -215,6 +218,7 @@
 
     <h2>7. Retention and Deletion</h2>
     <p>Values and settings stored on the device can be deleted by uninstalling the app or clearing the app data in your device settings.</p>
+    <p>The free-trial record remains after uninstalling so the trial does not repeat on reinstall.</p>
 
     <h2>8. Changes to This Policy</h2>
     <p>This policy may be updated when needed. Changes will be posted on this page, and the last updated date above will be revised.</p>
