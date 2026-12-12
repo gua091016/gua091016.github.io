@@ -21,7 +21,7 @@
 <p class="meta"><strong>App:</strong> Pipe ISO Calculator (현장 배관 ISO 계산기)<br>
 <strong>Developer:</strong> Koreafitter<br>
 <strong>Contact:</strong> <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a><br>
-<strong>Last updated:</strong> 28 October 2026</p>
+<strong>Last updated:</strong> 13 December 2026</p>
 <p>This policy covers the Android app and its introduction website. No separate app account is required.
 We do not ask for your name or email to use the calculator. Technical data is processed by the Google services described below;
 if you contact us, we also receive the information you choose to send.</p>
@@ -33,6 +33,12 @@ a developer-hosted sketch storage or automatic sketch-upload service. Operating-
 services may copy app data according to your device and account settings.</p>
 <p>Clearing app storage or uninstalling can remove local data. Exported or shared files, files saved outside app storage,
 and operating-system backups must be managed separately. Clearing app data or uninstalling does not cancel a Google Play subscription.</p>
+<p><strong>Free-trial record (Cloud Firestore, from version 1.4.7):</strong> to give the 3-day free trial only once per device,
+we store in Google Firebase a one-way hash (SHA-256) of the device identifier (Android ID) combined with the app name,
+the time the trial started, an app label and the time the record was made. The original identifier is never sent,
+and the record is used only to prevent trial abuse. It remains after the app is uninstalled so that the trial is not repeated;
+contact us at the address above to request deletion. Firebase App Check (Google Play Integrity) may be used to confirm that
+requests for this record come from the genuine app.</p>
 
 <h2>2. Advertising</h2>
 <p><strong>The current app does not display ads and does not include an advertising SDK.</strong>
@@ -55,10 +61,10 @@ See <a href="https://firebase.google.com/support/privacy">Firebase privacy infor
 <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> for details.</p>
 
 <h2>4. Google Play purchases and subscriptions</h2>
-<p>Elbow miter calculations include five free uses per week. All 2D offset shapes share a separate allowance of
-five calculations per week. PDF and DXF exports share another allowance of five exports per week.
-Allowances reset every Monday at 00:00 in the device’s local time, with no rollover. Creating/editing sketches,
-browsing menus and looking up fitting dimensions do not use an allowance. Free and Pro PDF exports have no watermark.</p>
+<p>From version 1.4.7, all features are unlimited for the first 3 days (once per device). After that, elbow miter calculations,
+2D offset calculations and PDF/DXF exports share one allowance of five free uses per week (earlier versions: five per feature).
+Drawings already saved can still be opened after the trial. The allowance resets every Monday at 00:00 in the device’s local time, with no rollover. Creating/editing sketches,
+browsing menus and looking up fitting dimensions do not use the allowance. Free and Pro PDF exports have no watermark.</p>
 <p>New Pro purchases are monthly or yearly auto-renewing subscriptions, providing unlimited elbow miter calculations,
 2D offset calculations and PDF/DXF exports. The local price and billing period appear in Google Play before purchase.
 Cancel through Google Play; access remains through the paid period. Existing lifetime owners retain Pro without additional payment
@@ -102,7 +108,7 @@ We update this page and its date when the policy changes. Contact us if you beli
 <p class="meta"><strong>앱:</strong> 현장 배관 ISO 계산기<br>
 <strong>개발자:</strong> 코리아피터<br>
 <strong>문의:</strong> <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a><br>
-<strong>최종 업데이트:</strong> 2026년 10월 28일</p>
+<strong>최종 업데이트:</strong> 2026년 12월 13일</p>
 <p>본 방침은 Android 앱과 앱 소개 홈페이지에 적용됩니다. 별도 앱 계정 가입은 필요 없으며,
 계산기 이용을 위해 이름이나 이메일을 입력받지 않습니다. 다만 아래 Google 서비스가 기술 정보를 처리하고,
 이용자가 문의를 보내면 직접 제공한 정보도 처리합니다.</p>
@@ -113,6 +119,11 @@ We update this page and its date when the policy changes. Contact us if you beli
 운영체제의 백업·기기 이전 기능을 사용하는 경우 기기와 계정 설정에 따라 앱 데이터가 복사될 수 있습니다.</p>
 <p>앱 데이터 삭제나 앱 제거 시 기기 내 자료가 삭제될 수 있습니다. 내보내거나 공유한 파일, 앱 저장공간 밖에 저장한 파일과
 운영체제 백업은 별도로 관리해야 합니다. 앱 데이터 삭제나 앱 제거만으로 Google Play 구독이 해지되지는 않습니다.</p>
+<p><strong>무료 체험 기록(Cloud Firestore, 버전 1.4.7부터):</strong> 3일 무료 체험을 기기당 한 번만 드리기 위해,
+기기 식별자(Android ID)를 앱 이름과 함께 단방향 암호화(SHA-256)한 값과 체험을 시작한 시각, 앱 구분값, 기록 시각을
+Google Firebase에 저장합니다. 원래의 기기 식별자는 보내지 않으며 체험 남용 방지에만 씁니다.
+다시 설치해도 체험이 반복되지 않도록 앱을 지워도 남으며, 삭제를 원하시면 위 이메일로 문의해 주세요.
+이 기록 요청이 정상 앱에서 온 것인지 확인하기 위해 Firebase App Check(Google Play Integrity)를 사용할 수 있습니다.</p>
 
 <h2>2. 광고</h2>
 <p><strong>현재 앱은 광고를 표시하지 않으며 광고 SDK를 포함하지 않습니다.</strong>
@@ -135,8 +146,8 @@ Firebase의 현행 안내상 Crashlytics 오류 추적과 관련 식별자는 90
 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 확인하세요.</p>
 
 <h2>4. Google Play 결제와 구독</h2>
-<p>무료 이용 한도는 엘보 마이타 계산 주 5회, 2D 옵셋 전체 형상 합산 주 5회,
-PDF·DXF 내보내기 합산 주 5회입니다. 세 한도는 각각 별도로 적용됩니다.
+<p>버전 1.4.7부터 처음 3일은 모든 기능을 제한 없이 쓸 수 있습니다(기기당 한 번). 그 뒤에는 엘보 마이타 계산, 2D 옵셋 계산과
+PDF·DXF 내보내기를 모두 합쳐 주 5회 무료입니다(이전 버전은 기능별 주 5회). 저장해 둔 도면은 체험이 끝나도 열 수 있습니다.
 기기 현지 시간 기준 매주 월요일 00:00에 초기화되며 남은 횟수는 이월되지 않습니다.
 스케치 작성·편집, 메뉴 열람과 피팅 치수표 조회는 횟수를 차감하지 않습니다. 무료·Pro 모두 PDF 워터마크가 없습니다.</p>
 <p>신규 Pro 구매는 자동 갱신되는 월간·연간 구독이며 엘보 마이타 계산, 2D 옵셋 계산과 PDF·DXF 내보내기를 무제한 제공합니다.
