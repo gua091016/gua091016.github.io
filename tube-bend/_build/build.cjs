@@ -1,7 +1,7 @@
 // 튜빙앱 소개 페이지 생성: node tube-bend/_build/build.cjs → tube-bend/index.html(ko), tube-bend/en/index.html(en)
 // Google Play 에 공개되면 LIVE 를 true 로 바꾸고 다시 실행 (설치 버튼이 생김)
 const fs=require('fs'),path=require('path');
-const LIVE=false;
+const LIVE=true;
 const B='https://gua091016.github.io/tube-bend/';
 const T={
 ko:{url:B,lang:'ko',up:'',home:'../',brand:'코리아피터',other:['en/','English'],
