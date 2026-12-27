@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gua091016.github.io/</loc><lastmod>2026-11-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://gua091016.github.io/boilermaker/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gua091016.github.io/</loc><lastmod>2026-12-28</lastmod><priority>1.0</priority></url>
+  <url><loc>https://gua091016.github.io/boilermaker/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://gua091016.github.io/boilermaker/privacy.html</loc><lastmod>2026-11-08</lastmod><priority>0.2</priority></url>
   <url><loc>https://gua091016.github.io/boilermaker/terms.html</loc><lastmod>2026-11-08</lastmod><priority>0.2</priority></url>
   <url><loc>https://gua091016.github.io/dummy-support/</loc><lastmod>2026-11-11</lastmod><priority>0.7</priority></url>
@@ -131,9 +131,10 @@
   <url><loc>https://gua091016.github.io/pipe-saddle-template/8-inch-on-8-inch/</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://gua091016.github.io/pipe-saddle-template/</loc><lastmod>2026-11-08</lastmod><priority>0.9</priority></url>
   <url><loc>https://gua091016.github.io/pipe-saddle-template/ko/</loc><lastmod>2026-11-08</lastmod><priority>0.6</priority></url>
-  <url><loc>https://gua091016.github.io/tube-bend/</loc><lastmod>2026-11-08</lastmod><priority>0.7</priority></url>
-  <url><loc>https://gua091016.github.io/tube-bend/privacy.html</loc><lastmod>2026-11-08</lastmod><priority>0.2</priority></url>
-  <url><loc>https://gua091016.github.io/tube-bend/terms.html</loc><lastmod>2026-11-08</lastmod><priority>0.2</priority></url>
+  <url><loc>https://gua091016.github.io/tube-bend/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gua091016.github.io/tube-bend/en/</loc><lastmod>2026-12-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gua091016.github.io/tube-bend/privacy.html</loc><lastmod>2026-12-28</lastmod><priority>0.2</priority></url>
+  <url><loc>https://gua091016.github.io/tube-bend/terms.html</loc><lastmod>2026-12-28</lastmod><priority>0.2</priority></url>
   <url><loc>https://gua091016.github.io/pipe-iso/cut-length/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://gua091016.github.io/pipe-iso/offset-calculation/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://gua091016.github.io/pipe-iso/elbow-miter/</loc><lastmod>2026-11-17</lastmod></url>
