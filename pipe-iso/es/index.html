@@ -330,6 +330,9 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
+    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots img { width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 560px) { .app-shots { gap: 8px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
@@ -384,6 +387,15 @@
           <h3>Offsets y codo gajo</h3>
           <p>Offset a 45°, rodado y 90°+45°, offset de 2 a 4 tubos paralelos y corte de codo gajo (miter).</p>
         </div>
+        <div class="card">
+          <h3>Revisión 3D del croquis (Pro)</h3>
+          <p>Gira el croquis en 3D y comprueba direcciones, medidas y accesorios antes de cortar. Tablas de medidas de válvulas, filtros y válvulas de seguridad.</p>
+        </div>
+      </div>
+      <div class="app-shots">
+        <img src="../assets/shots/es-3d.webp" alt="Revisión 3D del croquis (Pro)" loading="lazy">
+        <img src="../assets/shots/es-cut.webp" alt="Longitud de corte (CUT)" loading="lazy">
+        <img src="../assets/shots/es-offset_3d.webp" alt="Offsets y codo gajo" loading="lazy">
       </div>
     </section>
 

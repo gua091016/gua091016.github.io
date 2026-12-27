@@ -33,6 +33,7 @@
 
     * { box-sizing: border-box; }
     .ko-guide { display: none; }
+    .ko-guide li a { color: var(--accent); }
     html[data-page-lang="ko"] .ko-guide { display: block; }
 
     body {
@@ -562,7 +563,7 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="badge" data-i18n="heroBadge">ISO 스케치 · 커팅 리스트 · 2D 옵셋 · 엘보 마이타</div>
+        <div class="badge" data-i18n="heroBadge">ISO 스케치 · 3D 확인 · 커팅 리스트 · 옵셋 · 엘보 마이타</div>
         <h1 data-i18n="heroTitle">배관 아이소 도면 그리기<br><span class="accent-text">스케치부터 커팅 계산까지</span></h1>
         <p class="subtitle" data-i18n="heroSubtitle">배관 ISO 스케치와 구간별 CL/CUT, 피팅 수량, 용접 포인트를 정리하고 2D 옵셋·엘보 마이타를 계산하세요.</p>
 
@@ -587,7 +588,7 @@
             <span class="file-name">LINE-001_ISO-SK-001.pdf</span>
           </div>
           <div class="pdf-paper">
-            <img src="assets/pdf-preview.png" alt="ISO sketch PDF export with CL/CUT table and cutting summary">
+            <img src="assets/pdf-output.png" alt="ISO sketch PDF export with CL/CUT table and cutting summary">
           </div>
         </div>
       </div>
@@ -603,11 +604,29 @@
     <section class="showcase">
       <article class="shot-card">
         <div class="shot-body">
+          <h3 data-i18n="check3dTitle">스케치 3D 확인 (Pro)</h3>
+          <p data-i18n="check3dBody">그린 스케치를 3D로 돌려 보며 방향·치수·피팅이 맞는지 자르기 전에 확인합니다.</p>
+        </div>
+        <div class="shot-img">
+          <img data-shot="3d" src="assets/shots/ko-3d.webp" alt="3D check of a piping ISO sketch" loading="lazy">
+        </div>
+      </article>
+      <article class="shot-card">
+        <div class="shot-body">
+          <h3 data-i18n="cardCutTitle">커팅 리스트</h3>
+          <p data-i18n="cutShotBody">구간별 CL·CUT와 최종 수량을 한 화면에서 보고, 구간을 눌러 치수를 고칩니다.</p>
+        </div>
+        <div class="shot-img">
+          <img data-shot="cut" src="assets/shots/ko-cut.webp" alt="Cut list with CL and CUT for each run" loading="lazy">
+        </div>
+      </article>
+      <article class="shot-card">
+        <div class="shot-body">
           <h3 data-i18n="offsetTitle">2D 옵셋 계산</h3>
           <p data-i18n="offsetBody">45°·롤링·90°+45° 옵셋을 계산합니다. 보조선과 치수 도해로 OFFSET·ADVANCE·TRAVEL CL과 실제 절단 길이의 관계를 확인하세요.</p>
         </div>
         <div class="shot-img">
-          <img src="assets/offset45-dimensioned.png" alt="45 degree offset diagram with OFFSET, ADVANCE, TRAVEL CL and CUT LENGTH dimension guides" loading="lazy">
+          <img data-shot="offset_3d" src="assets/shots/ko-offset_3d.webp" alt="Rolling offset calculation screen with 3D view" loading="lazy">
         </div>
       </article>
 
@@ -652,6 +671,7 @@
           <li data-i18n="cardTools1">2D 옵셋 · 평행 다관</li>
           <li data-i18n="cardTools2">엘보 마이타 절단 계산</li>
           <li data-i18n="cardTools3">PDF·DXF 내보내기 지원 · 무료 PDF도 워터마크 없이</li>
+          <li data-i18n="cardTools4">밸브·스트레이너·안전밸브 치수표</li>
         </ul>
       </div>
     </section>
@@ -698,7 +718,7 @@
     "navDocs": "문서",
     "languageLabel": "언어",
     "previewLabel": "PDF 출력 미리보기",
-    "heroBadge": "ISO 스케치 · 커팅 리스트 · 2D 옵셋 · 엘보 마이타",
+    "heroBadge": "ISO 스케치 · 3D 확인 · 커팅 리스트 · 옵셋 · 엘보 마이타",
     "heroTitle": "배관 아이소 도면 그리기<br><span class=\"accent-text\">스케치부터 커팅 계산까지</span>",
     "heroSubtitle": "배관 ISO 스케치와 구간별 CL/CUT, 피팅 수량, 용접 포인트를 정리하고 2D 옵셋·엘보 마이타를 계산하세요.",
     "pointPdf": "PDF·DXF 내보내기 지원 · 무료 PDF도 워터마크 없이",
@@ -736,7 +756,11 @@
     "proTitle": "Pro 월간·연간 구독",
     "proBody": "엘보 마이타 계산, 2D 옵셋 계산, PDF·DXF 내보내기를 횟수 제한 없이 이용하세요. 실제 가격과 결제 주기는 Google Play 결제 화면에서 확인할 수 있습니다.",
     "quotaDetails": "매주 월요일 0시, 기기 현지 시간 기준으로 초기화됩니다. 남은 횟수는 이월되지 않습니다. 스케치 작성·편집과 피팅 치수표 열람은 횟수를 차감하지 않습니다. 무료 PDF에도 워터마크가 없습니다.",
-    "legacyBody": "기존 영구 구매자는 추가 결제 없이 Pro를 계속 이용할 수 있습니다. 구매한 Google Play 계정으로 구매를 복원하세요. 신규 구독은 자동 갱신되며 Google Play에서 해지할 수 있고, 해지 후에도 결제한 기간까지 이용할 수 있습니다."
+    "legacyBody": "기존 영구 구매자는 추가 결제 없이 Pro를 계속 이용할 수 있습니다. 구매한 Google Play 계정으로 구매를 복원하세요. 신규 구독은 자동 갱신되며 Google Play에서 해지할 수 있고, 해지 후에도 결제한 기간까지 이용할 수 있습니다.",
+    "check3dTitle": "스케치 3D 확인 (Pro)",
+    "check3dBody": "그린 스케치를 3D로 돌려 보며 방향·치수·피팅이 맞는지 자르기 전에 확인합니다.",
+    "cutShotBody": "구간별 CL·CUT와 최종 수량을 한 화면에서 보고, 구간을 눌러 치수를 고칩니다.",
+    "cardTools4": "밸브·스트레이너·안전밸브 치수표"
   },
   "en": {
     "title": "Pipe ISO Calculator | Field Pipe ISO Tool",
@@ -747,7 +771,7 @@
     "navDocs": "Docs",
     "languageLabel": "Language",
     "previewLabel": "PDF Output Preview",
-    "heroBadge": "ISO sketch · Cutting list · 2D offsets · Elbow miters",
+    "heroBadge": "ISO sketch · 3D check · Cutting list · Offsets · Elbow miters",
     "heroTitle": "Turn field sketches into<br><span class=\"accent-text\">calculation sheets and output</span>",
     "heroSubtitle": "Create piping ISO sketches, organize segment CL/CUT lengths, fittings and weld points, and calculate 2D offsets and elbow miters.",
     "pointPdf": "Export PDF and DXF · Watermark-free PDFs, including free exports",
@@ -785,7 +809,11 @@
     "proTitle": "Monthly or yearly Pro",
     "proBody": "Unlimited elbow miter calculations, 2D offset calculations and PDF/DXF exports. See Google Play checkout for your local price and billing period.",
     "quotaDetails": "Allowances reset every Monday at 00:00 in your device’s local time, with no rollover. Sketch creation/editing and fitting dimension lookup do not use an allowance. Free PDFs have no watermark.",
-    "legacyBody": "Existing lifetime owners retain Pro at no extra charge. Restore purchases with the original Google Play account. New subscriptions renew automatically and can be canceled through Google Play; access continues through the paid period."
+    "legacyBody": "Existing lifetime owners retain Pro at no extra charge. Restore purchases with the original Google Play account. New subscriptions renew automatically and can be canceled through Google Play; access continues through the paid period.",
+    "check3dTitle": "3D check of your sketch (Pro)",
+    "check3dBody": "Turn the sketch in 3D and check directions, dimensions and fittings before you cut.",
+    "cutShotBody": "See CL and CUT for every run with final quantities, and tap a run to edit its length.",
+    "cardTools4": "Dimension tables for valves, strainers and safety valves"
   },
   "es": {
     "title": "Calculadora ISO de Tuberías | Herramienta de campo",
@@ -796,7 +824,7 @@
     "navDocs": "Documentos",
     "languageLabel": "Idioma",
     "previewLabel": "Vista previa de PDF",
-    "heroBadge": "Croquis ISO · Lista de corte · Desvíos 2D · Ingletes",
+    "heroBadge": "Croquis ISO · Revisión 3D · Lista de corte · Desvíos · Ingletes",
     "heroTitle": "Convierte croquis de campo en<br><span class=\"accent-text\">hojas de cálculo y salidas</span>",
     "heroSubtitle": "Dibuja croquis ISO de tuberías, organiza longitudes CL/CUT, accesorios y soldaduras, y calcula desvíos 2D e ingletes de codos.",
     "pointPdf": "Exportación PDF/DXF · PDF sin marca de agua también gratis",
@@ -834,7 +862,11 @@
     "proTitle": "Pro mensual o anual",
     "proBody": "Cálculos de ingletes, desvíos 2D y exportaciones PDF/DXF sin límite. Consulta el precio local y el periodo de facturación en Google Play.",
     "quotaDetails": "Los límites se reinician los lunes a las 00:00 según la hora local del dispositivo, sin acumular usos. Crear/editar croquis y consultar medidas de accesorios no consume usos. PDF gratuito sin marca de agua.",
-    "legacyBody": "Las compras vitalicias existentes conservan Pro sin coste adicional. Restaura con la cuenta original de Google Play. Las nuevas suscripciones se renuevan automáticamente; puedes cancelarlas en Google Play y conservar el acceso hasta finalizar el periodo pagado."
+    "legacyBody": "Las compras vitalicias existentes conservan Pro sin coste adicional. Restaura con la cuenta original de Google Play. Las nuevas suscripciones se renuevan automáticamente; puedes cancelarlas en Google Play y conservar el acceso hasta finalizar el periodo pagado.",
+    "check3dTitle": "Revisión 3D del croquis (Pro)",
+    "check3dBody": "Gira el croquis en 3D y comprueba direcciones, medidas y accesorios antes de cortar.",
+    "cutShotBody": "Consulta CL y CUT de cada tramo con las cantidades finales y toca un tramo para editarlo.",
+    "cardTools4": "Tablas de medidas de válvulas, filtros y válvulas de seguridad"
   },
   "pt-BR": {
     "title": "Calculadora ISO de Tubulação | Ferramenta de campo",
@@ -845,7 +877,7 @@
     "navDocs": "Documentos",
     "languageLabel": "Idioma",
     "previewLabel": "Prévia da saída PDF",
-    "heroBadge": "Esboço ISO · Lista de corte · Desvios 2D · Cortes de cotovelo",
+    "heroBadge": "Esboço ISO · Verificação 3D · Lista de corte · Desvios · Cortes de cotovelo",
     "heroTitle": "Transforme esboços de campo em<br><span class=\"accent-text\">planilhas de cálculo e saída</span>",
     "heroSubtitle": "Desenhe tubulações em ISO, organize comprimentos CL/CUT, conexões e soldas, e calcule desvios 2D e cortes de cotovelos.",
     "pointPdf": "Exportação PDF/DXF · PDFs sem marca-d’água, mesmo grátis",
@@ -883,7 +915,11 @@
     "proTitle": "Pro mensal ou anual",
     "proBody": "Cálculos de cortes de cotovelo, desvios 2D e exportações PDF/DXF ilimitados. Confira preço local e período de cobrança no Google Play.",
     "quotaDetails": "Os limites reiniciam às segundas-feiras, à 0h, no horário local do dispositivo, sem acumular usos. Criar/editar esboços e consultar medidas de conexões não consome usos. PDF grátis sem marca-d’água.",
-    "legacyBody": "Compras vitalícias anteriores mantêm o Pro sem custo adicional. Restaure usando a conta original do Google Play. Novas assinaturas renovam automaticamente e podem ser canceladas no Google Play, mantendo acesso até o fim do período pago."
+    "legacyBody": "Compras vitalícias anteriores mantêm o Pro sem custo adicional. Restaure usando a conta original do Google Play. Novas assinaturas renovam automaticamente e podem ser canceladas no Google Play, mantendo acesso até o fim do período pago.",
+    "check3dTitle": "Verificação 3D do esboço (Pro)",
+    "check3dBody": "Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar.",
+    "cutShotBody": "Veja CL e CUT de cada trecho com as quantidades finais e toque em um trecho para editar.",
+    "cardTools4": "Tabelas de medidas de válvulas, filtros e válvulas de segurança"
   },
   "ja": {
     "title": "配管ISO計算機 | 現場向け配管ISOツール",
@@ -894,7 +930,7 @@
     "navDocs": "資料",
     "languageLabel": "言語",
     "previewLabel": "PDF出力プレビュー",
-    "heroBadge": "ISOスケッチ · 切断リスト · 2Dオフセット · マイター計算",
+    "heroBadge": "ISOスケッチ · 3D確認 · 切断リスト · オフセット · マイター計算",
     "heroTitle": "現場スケッチを<br><span class=\"accent-text\">計算書と出力物に整理</span>",
     "heroSubtitle": "配管ISOスケッチ、区間別CL/CUT寸法、継手数量、溶接箇所を整理。2Dオフセットとエルボのマイター切断を計算できます。",
     "pointPdf": "PDF・DXF出力 · 無料PDFも透かしなし",
@@ -932,7 +968,11 @@
     "proTitle": "Pro月額・年額プラン",
     "proBody": "エルボのマイター計算、2Dオフセット計算、PDF・DXF出力が無制限。現地価格と請求期間はGoogle Playの購入画面でご確認ください。",
     "quotaDetails": "端末の現地時間で毎週月曜0時にリセット。残回数は繰り越されません。スケッチの作成・編集と継手寸法表の閲覧は回数を消費しません。無料PDFも透かしなし。",
-    "legacyBody": "既存の買い切り購入者は追加料金なしでProを継続できます。購入時のGoogle Playアカウントで復元してください。新規プランは自動更新です。Google Playで解約でき、お支払い済みの期間末まで利用できます。"
+    "legacyBody": "既存の買い切り購入者は追加料金なしでProを継続できます。購入時のGoogle Playアカウントで復元してください。新規プランは自動更新です。Google Playで解約でき、お支払い済みの期間末まで利用できます。",
+    "check3dTitle": "スケッチの3D確認（Pro）",
+    "check3dBody": "スケッチを3Dで回しながら、方向・寸法・継手を切断前に確認できます。",
+    "cutShotBody": "区間ごとのCL・CUTと最終数量を一画面で確認し、区間をタップして寸法を修正できます。",
+    "cardTools4": "バルブ・ストレーナ・安全弁の寸法表"
   },
   "de": {
     "title": "Rohrleitungs-ISO-Rechner | Feldwerkzeug",
@@ -943,7 +983,7 @@
     "navDocs": "Dokumente",
     "languageLabel": "Sprache",
     "previewLabel": "PDF-Ausgabevorschau",
-    "heroBadge": "ISO-Skizze · Schnittliste · 2D-Versatz · Gehrungen",
+    "heroBadge": "ISO-Skizze · 3D-Prüfung · Schnittliste · Versatz · Gehrungen",
     "heroTitle": "Feldskizzen in<br><span class=\"accent-text\">Berechnungsblätter und Ausgaben umwandeln</span>",
     "heroSubtitle": "Rohrleitungs-ISO skizzieren, CL-/CUT-Längen, Fittings und Schweißpunkte erfassen sowie 2D-Versatz und Rohrbogen-Gehrungen berechnen.",
     "pointPdf": "PDF-/DXF-Export · Auch kostenlose PDFs ohne Wasserzeichen",
@@ -981,7 +1021,11 @@
     "proTitle": "Pro als Monats- oder Jahresabo",
     "proBody": "Unbegrenzte Gehrungs- und 2D-Versatzberechnungen sowie PDF-/DXF-Exporte. Lokalen Preis und Abrechnungszeitraum im Google Play-Kaufdialog prüfen.",
     "quotaDetails": "Zurücksetzung montags um 00:00 Uhr nach Geräte-Ortszeit, ohne Übertrag. Skizzieren, Bearbeiten und Nachschlagen von Fitting-Maßen verbrauchen kein Kontingent. Kostenlose PDFs ohne Wasserzeichen.",
-    "legacyBody": "Bestehende Dauerkäufe behalten Pro ohne Aufpreis. Käufe mit dem ursprünglichen Google Play-Konto wiederherstellen. Neue Abos verlängern sich automatisch; Kündigung über Google Play. Zugriff bis zum Ende des bezahlten Zeitraums."
+    "legacyBody": "Bestehende Dauerkäufe behalten Pro ohne Aufpreis. Käufe mit dem ursprünglichen Google Play-Konto wiederherstellen. Neue Abos verlängern sich automatisch; Kündigung über Google Play. Zugriff bis zum Ende des bezahlten Zeitraums.",
+    "check3dTitle": "3D-Prüfung der Skizze (Pro)",
+    "check3dBody": "Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen.",
+    "cutShotBody": "CL und CUT je Abschnitt samt Endmengen ansehen und Abschnitte zum Bearbeiten antippen.",
+    "cardTools4": "Maßtabellen für Armaturen, Schmutzfänger und Sicherheitsventile"
   },
   "fr": {
     "title": "Calculateur ISO de Tuyauterie | Outil de terrain",
@@ -992,7 +1036,7 @@
     "navDocs": "Documents",
     "languageLabel": "Langue",
     "previewLabel": "Aperçu de sortie PDF",
-    "heroBadge": "Croquis ISO · Liste de coupe · Déports 2D · Onglets",
+    "heroBadge": "Croquis ISO · Vérification 3D · Liste de coupe · Déports · Onglets",
     "heroTitle": "Transformez les croquis terrain en<br><span class=\"accent-text\">feuilles de calcul et sorties</span>",
     "heroSubtitle": "Dessinez vos tuyauteries en ISO, organisez longueurs CL/CUT, raccords et soudures, puis calculez les déports 2D et les coupes d’onglet des coudes.",
     "pointPdf": "Export PDF/DXF · PDF sans filigrane, même gratuitement",
@@ -1030,7 +1074,11 @@
     "proTitle": "Pro mensuel ou annuel",
     "proBody": "Calculs d’onglets, de déports 2D et exports PDF/DXF illimités. Consultez le prix local et la période de facturation dans Google Play.",
     "quotaDetails": "Réinitialisation le lundi à 00 h, heure locale de l’appareil, sans report. Créer/modifier des croquis et consulter les dimensions des raccords ne consomme pas de quota. PDF gratuit sans filigrane.",
-    "legacyBody": "Les achats à vie existants conservent Pro sans supplément. Restaurez-les avec le compte Google Play d’origine. Les nouveaux abonnements se renouvellent automatiquement et sont résiliables dans Google Play ; l’accès reste valable jusqu’à la fin de la période payée."
+    "legacyBody": "Les achats à vie existants conservent Pro sans supplément. Restaurez-les avec le compte Google Play d’origine. Les nouveaux abonnements se renouvellent automatiquement et sont résiliables dans Google Play ; l’accès reste valable jusqu’à la fin de la période payée.",
+    "check3dTitle": "Vérification 3D du croquis (Pro)",
+    "check3dBody": "Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper.",
+    "cutShotBody": "Consultez CL et CUT de chaque tronçon avec les quantités finales et touchez un tronçon pour le modifier.",
+    "cardTools4": "Tableaux de cotes des vannes, filtres et soupapes de sécurité"
   },
   "zh-CN": {
     "title": "管道 ISO 计算器 | 现场管道 ISO 工具",
@@ -1041,7 +1089,7 @@
     "navDocs": "文档",
     "languageLabel": "语言",
     "previewLabel": "PDF 输出预览",
-    "heroBadge": "ISO草图 · 切割清单 · 2D偏移 · 弯头斜切",
+    "heroBadge": "ISO草图 · 3D检查 · 切割清单 · 偏移 · 弯头斜切",
     "heroTitle": "将现场草图整理为<br><span class=\"accent-text\">计算表和输出文件</span>",
     "heroSubtitle": "绘制管道ISO草图，整理各段CL/CUT尺寸、管件数量和焊点，并计算2D偏移及弯头斜切。",
     "pointPdf": "支持PDF和DXF导出 · 免费PDF同样无水印",
@@ -1079,7 +1127,11 @@
     "proTitle": "Pro月度／年度订阅",
     "proBody": "弯头斜切计算、2D偏移计算和PDF／DXF导出不限次数。当地价格及计费周期以Google Play购买页面为准。",
     "quotaDetails": "按设备当地时间每周一零点重置，剩余次数不结转。绘制／编辑草图及查看管件尺寸表不消耗次数。免费PDF同样不含水印。",
-    "legacyBody": "原有永久购买用户无需额外付费，继续保留Pro权益。请使用购买时的Google Play账号恢复购买。新订阅自动续费，可在Google Play取消；取消后仍可使用至已付费周期结束。"
+    "legacyBody": "原有永久购买用户无需额外付费，继续保留Pro权益。请使用购买时的Google Play账号恢复购买。新订阅自动续费，可在Google Play取消；取消后仍可使用至已付费周期结束。",
+    "check3dTitle": "草图3D检查（Pro）",
+    "check3dBody": "将草图以3D旋转查看，切割前核对方向、尺寸和管件。",
+    "cutShotBody": "在同一界面查看各段CL、CUT及最终数量，点按管段即可修改尺寸。",
+    "cardTools4": "阀门、过滤器、安全阀尺寸表"
   }
 };
 
@@ -1139,6 +1191,10 @@
       document.documentElement.dataset.pageLang = nextLanguage;
       document.title = dictionary.title || translations.en.title;
       storeLanguage(nextLanguage);
+      const shotLang = { 'pt-BR': 'pt', 'zh-CN': 'zh' }[nextLanguage] || nextLanguage;
+      document.querySelectorAll('[data-shot]').forEach((img) => {
+        img.src = `assets/shots/${shotLang}-${img.dataset.shot}.webp`;
+      });
       document.querySelectorAll('[data-i18n]').forEach((element) => {
         const key = element.dataset.i18n;
         const value = dictionary[key] || translations.en[key];

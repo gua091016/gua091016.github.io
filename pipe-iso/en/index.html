@@ -330,6 +330,9 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
+    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots img { width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 560px) { .app-shots { gap: 8px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
@@ -384,6 +387,15 @@
           <h3>Offsets and miters</h3>
           <p>45°, rolling and 90°+45° offsets, parallel pipe offsets for 2–4 pipes, and elbow miter cutting.</p>
         </div>
+        <div class="card">
+          <h3>3D check of your sketch (Pro)</h3>
+          <p>Turn the sketch in 3D and check directions, dimensions and fittings before you cut. Dimension tables for valves, strainers and safety valves.</p>
+        </div>
+      </div>
+      <div class="app-shots">
+        <img src="../assets/shots/en-3d.webp" alt="3D check of your sketch (Pro)" loading="lazy">
+        <img src="../assets/shots/en-cut.webp" alt="Pipe cut length (CUT)" loading="lazy">
+        <img src="../assets/shots/en-offset_3d.webp" alt="Offsets and miters" loading="lazy">
       </div>
     </section>
 
@@ -393,7 +405,7 @@
         <div class="card"><h3>Free</h3><p>Everything is unlimited for the first 3 days (once per device). After that, 5 free uses a week in total cover elbow miters, 2D offsets and PDF/DXF exports. Drawing and editing sketches and viewing the fitting table never use a credit.</p></div>
         <div class="card"><h3>Pro</h3><p>Removes the weekly limit. The available plans and local prices are shown in Google Play when you upgrade. No ads.</p></div>
       </div>
-      <p>Credits reset every Monday at 00:00 local time. Free PDFs have no watermark. App language: English (also available in 12 other languages).</p>
+      <p>Credits reset every Monday at 00:00 local time. Free PDFs have no watermark. App language: English (also available in 15 other languages).</p>
     </section>
 
     <section id="use">

@@ -330,6 +330,9 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
+    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots img { width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 560px) { .app-shots { gap: 8px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
@@ -384,6 +387,15 @@
           <h3>Décalages et coudes à segments</h3>
           <p>Décalage 45°, tournant et 90°+45°, décalage de 2 à 4 tubes parallèles et coupe de coude à segments.</p>
         </div>
+        <div class="card">
+          <h3>Vérification 3D du croquis (Pro)</h3>
+          <p>Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper. Tableaux de cotes des vannes, filtres et soupapes de sécurité.</p>
+        </div>
+      </div>
+      <div class="app-shots">
+        <img src="../assets/shots/fr-3d.webp" alt="Vérification 3D du croquis (Pro)" loading="lazy">
+        <img src="../assets/shots/fr-cut.webp" alt="Longueur de coupe (CUT)" loading="lazy">
+        <img src="../assets/shots/fr-offset_3d.webp" alt="Décalages et coudes à segments" loading="lazy">
       </div>
     </section>
 

@@ -330,6 +330,9 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
+    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots img { width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 560px) { .app-shots { gap: 8px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
@@ -384,6 +387,15 @@
           <h3>Offset dan miter</h3>
           <p>Offset 45°, rolling dan 90°+45°, offset 2–4 pipa paralel, dan potongan elbow miter.</p>
         </div>
+        <div class="card">
+          <h3>Cek 3D sketsa (Pro)</h3>
+          <p>Putar sketsa dalam 3D dan cek arah, ukuran serta fitting sebelum memotong. Tabel ukuran valve, strainer dan safety valve.</p>
+        </div>
+      </div>
+      <div class="app-shots">
+        <img src="../assets/shots/id-3d.webp" alt="Cek 3D sketsa (Pro)" loading="lazy">
+        <img src="../assets/shots/id-cut.webp" alt="Panjang potong (CUT)" loading="lazy">
+        <img src="../assets/shots/id-offset_3d.webp" alt="Offset dan miter" loading="lazy">
       </div>
     </section>
 

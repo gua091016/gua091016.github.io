@@ -330,6 +330,9 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
+    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots img { width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 560px) { .app-shots { gap: 8px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
@@ -384,6 +387,15 @@
           <h3>Versatz und Segmentbogen</h3>
           <p>45°-, Raum- und 90°+45°-Versatz, Parallelversatz für 2–4 Rohre und Segmentbogen-Zuschnitt.</p>
         </div>
+        <div class="card">
+          <h3>3D-Prüfung der Skizze (Pro)</h3>
+          <p>Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen. Maßtabellen für Armaturen, Schmutzfänger und Sicherheitsventile.</p>
+        </div>
+      </div>
+      <div class="app-shots">
+        <img src="../assets/shots/de-3d.webp" alt="3D-Prüfung der Skizze (Pro)" loading="lazy">
+        <img src="../assets/shots/de-cut.webp" alt="Zuschnittlänge (CUT)" loading="lazy">
+        <img src="../assets/shots/de-offset_3d.webp" alt="Versatz und Segmentbogen" loading="lazy">
       </div>
     </section>
 

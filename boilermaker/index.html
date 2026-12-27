@@ -75,7 +75,9 @@
   section { margin-top: 40px; }
   h2 { font-size: 1.35rem; margin: 0 0 14px; }
   .shots { display: grid; gap: 16px; }
-  .shots img { border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .phones img { width: 100%; }
+  .shots img { height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
 
   .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
@@ -120,7 +122,7 @@
       <div class="badges">
         <a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener" data-l="ko">Google Play에서 받기</a><a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener" data-l="en">Get it on Google Play</a>
         <span>mm / inch</span>
-        <span data-l="ko">광고 없음 · 오프라인</span><span data-l="en">No ads · works offline</span>
+        <span data-l="ko">광고 없음 · 16개 언어</span><span data-l="en">No ads · 16 languages</span>
         <a href="privacy.html" data-l="ko">개인정보처리방침</a><a href="privacy.html" data-l="en">Privacy policy</a>
       </div>
     </div>
@@ -147,14 +149,24 @@
   <section>
     <h2><span data-l="ko">화면</span><span data-l="en">Screens</span></h2>
     <div class="shots" data-l="ko">
-      <img src="tools36_ko.jpg" alt="제관 계산 도구 36가지">
-      <img src="head_ko.jpg" alt="경판 노즐 화면">
-      <img src="cone_ko.jpg" alt="콘 노즐 화면">
+      <img src="tools36_ko.jpg" alt="제관 계산 도구 36가지" width="1080" height="800">
+      <div class="phones">
+        <img src="shots/ko-cone.webp" alt="콘·사각→원형 입력 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-shell.webp" alt="쉘·경판 노즐 입력 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-head.webp" alt="경판 노즐 컷 등분표" width="540" height="960" loading="lazy">
+        <img src="shots/ko-s2r.webp" alt="사각→원형 전개도" width="540" height="960" loading="lazy">
+        <img src="shots/ko-branch.webp" alt="가지관 컷과 주관 구멍" width="540" height="960" loading="lazy">
+      </div>
     </div>
     <div class="shots" data-l="en">
-      <img src="tools36_en.jpg" alt="36 layout tools">
-      <img src="head_en.jpg" alt="Head nozzle screen">
-      <img src="petal_en.jpg" alt="Sphere petals screen">
+      <img src="tools36_en.jpg" alt="36 layout tools" width="1080" height="800">
+      <div class="phones">
+        <img src="shots/en-cone.webp" alt="Cone and square-to-round input screens" width="540" height="960" loading="lazy">
+        <img src="shots/en-shell.webp" alt="Shell and head nozzle input screens" width="540" height="960" loading="lazy">
+        <img src="shots/en-head.webp" alt="Head nozzle cut table" width="540" height="960" loading="lazy">
+        <img src="shots/en-s2r.webp" alt="Square to round flat pattern" width="540" height="960" loading="lazy">
+        <img src="shots/en-branch.webp" alt="Branch cut and run-pipe hole" width="540" height="960" loading="lazy">
+      </div>
     </div>
   </section>
 
@@ -177,16 +189,28 @@
   <section>
     <h2><span data-l="ko">특징</span><span data-l="en">Features</span></h2>
     <div class="points" data-l="ko">
-      <div class="point"><b>그림 위 치수</b><span>어디서 어디까지인지 도면처럼 그림에 직접 표시합니다.</span></div>
+      <div class="point"><b>도면 보고 입력</b><span>넣을 치수가 어디인지 계산 전부터 도면에 표시합니다.</span></div>
       <div class="point"><b>mm / inch</b><span>1/16″ 분수 입력과 표시를 지원합니다.</span></div>
       <div class="point"><b>검산된 계산식</b><span>모든 계산식은 3D 좌표로 검산했습니다.</span></div>
       <div class="point"><b>PDF · DXF 내보내기</b><span>마킹표와 전개 도면을 파일로 받습니다 (Pro).</span></div>
     </div>
     <div class="points" data-l="en">
-      <div class="point"><b>Dimensions on the picture</b><span>Every value shows where it is measured from and to.</span></div>
+      <div class="point"><b>Input by drawing</b><span>The drawing shows where each size goes before you calculate.</span></div>
       <div class="point"><b>mm / inch</b><span>1/16″ fractions for input and display.</span></div>
       <div class="point"><b>Checked formulas</b><span>Every formula is cross-checked with 3D geometry.</span></div>
       <div class="point"><b>PDF · DXF export</b><span>Marking sheets and flat patterns as files (Pro).</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-l="ko">무료 이용과 Pro</span><span data-l="en">Free and Pro</span></h2>
+    <div class="points" data-l="ko">
+      <div class="point"><b>무료</b><span>설치 후 3일은 모든 기능 무제한(기기당 한 번). 그다음에는 매주 3회 무료이며 월요일마다 다시 채워집니다.</span></div>
+      <div class="point"><b>Pro</b><span>횟수 제한 없이 계산하고 PDF·DXF로 내보냅니다. 월·연 구독 또는 평생 구매. 가격은 Google Play에 표시됩니다.</span></div>
+    </div>
+    <div class="points" data-l="en">
+      <div class="point"><b>Free</b><span>Everything is unlimited for the first 3 days (once per device). After that, 3 free calculations a week, refilled every Monday.</span></div>
+      <div class="point"><b>Pro</b><span>Unlimited calculations with PDF and DXF export. Monthly, yearly or lifetime. Prices are shown in Google Play.</span></div>
     </div>
   </section>
 

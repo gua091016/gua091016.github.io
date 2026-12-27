@@ -330,6 +330,9 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
+    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots img { width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 560px) { .app-shots { gap: 8px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
@@ -384,6 +387,15 @@
           <h3>Offsets e gomos</h3>
           <p>Offset de 45°, rolado e 90°+45°, offset de 2 a 4 tubos paralelos e corte de curva em gomos.</p>
         </div>
+        <div class="card">
+          <h3>Verificação 3D do esboço (Pro)</h3>
+          <p>Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar. Tabelas de medidas de válvulas, filtros e válvulas de segurança.</p>
+        </div>
+      </div>
+      <div class="app-shots">
+        <img src="../assets/shots/pt-3d.webp" alt="Verificação 3D do esboço (Pro)" loading="lazy">
+        <img src="../assets/shots/pt-cut.webp" alt="Comprimento de corte (CUT)" loading="lazy">
+        <img src="../assets/shots/pt-offset_3d.webp" alt="Offsets e gomos" loading="lazy">
       </div>
     </section>
 
