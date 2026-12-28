@@ -5,8 +5,6 @@ https://gua091016.github.io/boilermaker/terms.html
 https://gua091016.github.io/dummy-support/
 https://gua091016.github.io/dummy-support/privacy.html
 https://gua091016.github.io/dummy-support/terms.html
-https://gua091016.github.io/flange/
-https://gua091016.github.io/flange/privacy.html
 https://gua091016.github.io/gongsoo-calendar/
 https://gua091016.github.io/gongsoo-calendar/privacy.html
 https://gua091016.github.io/pipe-iso-3d/

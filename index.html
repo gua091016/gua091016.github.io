@@ -172,14 +172,13 @@
     .app-shot.phone-shot img { width: 52%; height: 340px; object-fit: cover; object-position: top; border-radius: 22px 22px 0 0; border: 7px solid #0b1520; border-bottom: 0; }
 
     /* small apps */
-    .mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 22px; }
+    .mini { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
     .mini-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
       display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
     }
     .mini-card .app-title { margin: 0; }
-    .mini-card .app-title img, .mini-card .ph { width: 46px; height: 46px; border-radius: 12px; }
-    .mini-card .ph { display: grid; place-items: center; background: var(--chip); color: var(--brand); font-weight: 800; }
+    .mini-card .app-title img { width: 46px; height: 46px; border-radius: 12px; }
     .mini-card h3 { font-size: 1.08rem; }
     .mini-card p { margin: 0; color: var(--muted); font-size: .93rem; }
     .mini-card .links { margin-top: auto; padding-top: 6px; display: flex; gap: 14px; font-size: .92rem; font-weight: 700; }
@@ -187,7 +186,6 @@
     .mini-card .links a:hover { text-decoration: underline; }
     .badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; margin-left: 4px; }
     .b-new { background: rgba(242, 169, 59, .18); color: #b86a0a; }
-    .b-soon { background: var(--chip); color: var(--muted); }
     @media (prefers-color-scheme: dark) { .b-new { color: var(--accent); } }
 
     /* free tool band */
@@ -251,7 +249,7 @@
       .app, .app:nth-child(even) { grid-template-columns: 1fr; }
       .app:nth-child(even) .app-body { order: 0; }
       .app-shot { min-height: 0; }
-      .mini, .guides { grid-template-columns: 1fr 1fr; }
+      .guides { grid-template-columns: 1fr 1fr; }
       .tool { grid-template-columns: 1fr; padding: 36px 30px; }
     }
     @media (max-width: 640px) {
@@ -265,7 +263,7 @@
       .stats b { font-size: 1.35rem; }
       .app-body { padding: 26px 22px; }
       .app-shot.phone-shot img { width: 64%; height: 300px; }
-      .mini, .guides { grid-template-columns: 1fr; }
+      .guides { grid-template-columns: 1fr; }
       .contact { padding: 28px 22px; }
       .tool { padding: 30px 22px; }
     }
@@ -415,14 +413,6 @@
               <a href="https://play.google.com/store/apps/details?id=com.gua091016.gongsucalendar" target="_blank" rel="noopener">Google Play</a>
               <a href="./gongsoo-calendar/">자세히</a>
             </div>
-          </article>
-          <article class="mini-card">
-            <div class="app-title">
-              <span class="ph" aria-hidden="true">FL</span>
-              <h3>플랜지 마스터<span class="badge b-soon">출시 준비 중</span></h3>
-            </div>
-            <p>플랜지 관련 치수와 현장 확인 작업을 돕는 앱입니다.</p>
-            <div class="links"><a href="./flange/">자세히</a></div>
           </article>
         </div>
       </div>
