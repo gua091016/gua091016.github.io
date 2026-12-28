@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora para dobrar tubos | Marcas de dobra, ganho e comprimento de corte</title>
+<meta name="description" content="App para curvar tubo com curvadora manual. Desenhe a linha em isométrico, informe as medidas entre centros e veja marcas, ganho, desvios e comprimento de corte, com vista 3D. Inclui fórmulas.">
+<link rel="canonical" href="https://gua091016.github.io/tube-bend/pt/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/tube-bend/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/tube-bend/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/tube-bend/ja/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/tube-bend/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/tube-bend/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/tube-bend/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/tube-bend/fr/">
+<link rel="alternate" hreflang="id" href="https://gua091016.github.io/tube-bend/id/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/tube-bend/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora para dobrar tubos | Marcas de dobra, ganho e comprimento de corte">
+<meta property="og:description" content="App para curvar tubo com curvadora manual. Desenhe a linha em isométrico, informe as medidas entre centros e veja marcas, ganho, desvios e comprimento de corte, com vista 3D. Inclui fórmulas.">
+<meta property="og:url" content="https://gua091016.github.io/tube-bend/pt/">
+<meta property="og:image" content="https://gua091016.github.io/tube-bend/assets/pt_3d.jpg">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--ink:#142235;--muted:#566473;--line:#dce6ef;--paper:#f3f5f7;--surface:#fff;--blue:#1d5c8f;--deep:#0d2236;--accent:#f2a93b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}a{color:var(--blue)}.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.topbar{min-height:64px;display:flex;align-items:center;justify-content:space-between}.topbar a{color:var(--ink);text-decoration:none;font-weight:800}.topbar{gap:12px;padding:10px 0}.langs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.topbar .langs a{font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}.topbar .langs a[aria-current]{background:var(--blue);color:#fff}.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;margin:0;list-style:none}.more a{display:block;height:100%;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-weight:700}
+.hero{background:linear-gradient(120deg,#1d5c8f,var(--deep));color:#fff;border-radius:24px;padding:44px 40px 0;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;overflow:hidden}
+.hero .txt{padding-bottom:44px}.hero .ic{width:76px;height:76px;border-radius:18px;margin-bottom:18px}.hero h1{margin:0;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.2;letter-spacing:-.02em}.hero p{margin:14px 0 0;opacity:.9;max-width:52ch}
+.hero .ph{align-self:end;height:400px;overflow:hidden;border-radius:26px 26px 0 0;border:8px solid #050b12;border-bottom:0;max-width:280px;margin:0 auto;background:#fff}
+.cta{display:inline-block;margin-top:24px;background:var(--accent);color:#1b1203;font-weight:800;padding:12px 22px;border-radius:12px;text-decoration:none}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:.88rem}
+section{margin-top:52px}h2{font-size:1.45rem;margin:0 0 16px;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:1.05rem}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.shots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}.shots img{width:100%}.shots figcaption{padding:14px 16px;border-top:1px solid var(--line);font-size:.93rem;color:var(--muted)}.shots b{display:block;color:var(--ink);font-size:1rem}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}html[lang=ja] body{word-break:normal}.box,.shots figure,.hero .txt{min-width:0;overflow-wrap:anywhere}.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}.box h3{color:var(--blue)}.box ul{margin:0;padding-left:18px;color:var(--muted)}
+.box p{margin:0 0 12px}.box p:last-child{margin:0}.f{background:var(--paper);border-radius:10px;padding:12px 14px;font-weight:600}.tw{overflow-x:auto;margin:0 0 12px}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qa{display:grid;gap:12px}.muted{color:var(--muted)}footer{margin:52px 0 36px;color:var(--muted);font-size:.9rem}footer a{margin-left:12px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:32px 24px 0}.hero .txt{padding-bottom:0}.hero .ph{height:320px;max-width:240px}.shots{grid-template-columns:1fr 1fr;gap:12px}.groups,.two{grid-template-columns:1fr}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"É grátis?","acceptedAnswer":{"@type":"Answer","text":"Todos os recursos são grátis nos primeiros 3 dias, sem cobrança automática. Depois você calcula 5 linhas por semana grátis. O Pro é mensal, anual ou compra única vitalícia."}},{"@type":"Question","name":"Funciona offline?","acceptedAnswer":{"@type":"Answer","text":"Os cálculos são feitos no celular. A internet é necessária para verificar o teste grátis, comprar e buscar atualizações."}},{"@type":"Question","name":"Serve para a minha curvadora?","acceptedAnswer":{"@type":"Answer","text":"Há tabelas de curvadoras comuns. Se a sua não estiver na lista, informe o resultado de uma dobra de teste para corrigi-la."}}]}</script>
+<script src="/ga.js?v=be004d96228e" defer></script>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><a href="../../">KOREA FITTER</a><nav class="langs" aria-label="Language"><a href="/tube-bend/" hreflang="ko" lang="ko">KO</a><a href="/tube-bend/en/" hreflang="en" lang="en">EN</a><a href="/tube-bend/ja/" hreflang="ja" lang="ja">JA</a><a href="/tube-bend/es/" hreflang="es" lang="es">ES</a><a href="/tube-bend/pt/" hreflang="pt" lang="pt" aria-current="page">PT</a><a href="/tube-bend/de/" hreflang="de" lang="de">DE</a><a href="/tube-bend/fr/" hreflang="fr" lang="fr">FR</a><a href="/tube-bend/id/" hreflang="id" lang="id">ID</a></nav></div>
+<header class="hero"><div class="txt"><img class="ic" src="../icon.png" alt="" width="76" height="76"><h1>Calculadora de dobra de tubos</h1><p>Desenhe a linha em isométrico e informe as medidas de centro a centro. O app mostra todas as marcas medidas de uma ponta, com ângulo, giro e comprimento de corte, antes da primeira dobra.</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.gua091016.tubebend&amp;referrer=utm_source%3Dkoreafitter_website%26utm_medium%3Dreferral%26utm_campaign%3Dtube_bend_website%26utm_content%3Dpt" target="_blank" rel="noopener">Disponível no Google Play</a>
+<div class="badges"><span>3/16&quot;–1 1/4&quot; · 6–30 mm</span><span>16 idiomas · polegadas / mm</span><span>Sem anúncios</span></div></div>
+<div class="ph"><img src="../assets/pt_3d.jpg" alt="Confira em 3D" width="600" height="1185"></div></header>
+<main>
+<section><h2>Telas</h2><div class="shots"><figure><img src="../assets/pt_sketch.jpg" alt="Desenhe e informe as medidas" width="600" height="1185" loading="lazy"><figcaption><b>Desenhe e informe as medidas</b>Com o dedo na malha isométrica.</figcaption></figure>
+<figure><img src="../assets/pt_result.jpg" alt="Todas as marcas juntas" width="600" height="1185" loading="lazy"><figcaption><b>Todas as marcas juntas</b>De uma ponta, com comprimento de corte.</figcaption></figure>
+<figure><img src="../assets/pt_3d.jpg" alt="Confira em 3D" width="600" height="1185" loading="lazy"><figcaption><b>Confira em 3D</b>As faixas vermelhas são as marcas.</figcaption></figure>
+<figure><img src="../assets/pt_job.jpg" alt="Várias linhas em um trabalho" width="600" height="1185" loading="lazy"><figcaption><b>Várias linhas em um trabalho</b>Veja juntas e confira a folga.</figcaption></figure>
+<figure><img src="../assets/pt_gather.jpg" alt="Juntar linhas" width="600" height="1185" loading="lazy"><figcaption><b>Juntar linhas</b>Com espaçamento uniforme.</figcaption></figure>
+<figure><img src="../assets/pt_fan.jpg" alt="Dobra em leque" width="600" height="1185" loading="lazy"><figcaption><b>Dobra em leque</b>Marcas para feixes que viram a esquina.</figcaption></figure></div></section>
+<section><h2>Recursos</h2><div class="groups"><div class="box"><h3>Croqui isométrico</h3><ul><li>As linhas seguem 6 direções</li><li>Toque na linha para informar a medida entre centros</li><li>Desvios de 22,5° / 45° / 67,5° e rolados</li><li>Informe diagonal, avanço ou desvio e veja o resto</li></ul></div>
+<div class="box"><h3>Marcas de dobra</h3><ul><li>Posições medidas de uma ponta</li><li>Ângulo e giro (U, Z, 90°)</li><li>Comprimento de corte já com o ganho</li><li>Aviso de trecho reto curto junto às conexões</li></ul></div>
+<div class="box"><h3>Ajuste da curvadora</h3><ul><li>Alinhamento na marca 0 ou na de graus</li><li>Tabelas de curvadoras comuns</li><li>Corrija a sua com uma dobra de teste</li></ul></div>
+<div class="box"><h3>Várias linhas</h3><ul><li>Projetos e lista de fabricação</li><li>Verificação de folga entre linhas</li><li>Juntar linhas, leque e feixes</li></ul></div></div></section>
+<section><h2>Fórmula do ganho e do comprimento de corte</h2><div class="box"><p>O tubo segue um raio, não um canto vivo. Por isso o tubo necessário é menor que a soma das medidas entre centros. Essa diferença é o ganho.</p><p class="f">Ganho = 2 × R × tan(ângulo ÷ 2) − R × ângulo (radianos)  ·  Comprimento de corte = soma entre centros − ganho total</p><div class="tw"><table><thead><tr><th>Ângulo</th><th>Ganho (R = raio no eixo)</th><th>Com R = 30 mm</th></tr></thead><tbody><tr><td>90°</td><td>aprox. 0,429 × R</td><td>aprox. 12,9 mm</td></tr><tr><td>45°</td><td>aprox. 0,043 × R</td><td>aprox. 1,3 mm</td></tr></tbody></table></div></div></section>
+<section><h2>Fatores para desvios</h2><div class="box"><div class="tw"><table><thead><tr><th>Ângulo</th><th>Diagonal (entre centros)</th><th>Avanço</th></tr></thead><tbody><tr><td>22,5°</td><td>desvio × 2,613</td><td>desvio × 2,414</td></tr><tr><td>45°</td><td>desvio × 1,414</td><td>desvio × 1,000</td></tr><tr><td>67,5°</td><td>desvio × 1,082</td><td>desvio × 0,414</td></tr></tbody></table></div><p class="muted">Exemplo: um desvio de 180 mm a 45° tem diagonal de 254,6 mm. São medidas calculadas; a dobra real varia com a curvadora e o material, então confirme com uma dobra de teste.</p></div></section>
+<section><h2>Perguntas</h2><div class="qa"><div class="box"><h3>É grátis?</h3><p>Todos os recursos são grátis nos primeiros 3 dias, sem cobrança automática. Depois você calcula 5 linhas por semana grátis. O Pro é mensal, anual ou compra única vitalícia.</p></div>
+<div class="box"><h3>Funciona offline?</h3><p>Os cálculos são feitos no celular. A internet é necessária para verificar o teste grátis, comprar e buscar atualizações.</p></div>
+<div class="box"><h3>Serve para a minha curvadora?</h3><p>Há tabelas de curvadoras comuns. Se a sua não estiver na lista, informe o resultado de uma dobra de teste para corrigi-la.</p></div></div></section>
+<section><h2>Mais ferramentas para tubulação e caldeiraria</h2><ul class="more"><li><a href="/pipe-iso/pt/">Isométrico de tubulação e corte</a></li><li><a href="/dummy-support/pt/">Boca de lobo e trunnion</a></li><li><a href="/boilermaker/pt/">Planificação de cones e tampos</a></li><li><a href="/pipe-saddle-template/">Gabarito PDF grátis de boca de lobo (em inglês)</a></li></ul></section>
+<section class="box"><p class="muted">Seus croquis, medidas e ajustes ficam no celular. No servidor fica apenas um valor criptografado do aparelho e a hora de início do teste, para concedê-lo uma vez por aparelho.</p></section>
+</main>
+<footer>© KOREA FITTER · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a><a href="../privacy.html#en">Política de privacidade</a><a href="../terms.html#en">Termos de uso</a></footer>
+</div>
+</body>
+</html>

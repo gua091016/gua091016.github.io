@@ -3,6 +3,7 @@
 // Run from repo root: node pipe-iso/_build/gen_lang.mjs
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import more from '../../_build/more-tools.cjs';
 
 const analyticsVersion = createHash('sha256').update(fs.readFileSync('ga.js')).digest('hex').slice(0, 12);
 
@@ -14,12 +15,12 @@ const style = ja.slice(ja.indexOf('<style>'), ja.indexOf('</style>') + 8);
 const LANGS = ['en', 'es', 'pt', 'de', 'fr', 'id'];
 const alt = () =>
   [...LANGS, 'ja'].map(l => `  <link rel="alternate" hreflang="${l}" href="${ROOT}${l}/">`).join('\n') +
-  `\n  <link rel="alternate" hreflang="ko" href="${ROOT}">\n  <link rel="alternate" hreflang="x-default" href="${ROOT}">`;
+  `\n  <link rel="alternate" hreflang="ko" href="${ROOT}">\n  <link rel="alternate" hreflang="x-default" href="${ROOT}en/">`;
 
 const T = {
   en: {
     font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    title: 'Piping Isometric App for Pipe Fitters | Cut Length & Offset Calculator',
+    title: 'Isometric Pipe Drawing App | Piping Isometric & Pipe Cut Length Calculator',
     desc: 'Draw a piping isometric on your phone, enter centerline (CL) dimensions and get the cut length of every pipe with elbow, tee and flange take-offs subtracted. Rolling offset, parallel offset, elbow miter, PDF and DXF export. mm or ft-in.',
     ogTitle: 'Piping isometric & pipe cut length calculator for pipe fitters',
     nav: ['Features', 'How it works', 'Download'],
@@ -55,7 +56,7 @@ const T = {
   },
   es: {
     font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    title: 'App de isométrico de tuberías | Calculadora de corte y offset para tuberos',
+    title: 'App para tuberos | Isométricos de tuberías, longitud de corte y offset',
     desc: 'Dibuja el isométrico de tubería en el celular, ingresa las cotas a centro (CL) y obtén la longitud de corte de cada tubo con el descuento de codos, tees y bridas. Offset rodado, offset de tubos paralelos, codo gajo, PDF y DXF. mm o pies-pulgadas.',
     ogTitle: 'Isométrico de tuberías y calculadora de corte para tuberos',
     nav: ['Funciones', 'Cómo funciona', 'Descargar'],
@@ -127,7 +128,7 @@ const T = {
   },
   de: {
     font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    title: 'Rohrleitungs-Isometrie App | Zuschnitt- und Versatz-Rechner für Rohrschlosser',
+    title: 'Isometrie Rohrleitung zeichnen – App | Zuschnitt & Rohrversatz berechnen',
     desc: 'Rohrleitungs-Isometrie auf dem Handy skizzieren, Mittenmaße (CL) eingeben und die Zuschnittlänge jedes Rohrs mit abgezogenen Bogen-, T-Stück- und Flanschmaßen erhalten. Raumversatz, Parallelversatz, Segmentbogen, PDF und DXF. mm oder Fuß-Zoll.',
     ogTitle: 'Rohrleitungs-Isometrie und Zuschnitt-Rechner für Rohrschlosser',
     nav: ['Funktionen', 'So funktioniert es', 'Download'],
@@ -163,7 +164,7 @@ const T = {
   },
   fr: {
     font: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-    title: 'Application isométrique tuyauterie | Calcul de coupe et décalage pour tuyauteur',
+    title: 'Application tuyauterie | Isométrique, calcul de coupe et déport',
     desc: 'Dessinez l’isométrique de tuyauterie sur le téléphone, saisissez les cotes d’axe (CL) et obtenez la longueur de coupe de chaque tube, coudes, tés et brides déduits. Décalage tournant, tubes parallèles, coude à segments, PDF et DXF. mm ou pied-pouce.',
     ogTitle: 'Isométrique tuyauterie et calcul de coupe pour tuyauteurs',
     nav: ['Fonctions', 'Fonctionnement', 'Télécharger'],
@@ -333,6 +334,12 @@ ${t.u.map(p => `          <p>${p}</p>`).join('\n')}
       <h2>${t.nh}</h2>
       <div class="card">
         <p>${t.n}</p>
+      </div>
+    </section>
+    <section>
+      <h2>${more.links(l, 'iso').title}</h2>
+      <div class="card">
+${more.links(l, 'iso').items.map(i => `        <p><a href="${i.href}">${i.label}</a></p>`).join('\n')}
       </div>
     </section>
   </main>

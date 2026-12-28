@@ -182,6 +182,11 @@ function sizePage(bN, rN) {
     <div class="links">${sameBr.join('')}</div>
   </div>
 
+  <div class="card">
+    <h2>More tools for pipe and plate work</h2>
+    <div class="links"><a href="/dummy-support/en/">Saddle cut and trunnion app</a><a href="/pipe-iso/en/">Piping isometric and cut length app</a><a href="/boilermaker/en/">Cone, head and plate layout app</a><a href="/tube-bend/en/">Tube bending calculator app</a></div>
+  </div>
+
   <footer>Outside-diameter layout per ASME B36.10. Always check the fit before welding. · <a href="${BASE}">Make a template for any size</a></footer>
 </div>
 </body>
@@ -225,7 +230,12 @@ ko = ko
   .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${koUrl}">`)
   .replace('<script>\n// ───', `<script>window.FORCE_LANG = 'ko'; window.EN_TEXT = ${JSON.stringify(EN_TEXT)};</script>\n<script>\n// ───`);
 fs.mkdirSync(path.join(TOOL, 'ko'), { recursive: true });
-fs.writeFileSync(path.join(TOOL, 'ko', 'index.html'), ko);
+// 한국어판은 아래쪽 앱 링크도 한국어 페이지로
+const koLinks = ko.replace('<a href="/dummy-support/en/">Pipe Saddle &amp; Trunnion App</a>', '<a href="/dummy-support/">더미 서포트 계산기</a>')
+  .replace('<a href="/pipe-iso/en/">Pipe ISO Calculator</a>', '<a href="/pipe-iso/">배관 ISO 계산기</a>')
+  .replace('<a href="/boilermaker/en/">Boilermaker Layout Calculator</a>', '<a href="/boilermaker/">제관 계산기</a>')
+  .replace('<a href="/tube-bend/en/">Tube Bending Calculator</a>', '<a href="/tube-bend/">튜브 밴딩 마킹</a>');
+fs.writeFileSync(path.join(TOOL, 'ko', 'index.html'), koLinks);
 
 // ── 4) sitemap.xml / robots.txt ──
 const pages = [];

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de caldeiraria | Planificação de cone, redução e traçagem em chapa</title>
+<meta name="description" content="App Android para caldeireiros: planificação de cones e reduções, quadrado para redondo, bocal no tampo, corda para arco, curva gomada, volume de tanque e peso de chapa. PDF e DXF 1:1.">
+<link rel="canonical" href="https://gua091016.github.io/boilermaker/pt/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/boilermaker/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/boilermaker/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/boilermaker/ja/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/boilermaker/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/boilermaker/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/boilermaker/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/boilermaker/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/boilermaker/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de caldeiraria | Planificação de cone, redução e traçagem em chapa">
+<meta property="og:description" content="App Android para caldeireiros: planificação de cones e reduções, quadrado para redondo, bocal no tampo, corda para arco, curva gomada, volume de tanque e peso de chapa. PDF e DXF 1:1.">
+<meta property="og:url" content="https://gua091016.github.io/boilermaker/pt/">
+<meta property="og:image" content="https://gua091016.github.io/boilermaker/icon.png">
+<link rel="icon" href="../icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #5e6b76;
+    --line: #dce6ef;
+    --paper: #f3f5f7;
+    --surface: #ffffff;
+    --blue: #1d5c8f;
+    --deep: #123e68;
+    --red: #c8161e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { color: var(--ink); text-decoration: none; font-weight: 800; }
+  .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .lang a {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; text-decoration: none;
+  }
+  .lang a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+  .hero {
+    background: linear-gradient(120deg, #2a70a8, var(--deep));
+    color: #fff;
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero > * { position: relative; }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+  .hero p { margin: 10px 0 0; opacity: .9; max-width: 56ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badges span, .badges a {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+    color: #fff; text-decoration: none; border-radius: 999px; padding: 5px 12px; font-size: .9rem;
+  }
+
+  section { margin-top: 40px; }
+  h2 { font-size: 1.35rem; margin: 0 0 14px; }
+  .shots { display: grid; gap: 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .phones img { width: 100%; }
+  .shots img { height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .group h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--blue); }
+  .group ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .point { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: .95rem; }
+
+  .privacy { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  footer { margin: 48px 0 32px; color: var(--muted); font-size: .9rem; }
+
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Caldeiraria: planificação e traçagem","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"pt","description":"App Android para caldeireiros: planificação de cones e reduções, quadrado para redondo, bocal no tampo, corda para arco, curva gomada, volume de tanque e peso de chapa. PDF e DXF 1:1.","url":"https://gua091016.github.io/boilermaker/pt/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script src="/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="/">KOREA FITTER</a>
+    <div class="lang">
+      <a href="/boilermaker/" hreflang="ko" lang="ko">KO</a>
+      <a href="/boilermaker/en/" hreflang="en" lang="en">EN</a>
+      <a href="/boilermaker/ja/" hreflang="ja" lang="ja">JA</a>
+      <a href="/boilermaker/es/" hreflang="es" lang="es">ES</a>
+      <a href="/boilermaker/pt/" hreflang="pt" lang="pt" aria-current="page">PT</a>
+      <a href="/boilermaker/de/" hreflang="de" lang="de">DE</a>
+      <a href="/boilermaker/fr/" hreflang="fr" lang="fr">FR</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Caldeiraria: planificação e traçagem</h1>
+      <p>Calculadora de caldeiraria para o caldeireiro que faz a traçagem direto na chapa. Converta a corda do desenho em comprimento de arco para marcar o costado do tanque. Localize o centro do bocal no tampo e confira as cotas de corte. Para traçar um cone ou uma redução na chapa, informe os diâmetros e a altura e consulte a planificação do cone.</p>
+      <div class="badges">
+        <a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener">Disponível no Google Play</a>
+        <span>mm / inch</span>
+        <span>Sem anúncios · 16 idiomas</span>
+        <a href="../privacy.html">Política de privacidade</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section>
+    <h2>Telas</h2>
+    <div class="shots"><div class="phones">
+      <img src="../shots/pt-cone.webp" alt="Dados de cone e quadrado para redondo" width="540" height="960" loading="lazy">
+      <img src="../shots/pt-shell.webp" alt="Dados de costado e bocal no tampo" width="540" height="960" loading="lazy">
+      <img src="../shots/pt-head.webp" alt="Tabela de corte do bocal" width="540" height="960" loading="lazy">
+      <img src="../shots/pt-s2r.webp" alt="Planificação de quadrado para redondo" width="540" height="960" loading="lazy">
+      <img src="../shots/pt-branch.webp" alt="Corte da derivação e furo no tubo" width="540" height="960" loading="lazy">
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Traçagem de costados e tampos</h2>
+    <div class="group"><ul>
+      <li><b>Corda → arco</b> — converte a corda do desenho no comprimento de arco na superfície do costado. Marcação por fora ou por dentro, vários bocais de uma vez (tabela de divisões), e também arco → corda e ângulo → arco</li>
+      <li><b>Furo no tampo</b> — tampos 2:1 elípticos, torisféricos 10 %, ASME F&amp;D, Korbbogen e hemisféricos. Distância pela superfície do topo e da linha de tangência até o centro do bocal, planificação do furo e corte do bocal (12 / 16 / 24 / 32 divisões)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Costados · tampos · tanques</h2>
+    <div class="group"><ul>
+      <li><b>Calandragem do costado</b> — perímetro, número de chapas, distribuição, peso</li>
+      <li><b>Disco do tampo</b> — diâmetro e peso</li>
+      <li>Volume de tanque horizontal / vertical por nível</li>
+      <li>Sela de tanque · pétalas de esfera · serpentina meia-cana</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Traçado de cones e transições</h2>
+    <div class="group"><ul>
+      <li>Planificação de cone (redução concêntrica) · redução excêntrica · cone com rebordo</li>
+      <li>Quadrado para redondo · retângulo para redondo · quadrado para redondo excêntrico</li>
+      <li>Tremonha · tremonha excêntrica (forma real das 4 chapas, ângulos de dobra)</li>
+      <li>Bocal no cone (vertical · horizontal)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Tubulação · curvas</h2>
+    <div class="group"><ul>
+      <li>Derivação 90° (tê, boca de lobo) · lateral · bifurcação Y (calça)</li>
+      <li>Curva em gomos (2 peças) · curva gomada · corte inclinado de tubo</li>
+      <li><b>Redução no tubo</b> — cortes em V para fechar a ponta do tubo em redução concêntrica ou excêntrica</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Chapa · estruturas · marcação</h2>
+    <div class="group"><ul>
+      <li><b>Escora diagonal</b> — boca de lobo numa ponta e corte plano na outra, as duas de uma vez</li>
+      <li>Helicoide de rosca transportadora · segmentos de anel (flange de chapa) · planificação de dobra (fator K)</li>
+      <li>Escadas (banzos · degraus) · esquadro por diagonais</li>
+      <li>Furação em círculo (PCD)</li>
+      <li>Cálculo de peso de chapa, tubo, viga H, cantoneira, perfil U, tubo quadrado, perfil U enrijecido</li>
+      <li><b>Solda</b> — MAG, arame tubular, TIG, eletrodo; varetas TIG de 1 m e metros de arame</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Por que é diferente</h2>
+    <div class="group"><ul>
+      <li>Cotas desenhadas na figura: sempre &quot;de onde até onde&quot;</li>
+      <li>Folhas de marcação em PDF e desenhos DXF (Pro): meça o DXF no CAD e você tem suas medidas, 1:1</li>
+      <li>mm / polegadas (frações de 1/16″, pés); decimais com ponto ou vírgula</li>
+      <li>Teclado de calculadora em todos os campos (+ − × ÷ · sin · cos · √)</li>
+      <li>Busque com palavras da oficina: arco, tampo, redução, tê, tremonha, calça …</li>
+      <li>Funciona offline, sem anúncios</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Uso grátis e Pro</h2>
+    <div class="group">
+      <p>Teste tudo grátis e sem limite por 3 dias após instalar. Depois, são 3 cálculos grátis por semana somando todas as ferramentas (reinicia toda segunda-feira). Abrir uma ferramenta ou alterar dados não conta.</p>
+      <p>O Pro vem como assinatura mensal ou anual, ou compra única vitalícia: cálculos ilimitados e exportação PDF e DXF. Cancele a assinatura quando quiser no Google Play; restaure suas compras no app.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mais ferramentas para tubulação e caldeiraria</h2>
+    <ul class="guide-links">
+      <li><a href="/pipe-iso/pt/">Isométrico de tubulação e corte</a></li>
+      <li><a href="/dummy-support/pt/">Boca de lobo e trunnion</a></li>
+      <li><a href="/tube-bend/pt/">Marcas e ganho para dobrar tubos</a></li>
+      <li><a href="/pipe-saddle-template/">Gabarito PDF grátis de boca de lobo (em inglês)</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>© KOREA FITTER · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a></footer>
+</div>
+</body>
+</html>

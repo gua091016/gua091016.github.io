@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blechabwicklung App | Kegel abwickeln, Stutzen im Boden, Sehne → Bogen</title>
+<meta name="description" content="Android-App für Behälter- und Apparatebau: Kegel- und Reduzierungsabwicklung, eckig auf rund, Stutzenlöcher in Böden, Sehne in Bogenlänge, Segmentbogen, Behälterinhalt und Gewicht. PDF und 1:1-DXF.">
+<link rel="canonical" href="https://gua091016.github.io/boilermaker/de/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/boilermaker/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/boilermaker/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/boilermaker/ja/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/boilermaker/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/boilermaker/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/boilermaker/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/boilermaker/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/boilermaker/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blechabwicklung App | Kegel abwickeln, Stutzen im Boden, Sehne → Bogen">
+<meta property="og:description" content="Android-App für Behälter- und Apparatebau: Kegel- und Reduzierungsabwicklung, eckig auf rund, Stutzenlöcher in Böden, Sehne in Bogenlänge, Segmentbogen, Behälterinhalt und Gewicht. PDF und 1:1-DXF.">
+<meta property="og:url" content="https://gua091016.github.io/boilermaker/de/">
+<meta property="og:image" content="https://gua091016.github.io/boilermaker/icon.png">
+<link rel="icon" href="../icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #5e6b76;
+    --line: #dce6ef;
+    --paper: #f3f5f7;
+    --surface: #ffffff;
+    --blue: #1d5c8f;
+    --deep: #123e68;
+    --red: #c8161e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { color: var(--ink); text-decoration: none; font-weight: 800; }
+  .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .lang a {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; text-decoration: none;
+  }
+  .lang a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+  .hero {
+    background: linear-gradient(120deg, #2a70a8, var(--deep));
+    color: #fff;
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero > * { position: relative; }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+  .hero p { margin: 10px 0 0; opacity: .9; max-width: 56ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badges span, .badges a {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+    color: #fff; text-decoration: none; border-radius: 999px; padding: 5px 12px; font-size: .9rem;
+  }
+
+  section { margin-top: 40px; }
+  h2 { font-size: 1.35rem; margin: 0 0 14px; }
+  .shots { display: grid; gap: 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .phones img { width: 100%; }
+  .shots img { height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .group h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--blue); }
+  .group ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .point { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: .95rem; }
+
+  .privacy { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  footer { margin: 48px 0 32px; color: var(--muted); font-size: .9rem; }
+
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blechabwicklung und Anriss im Behälterbau","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"de","description":"Android-App für Behälter- und Apparatebau: Kegel- und Reduzierungsabwicklung, eckig auf rund, Stutzenlöcher in Böden, Sehne in Bogenlänge, Segmentbogen, Behälterinhalt und Gewicht. PDF und 1:1-DXF.","url":"https://gua091016.github.io/boilermaker/de/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script src="/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="/">KOREA FITTER</a>
+    <div class="lang">
+      <a href="/boilermaker/" hreflang="ko" lang="ko">KO</a>
+      <a href="/boilermaker/en/" hreflang="en" lang="en">EN</a>
+      <a href="/boilermaker/ja/" hreflang="ja" lang="ja">JA</a>
+      <a href="/boilermaker/es/" hreflang="es" lang="es">ES</a>
+      <a href="/boilermaker/pt/" hreflang="pt" lang="pt">PT</a>
+      <a href="/boilermaker/de/" hreflang="de" lang="de" aria-current="page">DE</a>
+      <a href="/boilermaker/fr/" hreflang="fr" lang="fr">FR</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Blechabwicklung und Anriss im Behälterbau</h1>
+      <p>Stutzen am Behältermantel anreißen? Ein Loch in einen gewölbten Boden schneiden? Die zwei häufigsten Abwicklungen im Behälter- und Apparatebau stehen vorne – dazu 34 weitere, in einer App.</p>
+      <p>Maße eingeben und Bogenlängen, Anrissmaße und Abwicklungen erhalten, die direkt aufs Blech übertragen werden können. Entwickelt von einem Rohrschlosser, der diese Arbeit auf der Baustelle macht; jede Formel ist mit 3D-Geometrie gegengeprüft.</p>
+      <div class="badges">
+        <a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener">Jetzt bei Google Play</a>
+        <span>mm / inch</span>
+        <span>Keine Werbung · 16 Sprachen</span>
+        <a href="../privacy.html">Datenschutzerklärung</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section>
+    <h2>Bildschirme</h2>
+    <div class="shots"><div class="phones">
+      <img src="../shots/de-cone.webp" alt="Eingabe für Kegel und eckig → rund" width="540" height="960" loading="lazy">
+      <img src="../shots/de-shell.webp" alt="Eingabe für Mantel und Stutzen im Boden" width="540" height="960" loading="lazy">
+      <img src="../shots/de-head.webp" alt="Schnitttabelle für den Stutzen" width="540" height="960" loading="lazy">
+      <img src="../shots/de-s2r.webp" alt="Abwicklung eckig → rund" width="540" height="960" loading="lazy">
+      <img src="../shots/de-branch.webp" alt="Abzweigschnitt und Loch im Hauptrohr" width="540" height="960" loading="lazy">
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Die zwei meistgenutzten Werkzeuge im Behälterbau</h2>
+    <div class="group"><ul>
+      <li><b>Sehne → Bogen</b> — rechnet die Sehne aus der Zeichnung in die Bogenlänge auf der Manteloberfläche um. Anriss außen oder innen, mehrere Stutzen auf einmal (Teilungstabelle), dazu Bogen → Sehne und Winkel → Bogen</li>
+      <li><b>Stutzenloch im Boden</b> — Halbellipsoid 2:1, Klöpperboden 10 %, ASME F&amp;D, Korbbogen und Halbkugel. Oberflächenabstand vom Scheitel und von der Tangentenlinie bis zur Stutzenmitte, Lochabwicklung und Stutzenzuschnitt (12 / 16 / 24 / 32 Teilungen)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Mäntel · Böden · Behälter</h2>
+    <div class="group"><ul>
+      <li><b>Mantel rollen</b> — Umfang, Anzahl Bleche, Blecheinteilung, Gewicht</li>
+      <li>Bodenzuschnitt (Rondendurchmesser)</li>
+      <li>Inhalt liegender / stehender Behälter nach Füllstand</li>
+      <li>Behältersattel · Kugelsegmente · Halbrohrschlange</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Kegel · Übergänge</h2>
+    <div class="group"><ul>
+      <li>Kegel / konzentrische Reduzierung · exzentrische Reduzierung · Kegel mit Krempe</li>
+      <li>Eckig → rund · Rechteck → rund · versetzt eckig → rund</li>
+      <li>Trichter · versetzter Trichter (wahre Form aller 4 Bleche, Kantwinkel)</li>
+      <li>Stutzen am Kegel (senkrecht · waagerecht)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Rohr · Bögen</h2>
+    <div class="group"><ul>
+      <li>Abzweig 90° (T-Stück) · Schrägabzweig · Hosenrohr</li>
+      <li>Gehrungsbogen · Segmentbogen · schräger Rohrschnitt</li>
+      <li><b>Geschnittene Reduzierung</b> — V-Schnitte, um ein Rohrende zur konzentrischen oder exzentrischen Reduzierung zu schließen</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Blech · Stahlbau · Anriss</h2>
+    <div class="group"><ul>
+      <li><b>Diagonalstrebe</b> — Sattelschnitt an einem Ende, Planschnitt am anderen, beide auf einmal</li>
+      <li>Schneckenwendel · Ringsegmente (Flansch aus Blech) · Biegeabwicklung (K-Faktor)</li>
+      <li>Treppen (Wangen · Stufen) · Winkelprüfung (Diagonalen)</li>
+      <li>Lochkreis (PCD)</li>
+      <li><b>Gewicht</b> — Blech, Rohr, HEB/IPE, Winkel, U-Profil, Vierkantrohr, C-Profil</li>
+      <li><b>Schweißgut</b> — MAG, Fülldraht, WIG, Elektrode; WIG-Stäbe (1 m) und Drahtlänge (m)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Was anders ist</h2>
+    <div class="group"><ul>
+      <li>Maße direkt im Bild – immer „von wo bis wo“</li>
+      <li>PDF-Anrissblätter und DXF-Zeichnungen (Pro) – im CAD gemessen ergibt das DXF genau Ihre Eingabemaße, 1:1</li>
+      <li>mm / Zoll (1/16″-Brüche, Fuß-Eingabe); Dezimalpunkt oder -komma</li>
+      <li>Rechner-Tastatur in jedem Feld (+ − × ÷ · sin · cos · √)</li>
+      <li>Suche mit Werkstattbegriffen: Bogen, Boden, Reduzierung, T-Stück, Trichter, Hosenrohr …</li>
+      <li>Funktioniert offline, keine Werbung</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Kostenlos nutzen und Pro</h2>
+    <div class="group">
+      <p>Nach der Installation 3 Tage alle Funktionen unbegrenzt testen. Danach 3 kostenlose Berechnungen pro Woche über alle Werkzeuge (jeden Montag zurückgesetzt). Werkzeug öffnen oder Werte ändern zählt nicht.</p>
+      <p>Pro gibt es als Monats- oder Jahresabo oder als einmaligen Kauf auf Lebenszeit: unbegrenzte Berechnungen plus PDF- und DXF-Export. Abos jederzeit in Google Play kündbar; Käufe lassen sich in der App wiederherstellen.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Weitere Werkzeuge für Rohr und Blech</h2>
+    <ul class="guide-links">
+      <li><a href="/pipe-iso/de/">Rohrleitungs-Isometrie und Zuschnitt</a></li>
+      <li><a href="/dummy-support/de/">Sattelschnitt und Trunnion</a></li>
+      <li><a href="/tube-bend/de/">Biegemarken und Schnittlänge</a></li>
+      <li><a href="/pipe-saddle-template/">Kostenlose Sattelschablone als PDF (englisch)</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>© KOREA FITTER · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a></footer>
+</div>
+</body>
+</html>

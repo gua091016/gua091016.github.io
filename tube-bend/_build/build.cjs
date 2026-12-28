@@ -1,10 +1,10 @@
-// 튜빙앱 소개 페이지 생성: node tube-bend/_build/build.cjs → tube-bend/index.html(ko), tube-bend/en/index.html(en)
+// 튜빙앱 소개 페이지 생성: node tube-bend/_build/build.cjs → tube-bend/index.html(ko), tube-bend/<언어>/index.html
 // Google Play 에 공개되면 LIVE 를 true 로 바꾸고 다시 실행 (설치 버튼이 생김)
 const fs=require('fs'),path=require('path');
 const LIVE=true;
 const B='https://gua091016.github.io/tube-bend/';
 const T={
-ko:{url:B,lang:'ko',up:'',home:'../',brand:'코리아피터',other:['en/','English'],
+ko:{url:B,lang:'ko',up:'',home:'../',brand:'코리아피터',
 title:'튜브 벤딩 계산 앱 | 마킹 위치·게인·절단 길이 - 튜브 밴딩 마킹',
 desc:'튜브 벤딩 마킹 위치, 게인, 절단 길이를 계산하는 핸드 밴더용 앱. 아이소로 그리고 센터값만 넣으면 옵셋·롤링까지 계산하고 3D로 확인합니다. 벤딩 공식도 정리했습니다.',
 h1:'튜브 밴딩 마킹',lead:'아이소로 튜브 라인을 그리고 센터값만 넣으면, 핸드 밴더로 접을 마킹 위치를 시작 끝 기준으로 한 번에 계산합니다. 밴딩 각도와 돌림 방향, 절단 길이까지 함께 나옵니다.',
@@ -16,7 +16,7 @@ gt:[['밴딩 각도','게인(중심 반경 R 기준)','R 30 mm일 때'],['90°',
 oh:'옵셋 벤딩 길이',ot:[['각도','대각 센터 길이','진행 길이'],['22.5°','옵셋 × 2.613','옵셋 × 2.414'],['45°','옵셋 × 1.414','옵셋 × 1.000'],['67.5°','옵셋 × 1.082','옵셋 × 0.414']],on:'예: 옵셋 180 mm를 45°로 넘기면 대각 센터 길이는 254.6 mm입니다. 표의 값은 계산상 치수이고, 실제 값은 밴더와 튜브 재질에 따라 달라지니 시험 밴딩으로 확인하세요.',
 qh:'자주 묻는 질문',q:[['무료로 쓸 수 있나요?','처음 3일은 모든 기능을 무료로 체험합니다(자동 결제 없음). 이후에는 매주 5개 라인까지 마킹을 무료로 계산할 수 있고, Pro는 월 구독 · 연 구독 · 평생 1회 구매 중에서 고릅니다.'],['인터넷이 없어도 되나요?','계산은 휴대폰 안에서 합니다. 무료 체험 확인과 결제, 업데이트 확인에는 인터넷이 필요합니다.'],['다른 회사 밴더도 되나요?','기성품 밴더 표가 들어 있고, 목록에 없는 밴더는 시험 밴딩 값을 넣어 내 밴더로 보정할 수 있습니다.']],
 ph:'그린 라인과 입력한 치수, 밴더 설정은 휴대폰 안에만 저장됩니다. 서버에는 무료 체험을 한 번만 드리기 위한 암호화된 기기 값과 체험 시작 시각만 남습니다.',pv:'개인정보처리방침',tm:'이용약관',anchor:''},
-en:{url:B+'en/',lang:'en',up:'../',home:'../../',brand:'KOREA FITTER',other:['../','한국어'],
+en:{url:B+'en/',lang:'en',up:'../',home:'../../',brand:'KOREA FITTER',
 title:'Tube Bending Calculator App | Bend Marks, Gain & Cut Length',
 desc:'Tube bending calculator for hand benders. Draw the tubing in isometric, enter center lengths and get bend marks, gain, offsets and cut length, then check it in 3D. Formulas included.',
 h1:'Tube Bending Calculator',lead:'Draw the tube run in isometric and enter the center-to-center lengths. The app gives every bend mark measured from one end, with bend angle, rotation and cut length, before you make the first bend.',
@@ -28,12 +28,81 @@ gt:[['Bend angle','Gain (R = centerline radius)','With R = 1"'],['90°','about 0
 oh:'Offset bend multipliers',ot:[['Angle','Travel (center to center)','Run'],['22.5°','offset × 2.613','offset × 2.414'],['45°','offset × 1.414','offset × 1.000'],['67.5°','offset × 1.082','offset × 0.414']],on:'Example: a 7" offset at 45° has a travel of 9.9". These are calculated dimensions. Real bends vary with the bender and tube material, so confirm with a trial bend.',
 qh:'Questions',q:[['Is it free?','All features are free to try for the first 3 days, with no automatic charge. After that you can calculate marks for 5 lines a week for free. Pro is available monthly, yearly or as a one-time lifetime purchase.'],['Does it work offline?','Calculations run on your phone. Internet is needed to verify the free trial, make a purchase and check for updates.'],['Will it work with my bender?','Tables for common hand benders are built in. If yours is not listed, enter the result of a trial bend to correct it.']],
 ph:'Your sketches, dimensions and bender settings stay on your phone. The only server record is an encrypted device value and the trial start time, used to give the free trial once per device.',pv:'Privacy policy',tm:'Terms of use',anchor:'#en'}};
+T.ja={title:'チューブ曲げ計算アプリ｜曲げマーキング位置・ゲイン・切断長さ',
+desc:'ハンドベンダー用のチューブ・配管曲げ計算アプリ。アイソメで描いて芯〜芯の寸法を入れると、マーキング位置、ゲイン、オフセット、切断長さを計算し、3Dで確認できます。計算式も掲載。',
+h1:'チューブ曲げマーキング計算',lead:'アイソメでチューブラインを描き、芯〜芯の寸法を入れるだけ。すべての曲げマークを片端からの距離で表示し、曲げ角度・振り・切断長さも一緒に出ます。',
+play:'Google Play で入手',badges:['3/16"–1 1/4" · 6–30 mm','16言語 · mm / inch','広告なし'],
+sh:'画面',shots:[['sketch','描いて寸法を入れる','アイソメ画面に指で描きます。'],['result','マークを一度に','片端からの位置と切断長さ。'],['3d','曲げる前に3Dで確認','赤い帯がマーキング位置です。'],['job','複数ラインを1つの作業に','まとめて見て干渉を確認。'],['gather','間隔合わせ','複数ラインを一定の間隔に。'],['fan','扇形曲げ','角を回る束のマーキング。']],
+fh:'機能',f:[['アイソメスケッチ',['線は6方向にそろいます','線をタップして芯〜芯の長さを入力','22.5°・45°・67.5°の傾きとローリング','斜辺・進み・オフセットのどれか1つで残りを計算']],['曲げマーキング',['片端基準のマーキング位置','曲げ角度と振り（U字・Z字・90°）','ゲイン込みの切断長さ','継手まわりの直線不足を警告']],['ベンダー設定',['0目盛・角度目盛に対応','市販ベンダーの表を内蔵','試し曲げで自分のベンダーを補正']],['複数ライン',['プロジェクトと製作一覧','ライン同士の干渉確認','間隔合わせ・扇形曲げ・束']]],
+gh:'チューブ曲げの計算式：ゲインと切断長さ',gp:['チューブは角ではなく半径に沿って曲がるため、必要な長さは芯〜芯寸法の合計より短くなります。この差がゲインです。'],
+gt:[['曲げ角度','ゲイン（R＝中心半径）','R 30 mm の場合'],['90°','約 0.429 × R','約 12.9 mm'],['45°','約 0.043 × R','約 1.3 mm']],gf:'ゲイン = 2 × R × tan(角度 ÷ 2) − R × 角度(ラジアン)  ·  切断長さ = 芯〜芯寸法の合計 − ゲインの合計',
+oh:'オフセット曲げの係数',ot:[['角度','斜辺（芯〜芯）','進み'],['22.5°','オフセット × 2.613','オフセット × 2.414'],['45°','オフセット × 1.414','オフセット × 1.000'],['67.5°','オフセット × 1.082','オフセット × 0.414']],on:'例：オフセット180 mmを45°で逃がすと、斜辺は254.6 mmです。表は計算上の値です。実際の値はベンダーや材質で変わるため、試し曲げで確認してください。',
+qh:'よくある質問',q:[['無料で使えますか？','最初の3日間は全機能を無料で試せます（自動課金なし）。その後は毎週5ラインまで無料で計算できます。Proは月額・年額・買い切りから選べます。'],['オフラインで使えますか？','計算は端末内で行います。無料体験の確認、購入、アップデート確認にはインターネットが必要です。'],['手持ちのベンダーに対応しますか？','市販ベンダーの表を内蔵しています。一覧にない場合は、試し曲げの結果を入力して補正できます。']],
+ph:'スケッチ・寸法・ベンダー設定は端末内にのみ保存されます。サーバーに残るのは、無料体験を1台1回にするための暗号化された端末値と体験開始時刻だけです。',pv:'プライバシーポリシー',tm:'利用規約'};
+T.es={title:'Calculadora para doblar tubo | Marcas de doblez, ganancia y longitud de corte',
+desc:'App para doblar tubo con dobladora manual. Dibuja la línea en isométrico, escribe las medidas entre centros y obtén marcas, ganancia, desvíos y longitud de corte, con vista 3D. Incluye fórmulas.',
+h1:'Calculadora de doblado de tubos',lead:'Dibuja la línea en isométrico y escribe las medidas de centro a centro. La app da todas las marcas medidas desde un extremo, con ángulo, giro y longitud de corte, antes del primer doblez.',
+play:'Disponible en Google Play',badges:['3/16"–1 1/4" · 6–30 mm','16 idiomas · pulgadas / mm','Sin anuncios'],
+sh:'Pantallas',shots:[['sketch','Dibuja y pon medidas','Con el dedo en la cuadrícula isométrica.'],['result','Todas las marcas juntas','Desde un extremo, con longitud de corte.'],['3d','Revísalo en 3D','Las bandas rojas son las marcas.'],['job','Varias líneas en un trabajo','Míralas juntas y revisa la holgura.'],['gather','Juntar líneas','Con separación uniforme.'],['fan','Doblado en abanico','Marcas para haces que giran en esquina.']],
+fh:'Funciones',f:[['Croquis isométrico',['Las líneas se ajustan a 6 direcciones','Toca una línea para escribir su medida entre centros','Desvíos de 22.5° / 45° / 67.5° y rodados','Escribe diagonal, avance o desvío y obtén el resto']],['Marcas de doblez',['Posiciones medidas desde un extremo','Ángulo y giro (U, Z, 90°)','Longitud de corte con la ganancia incluida','Aviso de tramos rectos cortos junto a conexiones']],['Ajuste de la dobladora',['Alineación a la marca 0 o a la de grados','Tablas de dobladoras comunes','Corrige la tuya con un doblez de prueba']],['Varias líneas',['Proyectos y lista de fabricación','Control de holgura entre líneas','Juntar líneas, abanico y haces']]],
+gh:'Fórmula de ganancia y longitud de corte',gp:['El tubo sigue un radio y no una esquina viva, por eso se necesita menos tubo que la suma de las medidas entre centros. Esa diferencia es la ganancia.'],
+gt:[['Ángulo','Ganancia (R = radio al eje)','Con R = 30 mm'],['90°','aprox. 0.429 × R','aprox. 12.9 mm'],['45°','aprox. 0.043 × R','aprox. 1.3 mm']],gf:'Ganancia = 2 × R × tan(ángulo ÷ 2) − R × ángulo (radianes)  ·  Longitud de corte = suma entre centros − ganancia total',
+oh:'Factores para desvíos',ot:[['Ángulo','Diagonal (entre centros)','Avance'],['22.5°','desvío × 2.613','desvío × 2.414'],['45°','desvío × 1.414','desvío × 1.000'],['67.5°','desvío × 1.082','desvío × 0.414']],on:'Ejemplo: un desvío de 180 mm a 45° tiene una diagonal de 254.6 mm. Son medidas calculadas; el doblez real varía según la dobladora y el material, así que confirma con una prueba.',
+qh:'Preguntas',q:[['¿Es gratis?','Todas las funciones son gratis los primeros 3 días, sin cobro automático. Después puedes calcular gratis 5 líneas por semana. Pro es mensual, anual o compra única de por vida.'],['¿Funciona sin internet?','Los cálculos se hacen en el teléfono. Se necesita internet para verificar la prueba gratis, comprar y buscar actualizaciones.'],['¿Sirve con mi dobladora?','Incluye tablas de dobladoras comunes. Si la tuya no está, escribe el resultado de un doblez de prueba para corregirla.']],
+ph:'Tus croquis, medidas y ajustes quedan en tu teléfono. En el servidor solo se guarda un valor cifrado del dispositivo y la hora de inicio de la prueba, para darla una vez por dispositivo.',pv:'Política de privacidad',tm:'Términos de uso'};
+T.pt={title:'Calculadora para dobrar tubos | Marcas de dobra, ganho e comprimento de corte',
+desc:'App para curvar tubo com curvadora manual. Desenhe a linha em isométrico, informe as medidas entre centros e veja marcas, ganho, desvios e comprimento de corte, com vista 3D. Inclui fórmulas.',
+h1:'Calculadora de dobra de tubos',lead:'Desenhe a linha em isométrico e informe as medidas de centro a centro. O app mostra todas as marcas medidas de uma ponta, com ângulo, giro e comprimento de corte, antes da primeira dobra.',
+play:'Disponível no Google Play',badges:['3/16"–1 1/4" · 6–30 mm','16 idiomas · polegadas / mm','Sem anúncios'],
+sh:'Telas',shots:[['sketch','Desenhe e informe as medidas','Com o dedo na malha isométrica.'],['result','Todas as marcas juntas','De uma ponta, com comprimento de corte.'],['3d','Confira em 3D','As faixas vermelhas são as marcas.'],['job','Várias linhas em um trabalho','Veja juntas e confira a folga.'],['gather','Juntar linhas','Com espaçamento uniforme.'],['fan','Dobra em leque','Marcas para feixes que viram a esquina.']],
+fh:'Recursos',f:[['Croqui isométrico',['As linhas seguem 6 direções','Toque na linha para informar a medida entre centros','Desvios de 22,5° / 45° / 67,5° e rolados','Informe diagonal, avanço ou desvio e veja o resto']],['Marcas de dobra',['Posições medidas de uma ponta','Ângulo e giro (U, Z, 90°)','Comprimento de corte já com o ganho','Aviso de trecho reto curto junto às conexões']],['Ajuste da curvadora',['Alinhamento na marca 0 ou na de graus','Tabelas de curvadoras comuns','Corrija a sua com uma dobra de teste']],['Várias linhas',['Projetos e lista de fabricação','Verificação de folga entre linhas','Juntar linhas, leque e feixes']]],
+gh:'Fórmula do ganho e do comprimento de corte',gp:['O tubo segue um raio, não um canto vivo. Por isso o tubo necessário é menor que a soma das medidas entre centros. Essa diferença é o ganho.'],
+gt:[['Ângulo','Ganho (R = raio no eixo)','Com R = 30 mm'],['90°','aprox. 0,429 × R','aprox. 12,9 mm'],['45°','aprox. 0,043 × R','aprox. 1,3 mm']],gf:'Ganho = 2 × R × tan(ângulo ÷ 2) − R × ângulo (radianos)  ·  Comprimento de corte = soma entre centros − ganho total',
+oh:'Fatores para desvios',ot:[['Ângulo','Diagonal (entre centros)','Avanço'],['22,5°','desvio × 2,613','desvio × 2,414'],['45°','desvio × 1,414','desvio × 1,000'],['67,5°','desvio × 1,082','desvio × 0,414']],on:'Exemplo: um desvio de 180 mm a 45° tem diagonal de 254,6 mm. São medidas calculadas; a dobra real varia com a curvadora e o material, então confirme com uma dobra de teste.',
+qh:'Perguntas',q:[['É grátis?','Todos os recursos são grátis nos primeiros 3 dias, sem cobrança automática. Depois você calcula 5 linhas por semana grátis. O Pro é mensal, anual ou compra única vitalícia.'],['Funciona offline?','Os cálculos são feitos no celular. A internet é necessária para verificar o teste grátis, comprar e buscar atualizações.'],['Serve para a minha curvadora?','Há tabelas de curvadoras comuns. Se a sua não estiver na lista, informe o resultado de uma dobra de teste para corrigi-la.']],
+ph:'Seus croquis, medidas e ajustes ficam no celular. No servidor fica apenas um valor criptografado do aparelho e a hora de início do teste, para concedê-lo uma vez por aparelho.',pv:'Política de privacidade',tm:'Termos de uso'};
+T.de={title:'Rohr biegen berechnen – App | Biegemarken, gestreckte Länge & Etage',
+desc:'Biegerechner-App für Handbieger. Leitung isometrisch zeichnen, Mittenmaße eingeben und Biegemarken, Verkürzung, Etagen und Schnittlänge ablesen, mit 3D-Ansicht. Mit Formeln.',
+h1:'Rohrbiege-Rechner',lead:'Leitung isometrisch zeichnen und die Maße von Mitte zu Mitte eingeben. Die App zeigt alle Biegemarken ab einem Rohrende, mit Winkel, Verdrehung und Schnittlänge, noch vor der ersten Biegung.',
+play:'Jetzt bei Google Play',badges:['3/16"–1 1/4" · 6–30 mm','16 Sprachen · Zoll / mm','Keine Werbung'],
+sh:'Bildschirme',shots:[['sketch','Zeichnen und Maße eingeben','Mit dem Finger im isometrischen Raster.'],['result','Alle Marken auf einmal','Ab einem Ende, mit Schnittlänge.'],['3d','In 3D prüfen','Rote Bänder zeigen die Marken.'],['job','Mehrere Leitungen je Auftrag','Zusammen ansehen und Abstand prüfen.'],['gather','Leitungen zusammenführen','Mit gleichmäßigem Abstand.'],['fan','Fächerbiegen','Marken für Bündel um die Ecke.']],
+fh:'Funktionen',f:[['Isometrische Skizze',['Linien rasten in 6 Richtungen ein','Linie antippen und Mittenmaß eingeben','Schrägen mit 22,5° / 45° / 67,5° und räumliche Etagen','Schräge, Länge oder Versatz eingeben, der Rest wird berechnet']],['Biegemarken',['Positionen ab einem Rohrende','Biegewinkel und Verdrehung (U, Z, 90°)','Schnittlänge mit eingerechneter Verkürzung','Warnung bei zu kurzen Geraden an Verschraubungen']],['Biegereinstellung',['Anlegen an 0-Marke oder Gradmarke','Tabellen gängiger Handbieger','Eigenen Bieger per Probebiegung korrigieren']],['Mehrere Leitungen',['Projekte und Fertigungsliste','Abstandsprüfung zwischen Leitungen','Zusammenführen, Fächerbiegen, Bündel']]],
+gh:'Formel: Verkürzung und Schnittlänge beim Rohrbiegen',gp:['Das Rohr folgt einem Radius statt einer scharfen Ecke. Deshalb wird weniger Rohr gebraucht als die Summe der Mittenmaße. Diese Differenz ist die Verkürzung (Gain).'],
+gt:[['Biegewinkel','Verkürzung (R = Radius der Rohrachse)','Bei R = 30 mm'],['90°','ca. 0,429 × R','ca. 12,9 mm'],['45°','ca. 0,043 × R','ca. 1,3 mm']],gf:'Verkürzung = 2 × R × tan(Winkel ÷ 2) − R × Winkel (Bogenmaß)  ·  Schnittlänge = Summe der Mittenmaße − gesamte Verkürzung',
+oh:'Faktoren für Etagen',ot:[['Winkel','Schräge (Mitte zu Mitte)','Länge'],['22,5°','Versatz × 2,613','Versatz × 2,414'],['45°','Versatz × 1,414','Versatz × 1,000'],['67,5°','Versatz × 1,082','Versatz × 0,414']],on:'Beispiel: Ein Versatz von 180 mm bei 45° ergibt eine Schräge von 254,6 mm. Das sind Rechenwerte; das Ergebnis hängt von Bieger und Material ab, bitte mit einer Probebiegung prüfen.',
+qh:'Fragen',q:[['Ist die App kostenlos?','In den ersten 3 Tagen sind alle Funktionen kostenlos, ohne automatische Abbuchung. Danach sind 5 Leitungen pro Woche kostenlos. Pro gibt es monatlich, jährlich oder als einmaligen Dauerkauf.'],['Funktioniert sie offline?','Gerechnet wird auf dem Handy. Internet wird für die Prüfung der Testphase, Käufe und Updates gebraucht.'],['Passt sie zu meinem Bieger?','Tabellen gängiger Handbieger sind enthalten. Fehlt Ihrer, geben Sie das Ergebnis einer Probebiegung ein.']],
+ph:'Skizzen, Maße und Biegereinstellungen bleiben auf dem Handy. Auf dem Server liegen nur ein verschlüsselter Gerätewert und der Beginn der Testphase, damit sie einmal pro Gerät gilt.',pv:'Datenschutzerklärung',tm:'Nutzungsbedingungen'};
+T.fr={title:'Calcul cintrage de tube – appli | Repères, gain et longueur de coupe',
+desc:'Appli de calcul de cintrage pour cintreuse à main. Dessinez la ligne en isométrique, saisissez les entraxes et obtenez repères, gain, déports et longueur de coupe, avec vue 3D. Formules incluses.',
+h1:'Calculateur de cintrage de tube',lead:'Dessinez la ligne en isométrique et saisissez les entraxes. L’appli donne tous les repères mesurés depuis une extrémité, avec angle, rotation et longueur de coupe, avant le premier cintrage.',
+play:'Disponible sur Google Play',badges:['3/16"–1 1/4" · 6–30 mm','16 langues · pouces / mm','Sans publicité'],
+sh:'Écrans',shots:[['sketch','Dessinez et entrez les cotes','Au doigt sur la grille isométrique.'],['result','Tous les repères d’un coup','Depuis une extrémité, avec longueur de coupe.'],['3d','Vérifiez en 3D','Les bandes rouges sont les repères.'],['job','Plusieurs lignes par chantier','Voyez-les ensemble et contrôlez les écarts.'],['gather','Regrouper les lignes','Avec un écart régulier.'],['fan','Cintrage en éventail','Repères pour faisceaux en angle.']],
+fh:'Fonctions',f:[['Croquis isométrique',['Les lignes suivent 6 directions','Touchez une ligne pour saisir son entraxe','Déports à 22,5° / 45° / 67,5° et déports roulés','Entrez diagonale, avance ou déport, le reste est calculé']],['Repères de cintrage',['Positions mesurées depuis une extrémité','Angle et rotation (U, Z, 90°)','Longueur de coupe, gain compris','Alerte si la partie droite est trop courte près d’un raccord']],['Réglage de la cintreuse',['Alignement sur le repère 0 ou l’angle','Tables de cintreuses courantes','Corrigez la vôtre avec un cintrage d’essai']],['Plusieurs lignes',['Projets et liste de fabrication','Contrôle des écarts entre lignes','Regroupement, éventail et faisceaux']]],
+gh:'Formule du gain et de la longueur de coupe',gp:['Le tube suit un rayon et non un angle vif : il en faut donc moins que la somme des entraxes. Cette différence est le gain.'],
+gt:[['Angle','Gain (R = rayon à l’axe)','Avec R = 30 mm'],['90°','env. 0,429 × R','env. 12,9 mm'],['45°','env. 0,043 × R','env. 1,3 mm']],gf:'Gain = 2 × R × tan(angle ÷ 2) − R × angle (radians)  ·  Longueur de coupe = somme des entraxes − gain total',
+oh:'Coefficients pour les déports',ot:[['Angle','Diagonale (entraxe)','Avance'],['22,5°','déport × 2,613','déport × 2,414'],['45°','déport × 1,414','déport × 1,000'],['67,5°','déport × 1,082','déport × 0,414']],on:'Exemple : un déport de 180 mm à 45° donne une diagonale de 254,6 mm. Ce sont des cotes calculées ; le résultat réel dépend de la cintreuse et du tube, vérifiez par un cintrage d’essai.',
+qh:'Questions',q:[['Est-ce gratuit ?','Toutes les fonctions sont gratuites pendant 3 jours, sans prélèvement automatique. Ensuite, 5 lignes par semaine sont gratuites. Pro existe en mensuel, annuel ou achat unique à vie.'],['Fonctionne-t-elle hors ligne ?','Les calculs se font sur le téléphone. Internet sert à vérifier l’essai gratuit, à acheter et à chercher les mises à jour.'],['Convient-elle à ma cintreuse ?','Des tables de cintreuses courantes sont incluses. Si la vôtre manque, saisissez le résultat d’un cintrage d’essai.']],
+ph:'Vos croquis, cotes et réglages restent sur le téléphone. Le serveur ne garde qu’une valeur chiffrée de l’appareil et l’heure de début de l’essai, pour l’accorder une fois par appareil.',pv:'Politique de confidentialité',tm:'Conditions d’utilisation'};
+T.id={title:'Kalkulator Bending Tubing | Tanda Tekuk, Gain & Panjang Potong',
+desc:'Aplikasi hitung bending tubing untuk bender tangan. Gambar jalur isometrik, isi ukuran senter ke senter, lalu dapatkan tanda tekuk, gain, offset, dan panjang potong dengan tampilan 3D. Lengkap dengan rumus.',
+h1:'Kalkulator Bending Tubing',lead:'Gambar jalur tubing secara isometrik dan isi ukuran senter ke senter. Aplikasi memberi semua tanda tekuk yang diukur dari satu ujung, lengkap dengan sudut, putaran, dan panjang potong sebelum tekukan pertama.',
+play:'Dapatkan di Google Play',badges:['3/16"–1 1/4" · 6–30 mm','16 bahasa · inci / mm','Tanpa iklan'],
+sh:'Tampilan',shots:[['sketch','Gambar dan isi ukuran','Dengan jari di kisi isometrik.'],['result','Semua tanda sekaligus','Dari satu ujung, dengan panjang potong.'],['3d','Periksa dalam 3D','Pita merah adalah posisi tanda.'],['job','Banyak jalur dalam satu pekerjaan','Lihat bersama dan cek celahnya.'],['gather','Kumpulkan jalur','Dengan jarak yang rata.'],['fan','Tekuk kipas','Tanda untuk bundel di sudut.']],
+fh:'Fitur',f:[['Sketsa isometrik',['Garis mengikuti 6 arah isometrik','Ketuk garis untuk mengisi ukuran senter','Offset 22,5° / 45° / 67,5° dan rolling offset','Isi travel, run, atau offset, sisanya dihitung']],['Tanda tekuk',['Posisi diukur dari satu ujung','Sudut dan putaran (U, Z, 90°)','Panjang potong sudah termasuk gain','Peringatan jika bagian lurus dekat fitting terlalu pendek']],['Pengaturan bender',['Sejajarkan ke tanda 0 atau tanda derajat','Tabel bender tangan yang umum','Koreksi bender Anda dengan tekukan uji']],['Banyak jalur',['Proyek dan daftar fabrikasi','Cek celah antarjalur','Kumpulkan jalur, tekuk kipas, dan bundel']]],
+gh:'Rumus gain dan panjang potong',gp:['Tubing mengikuti radius, bukan sudut tajam. Karena itu panjang yang dibutuhkan lebih pendek daripada jumlah ukuran senter. Selisih itu disebut gain.'],
+gt:[['Sudut','Gain (R = radius garis tengah)','Jika R = 30 mm'],['90°','sekitar 0,429 × R','sekitar 12,9 mm'],['45°','sekitar 0,043 × R','sekitar 1,3 mm']],gf:'Gain = 2 × R × tan(sudut ÷ 2) − R × sudut (radian)  ·  Panjang potong = jumlah ukuran senter − total gain',
+oh:'Faktor offset',ot:[['Sudut','Travel (senter ke senter)','Run'],['22,5°','offset × 2,613','offset × 2,414'],['45°','offset × 1,414','offset × 1,000'],['67,5°','offset × 1,082','offset × 0,414']],on:'Contoh: offset 180 mm pada 45° memiliki travel 254,6 mm. Ini ukuran hasil hitungan; hasil nyata bergantung pada bender dan bahan, jadi pastikan dengan tekukan uji.',
+qh:'Pertanyaan',q:[['Apakah gratis?','Semua fitur gratis selama 3 hari pertama, tanpa tagihan otomatis. Setelah itu Anda bisa menghitung 5 jalur per minggu secara gratis. Pro tersedia bulanan, tahunan, atau sekali bayar seumur hidup.'],['Bisa dipakai offline?','Perhitungan dilakukan di ponsel. Internet diperlukan untuk memeriksa uji coba gratis, membeli, dan mencari pembaruan.'],['Cocok dengan bender saya?','Tabel bender tangan yang umum sudah tersedia. Jika bender Anda tidak ada, isi hasil tekukan uji untuk mengoreksinya.']],
+ph:'Sketsa, ukuran, dan pengaturan bender tersimpan di ponsel. Server hanya menyimpan nilai perangkat terenkripsi dan waktu mulai uji coba, agar diberikan sekali per perangkat.',pv:'Kebijakan privasi',tm:'Ketentuan penggunaan'};
+const M=require('../../_build/more-tools.cjs');
+const GA=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../../ga.js'))).digest('hex').slice(0,12);
+for(const l of M.LANGS.tube)Object.assign(T[l],{url:B+l+'/',lang:l,up:'../',home:'../../',brand:'KOREA FITTER',anchor:'#en'});
 const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const table=t=>`<div class="tw"><table><thead><tr>${t[0].map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const css=`:root{--ink:#142235;--muted:#566473;--line:#dce6ef;--paper:#f3f5f7;--surface:#fff;--blue:#1d5c8f;--deep:#0d2236;--accent:#f2a93b}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}a{color:var(--blue)}.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
-.topbar{min-height:64px;display:flex;align-items:center;justify-content:space-between}.topbar a{color:var(--ink);text-decoration:none;font-weight:800}.topbar .other{font-size:.9rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.topbar{min-height:64px;display:flex;align-items:center;justify-content:space-between}.topbar a{color:var(--ink);text-decoration:none;font-weight:800}.topbar{gap:12px;padding:10px 0}.langs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.topbar .langs a{font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}.topbar .langs a[aria-current]{background:var(--blue);color:#fff}.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;margin:0;list-style:none}.more a{display:block;height:100%;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-weight:700}
 .hero{background:linear-gradient(120deg,#1d5c8f,var(--deep));color:#fff;border-radius:24px;padding:44px 40px 0;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;overflow:hidden}
 .hero .txt{padding-bottom:44px}.hero .ic{width:76px;height:76px;border-radius:18px;margin-bottom:18px}.hero h1{margin:0;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.2;letter-spacing:-.02em}.hero p{margin:14px 0 0;opacity:.9;max-width:52ch}
 .hero .ph{align-self:end;height:400px;overflow:hidden;border-radius:26px 26px 0 0;border:8px solid #050b12;border-bottom:0;max-width:280px;margin:0 auto;background:#fff}
@@ -41,11 +110,11 @@ img{max-width:100%;height:auto;display:block}a{color:var(--blue)}.wrap{width:min
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:.88rem}
 section{margin-top:52px}h2{font-size:1.45rem;margin:0 0 16px;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:1.05rem}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.shots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}.shots img{width:100%}.shots figcaption{padding:14px 16px;border-top:1px solid var(--line);font-size:.93rem;color:var(--muted)}.shots b{display:block;color:var(--ink);font-size:1rem}
-.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}.box h3{color:var(--blue)}.box ul{margin:0;padding-left:18px;color:var(--muted)}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}html[lang=ja] body{word-break:normal}.box,.shots figure,.hero .txt{min-width:0;overflow-wrap:anywhere}.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}.box h3{color:var(--blue)}.box ul{margin:0;padding-left:18px;color:var(--muted)}
 .box p{margin:0 0 12px}.box p:last-child{margin:0}.f{background:var(--paper);border-radius:10px;padding:12px 14px;font-weight:600}.tw{overflow-x:auto;margin:0 0 12px}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qa{display:grid;gap:12px}.muted{color:var(--muted)}footer{margin:52px 0 36px;color:var(--muted);font-size:.9rem}footer a{margin-left:12px}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:32px 24px 0}.hero .txt{padding-bottom:0}.hero .ph{height:320px;max-width:240px}.shots{grid-template-columns:1fr 1fr;gap:12px}.groups,.two{grid-template-columns:1fr}}`;
-for(const k of ['ko','en']){const t=T[k],u=t.up;
+for(const k of ['ko',...M.LANGS.tube]){const t=T[k],u=t.up;
 const play=`https://play.google.com/store/apps/details?id=com.gua091016.tubebend&referrer=${encodeURIComponent('utm_source=koreafitter_website&utm_medium=referral&utm_campaign=tube_bend_website&utm_content='+k)}`;
 const faq={'@context':'https://schema.org','@type':'FAQPage',mainEntity:t.q.map(([a,b])=>({'@type':'Question',name:a,acceptedAnswer:{'@type':'Answer',text:b}}))};
 const html=`<!doctype html>
@@ -56,9 +125,7 @@ const html=`<!doctype html>
 <title>${e(t.title)}</title>
 <meta name="description" content="${e(t.desc)}">
 <link rel="canonical" href="${t.url}">
-<link rel="alternate" hreflang="ko" href="${B}">
-<link rel="alternate" hreflang="en" href="${B}en/">
-<link rel="alternate" hreflang="x-default" href="${B}en/">
+${M.alternates('tube')}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${e(t.title)}">
 <meta property="og:description" content="${e(t.desc)}">
@@ -68,11 +135,11 @@ const html=`<!doctype html>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>${css}</style>
 <script type="application/ld+json">${JSON.stringify(faq)}</script>
-<script src="/ga.js?v=29a1aad3b03e" defer></script>
+<script src="/ga.js?v=${GA}" defer></script>
 </head>
 <body>
 <div class="wrap">
-<div class="topbar"><a href="${t.home}">${t.brand}</a><a class="other" href="${t.other[0]}">${t.other[1]}</a></div>
+<div class="topbar"><a href="${t.home}">${t.brand}</a><nav class="langs" aria-label="Language">${['ko',...M.LANGS.tube].map(l=>`<a href="/tube-bend/${l==='ko'?'':l+'/'}" hreflang="${l}" lang="${l}"${l===k?' aria-current="page"':''}>${l.toUpperCase()}</a>`).join('')}</nav></div>
 <header class="hero"><div class="txt"><img class="ic" src="${u}icon.png" alt="" width="76" height="76"><h1>${e(t.h1)}</h1><p>${e(t.lead)}</p>
 ${LIVE?`<a class="cta" href="${e(play)}" target="_blank" rel="noopener">${t.play}</a>`:`<span class="cta">${t.soon}</span>`}
 <div class="badges">${t.badges.map(b=>`<span>${e(b)}</span>`).join('')}</div></div>
@@ -83,11 +150,11 @@ ${LIVE?`<a class="cta" href="${e(play)}" target="_blank" rel="noopener">${t.play
 <section><h2>${e(t.gh)}</h2><div class="box">${t.gp.map(p=>`<p>${e(p)}</p>`).join('')}<p class="f">${e(t.gf)}</p>${table(t.gt)}</div></section>
 <section><h2>${e(t.oh)}</h2><div class="box">${table(t.ot)}<p class="muted">${e(t.on)}</p></div></section>
 <section><h2>${t.qh}</h2><div class="qa">${t.q.map(([a,b])=>`<div class="box"><h3>${e(a)}</h3><p>${e(b)}</p></div>`).join('\n')}</div></section>
-<section class="box"><p class="muted">${e(t.ph)}</p></section>
+${k==='ko'?'':(m=>`<section><h2>${e(m.title)}</h2><ul class="more">${m.items.map(i=>`<li><a href="${i.href}">${e(i.label)}</a></li>`).join('')}</ul></section>\n`)(M.links(k,'tube'))}<section class="box"><p class="muted">${e(t.ph)}</p></section>
 </main>
 <footer>© ${t.brand} · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a><a href="${u}privacy.html${t.anchor}">${t.pv}</a><a href="${u}terms.html${t.anchor}">${t.tm}</a></footer>
 </div>
 </body>
 </html>
 `;
-const out=path.join(__dirname,'..',k==='en'?'en':'','index.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);console.log(out,html.length);}
+const out=path.join(__dirname,'..',k==='ko'?'':k,'index.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);console.log(out,html.length);}

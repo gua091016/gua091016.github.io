@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="面向管工的 Android 应用：计算马鞍口（鱼嘴口）、斜支管、弯头 Trunnion、Dummy 支撑、H 型钢支撑和弯头斜切的展开，输出坐标表、1:1 PDF 模板和 DXF。">
+<title>管道马鞍口展开计算 App｜支管、斜三通、弯头支撑 1:1 模板</title>
+<link rel="canonical" href="https://gua091016.github.io/dummy-support/zh/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/dummy-support/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/dummy-support/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/dummy-support/ja/">
+<link rel="alternate" hreflang="zh" href="https://gua091016.github.io/dummy-support/zh/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/dummy-support/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/dummy-support/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/dummy-support/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/dummy-support/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/dummy-support/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="管道马鞍口展开计算 App｜支管、斜三通、弯头支撑 1:1 模板">
+<meta property="og:description" content="面向管工的 Android 应用：计算马鞍口（鱼嘴口）、斜支管、弯头 Trunnion、Dummy 支撑、H 型钢支撑和弯头斜切的展开，输出坐标表、1:1 PDF 模板和 DXF。">
+<meta property="og:url" content="https://gua091016.github.io/dummy-support/zh/">
+<meta property="og:image" content="https://gua091016.github.io/dummy-support/icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #637386;
+    --line: #dce6ef;
+    --paper: #f5f8fb;
+    --surface: #ffffff;
+    --blue: #0d6f94;
+    --cyan: #0aa4c8;
+    --amber: #c97b20;
+    --green: #307a58;
+    --shadow: 0 18px 45px rgba(20,34,53,.12);
+  }
+
+  * { box-sizing: border-box; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-weight: 700; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand img { width: 38px; height: 38px; border-radius: 9px; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    align-items: center;
+  }
+  .nav a, .lang a {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.8);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+  }
+  .lang { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lang a[aria-current="page"] {
+    color: #fff;
+    border-color: var(--blue);
+    background: var(--blue);
+  }
+
+  .hero {
+    position: relative;
+    min-height: 610px;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: #fff;
+    background: #132838 url("../type_trunnion.png") center / cover no-repeat;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(9,22,34,.92) 0%, rgba(9,22,34,.74) 43%, rgba(9,22,34,.28) 100%),
+      linear-gradient(0deg, rgba(9,22,34,.68) 0%, rgba(9,22,34,.08) 55%);
+  }
+  .hero .wrap {
+    position: relative;
+    padding: 86px 0 78px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d8f5ff;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .kicker::before {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: var(--cyan);
+  }
+  h1 {
+    max-width: 760px;
+    margin: 14px 0 16px;
+    font-size: clamp(2.35rem, 6vw, 5.35rem);
+    line-height: .98;
+    letter-spacing: 0;
+  }
+  .hero p {
+    max-width: 620px;
+    margin: 0;
+    color: #e8f4f8;
+    font-size: clamp(1rem, 2vw, 1.28rem);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.32);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+  }
+  .button.primary {
+    color: #073348;
+    background: #fff;
+    border-color: #fff;
+  }
+  .button.dark {
+    color: var(--ink);
+    border-color: var(--line);
+    background: #fff;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.32);
+    color: #d8f5ff;
+    font-weight: 700;
+  }
+
+  section { padding: 64px 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 26px;
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+  .section-head p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--muted);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .gallery img { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fact {
+    border-left: 4px solid var(--cyan);
+    background: #fff;
+    padding: 15px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .fact:nth-child(2) { border-left-color: var(--amber); }
+  .fact:nth-child(3) { border-left-color: var(--green); }
+  .fact b { display: block; margin-bottom: 2px; }
+  .fact span { color: var(--muted); font-size: .94rem; }
+
+  .types {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .type {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(20,34,53,.06);
+  }
+  .type img {
+    width: 100%;
+    aspect-ratio: 1.42;
+    object-fit: cover;
+    background: #eef3f6;
+  }
+  .type .body { padding: 18px; }
+  .type h3 { margin: 0 0 6px; font-size: 1.12rem; }
+  .type p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .feature {
+    min-height: 155px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    padding: 18px;
+  }
+  .feature .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e6f6fb;
+    color: var(--blue);
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .feature:nth-child(2) .num { background: #fff1df; color: var(--amber); }
+  .feature:nth-child(3) .num { background: #e8f5ee; color: var(--green); }
+  .feature:nth-child(4) .num { background: #edf0f7; color: #53627c; }
+  .feature b { display: block; margin-bottom: 6px; }
+  .feature span { color: var(--muted); font-size: .92rem; }
+
+  .privacy-band {
+    background: #122536;
+    color: #fff;
+    padding: 44px 0;
+  }
+  .privacy-band .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .privacy-band h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
+  .privacy-band p {
+    max-width: 650px;
+    margin: 8px 0 0;
+    color: #d8e5ee;
+  }
+  footer {
+    padding: 28px 0 54px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+
+  [data-lang-panel] { display: none; }
+  [data-lang-panel].active { display: block; }
+
+  @media (max-width: 860px) {
+    .hero { min-height: 560px; background-position: 58% center; }
+    .facts, .types, .features { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .section-head { display: block; }
+    .section-head p { margin-top: 10px; }
+    .privacy-band .wrap { display: block; }
+    .privacy-band .button { margin-top: 20px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: min(100% - 24px, 1120px); }
+    .topbar { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+    .nav { justify-content: flex-start; }
+    .hero .wrap { padding: 70px 0 56px; }
+    section { padding: 46px 0; }
+  }
+</style>
+<script src="/ga.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dummy Support Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"zh","description":"面向管工的 Android 应用：计算马鞍口（鱼嘴口）、斜支管、弯头 Trunnion、Dummy 支撑、H 型钢支撑和弯头斜切的展开，输出坐标表、1:1 PDF 模板和 DXF。","url":"https://gua091016.github.io/dummy-support/zh/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="/dummy-support/zh/" aria-label="Dummy Support Calculator home">
+    <img src="../icon.png" alt="">
+    <span>Dummy Support Calculator</span>
+  </a>
+  <nav class="nav" aria-label="Page navigation">
+    <a href="#outputs">输出</a>
+    <a href="#types">支持类型</a>
+    <a href="../privacy.html">隐私政策</a>
+    <div class="lang" aria-label="Language">
+      <a href="/dummy-support/" hreflang="ko" lang="ko">KO</a>
+      <a href="/dummy-support/en/" hreflang="en" lang="en">EN</a>
+      <a href="/dummy-support/ja/" hreflang="ja" lang="ja">JA</a>
+      <a href="/dummy-support/zh/" hreflang="zh" lang="zh" aria-current="page">ZH</a>
+      <a href="/dummy-support/es/" hreflang="es" lang="es">ES</a>
+      <a href="/dummy-support/pt/" hreflang="pt" lang="pt">PT</a>
+      <a href="/dummy-support/de/" hreflang="de" lang="de">DE</a>
+      <a href="/dummy-support/fr/" hreflang="fr" lang="fr">FR</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">管道支撑制作计算工具</div>
+      <h1>马鞍口与弯头支撑展开，现场直接划线</h1>
+      <p>计算 Dummy 管与主管或弯头曲面相交处的马鞍口切割线，并生成可用于现场的 1:1 标记模板和坐标表。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.gua091016.dummy" target="_blank" rel="noopener">在 Google Play 下载</a>
+        <a class="button" href="#outputs">查看输出</a>
+        <a class="button" href="../privacy.html">隐私政策</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="outputs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Output</div>
+          <h2>从计算到现场标记，一次完成。</h2>
+        </div>
+        <p>根据输入值生成展开曲线、切割尺寸和坐标表。可打印实际尺寸 PDF 包在管上划线，也可将 1:1 DXF 发送到 CAD 或等离子切割机。</p>
+      </div>
+      <div class="gallery" aria-label="App screens and output">
+        <img src="../shots/zh-01.webp" alt="1:1 实尺寸模板" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-02.webp" alt="坐标校核" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-03.webp" alt="DXF 导出（Pro）" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-04.webp" alt="90° 马鞍口" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-05.webp" alt="斜三通（角度马鞍口）" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-06.webp" alt="弯头 Trunnion" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-07.webp" alt="H 型钢支撑" width="540" height="960" loading="lazy">
+        <img src="../shots/zh-08.webp" alt="壁厚修正（Pro）" width="540" height="960" loading="lazy">
+      </div>
+        <div class="facts">
+          <div class="fact"><b>1:1 实尺寸模板</b><span>打印实际比例的标记曲线，便于现场直接检查。</span></div>
+          <div class="fact"><b>坐标校核</b><span>提供各分割点坐标，方便手工标记和复核。</span></div>
+          <div class="fact"><b>设备内计算</b><span>核心计算和 PDF 生成在用户设备上完成。</span></div>
+        </div>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Supported Types</div>
+          <h2>支持现场常用的六种形式。</h2>
+        </div>
+        <p>选择形状后，只需输入 NPS、中心高度、目标角度等关键参数。</p>
+      </div>
+      <div class="types">
+        <article class="type">
+          <img src="../type_straight.png" alt="直管 Dummy">
+          <div class="body">
+            <h3>直管 Dummy</h3>
+            <p>计算垂直焊接在水平主管上的 Dummy 管 fishmouth 马鞍口。</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_saddle.webp" alt="90° 马鞍口">
+          <div class="body">
+            <h3>90° 马鞍口</h3>
+            <p>展开与主管垂直相接的支管马鞍口。</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_lateral.webp" alt="斜三通（角度马鞍口）">
+          <div class="body">
+            <h3>斜三通（角度马鞍口）</h3>
+            <p>展开以 45° 或任意角度相接的支管马鞍口。</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_trunnion.png" alt="弯头 Trunnion">
+          <div class="body">
+            <h3>弯头 Trunnion</h3>
+            <p>计算弯头曲面上 Dummy 管的圆柱-环面交线展开。</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_beam.png" alt="H 型钢支撑">
+          <div class="body">
+            <h3>H 型钢支撑</h3>
+            <p>计算直管或弯头下方 H 型钢支撑的翼缘、腹板切口尺寸和长度。</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_miter.png" alt="弯头 Miter">
+          <div class="body">
+            <h3>弯头 Miter</h3>
+            <p>计算标准45度或90度弯头切至目标角度所需的背弧和喉弧长度。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Features</div>
+          <h2>把复杂展开工作拆成实用步骤。</h2>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature"><span class="num">1</span><b>NPS 规格选择</b><span>选择规格后自动应用外径。</span></div>
+        <div class="feature"><span class="num">2</span><b>基于中心高度</b><span>根据主管或弯头中心高度 H 计算 Dummy 长度。</span></div>
+        <div class="feature"><span class="num">3</span><b>DXF 导出（Pro）</b><span>导出 1:1 图纸，切割线、等分线、接缝线分图层。</span></div>
+        <div class="feature"><span class="num">4</span><b>PDF 导出</b><span>将标记模板和坐标表保存并分享为 PDF。</span></div>
+        <div class="feature"><span class="num">5</span><b>保存作业（Pro）</b><span>保存计算好的作业，随时打开修改。</span></div>
+        <div class="feature"><span class="num">6</span><b>壁厚修正（Pro）</b><span>厚壁管可按外径、内径或平均值，并输入实测壁厚。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy-band">
+    <div class="wrap">
+      <div>
+        <h2>计算数据默认保留在设备内。</h2>
+        <p>应用本身不收集姓名、邮箱、电话、位置等直接识别信息。应用不含广告，免费版每周可用 3 次，Pro 可按月、按年订阅，或一次性永久购买。详情请查看隐私政策。</p>
+      </div>
+      <a class="button primary" href="../privacy.html">阅读政策</a>
+    </div>
+  </section>
+  <section class="more-tools">
+    <div class="wrap">
+      <h2>其他管道与钣金工具</h2>
+      <ul class="guide-links">
+        <li><a href="/pipe-iso/en/">管道轴测图与下料长度（英文）</a></li>
+        <li><a href="/boilermaker/en/">锥体、封头与钣金展开（英文）</a></li>
+        <li><a href="/tube-bend/en/">弯管划线计算（英文）</a></li>
+        <li><a href="/pipe-saddle-template/">免费马鞍口模板 PDF（英文）</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 gua091016</span>
+    <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

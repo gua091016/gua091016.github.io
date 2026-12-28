@@ -1,0 +1,461 @@
+{
+ "en": {
+  "intro": [
+   "A fabrication calculator for boilermakers, plate and pipe fabricators, and sheet metal shops. Convert a chord on a tank drawing to an arc length you can mark on the shell. Locate nozzle openings on dished heads (dish ends), then check the cut dimensions by division. For sheet metal layout, enter the end sizes and height to get the cone development: a flat pattern for a cone or reducer."
+  ],
+  "sec": [
+   {
+    "h": "Tank shell and head layout",
+    "li": [
+     "Chord → arc — turn a chord length from the drawing into the arc length on the shell surface. Mark on the outside or inside, many nozzles at once (division table), plus arc → chord and angle → arc",
+     "Head nozzle hole — 2:1 ellipsoidal, 10% torispherical, ASME F&D, Korbbogen and hemispherical heads. Surface distance from the crown and from the tangent line to the nozzle center, hole layout and nozzle cut (12 / 16 / 24 / 32 divisions)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Shells · heads · tanks",
+    "li": [
+     "Shell development for rolling — girth, plate count, plate layout, weight",
+     "Dish end blank — blank diameter and weight",
+     "Horizontal / vertical tank volume by liquid level",
+     "Tank saddle · sphere petals · limpet coil (half-pipe jacket)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Cones · transitions",
+    "li": [
+     "Cone layout (concentric reducer) · eccentric reducer · knuckle cone",
+     "Square to round · rectangle to round · offset square to round duct transitions",
+     "Hopper · offset hopper (true shape of all four plates, bend angles)",
+     "Nozzle on a cone (vertical · horizontal)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Pipe · elbows",
+    "li": [
+     "90° branch (tee) · lateral · Y-branch (breeches)",
+     "Elbow layout — miter elbow · lobster-back elbow · pipe angle cut",
+     "Pipe-cut reducer — V-cuts to close a pipe end into a concentric or eccentric reducer"
+    ],
+    "p": []
+   },
+   {
+    "h": "Plate · structures · marking",
+    "li": [
+     "Diagonal brace — saddle on one end, plane cut on the other, both ends in one go",
+     "Screw flight · ring segments (flange from plate) · bend allowance (K-factor)",
+     "Stairs (stringer · treads) · square check (diagonals)",
+     "Bolt circle (PCD)",
+     "Weight — plate, pipe, H-beam, angle, channel, square tube, lipped channel",
+     "Weld metal — CO2, FCW, TIG, stick; TIG rod count (1 m) and wire length (m)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Why it is different",
+    "li": [
+     "Dimensions drawn on the picture — always \"from where to where\"",
+     "PDF marking sheets and DXF drawings (Pro) — measure the DXF in CAD and you get your input dimensions, 1:1",
+     "mm / inch (1/16″ fractions, feet input); decimal point or comma both work",
+     "Calculator keypad in every field (+ − × ÷ · sin · cos · √)",
+     "Search with shop words: arc, head, reducer, tee, hopper, breeches …",
+     "Works offline, no ads"
+    ],
+    "p": []
+   },
+   {
+    "h": "Free use and Pro",
+    "li": [],
+    "p": [
+     "Try every feature free and unlimited for 3 days after installing. After that, get 3 free calculations a week across all tools (reset every Monday). Opening a tool or editing inputs doesn't count.",
+     "Pro comes as a monthly or yearly subscription, or a one-time lifetime purchase: unlimited calculations plus PDF and DXF export. Cancel subscriptions anytime in Google Play; restore purchases from inside the app."
+    ]
+   }
+  ]
+ },
+ "es": {
+  "intro": [
+   "Calculadora de pailería para trazar directo sobre la lámina. Convierte la cuerda del plano en la longitud de arco que vas a marcar en el tanque. Ubica el centro de la boquilla en la tapa y revisa las medidas de corte por división. Para trazar un cono o una reducción en la lámina, ingresa los dos diámetros y la altura y revisa el desarrollo del cono."
+  ],
+  "sec": [
+   {
+    "h": "Trazado de virolas y tapas",
+    "li": [
+     "Cuerda → arco — convierte la cuerda del plano en longitud de arco sobre la virola. Trazo por fuera o por dentro, varias boquillas a la vez (tabla de divisiones), y también arco → cuerda y ángulo → arco",
+     "Agujero en tapa — tapas 2:1 elípticas, toriesféricas 10 %, ASME F&D, Korbbogen y semiesféricas. Distancia por la superficie desde el vértice y desde la línea de tangencia hasta el centro de la boquilla, desarrollo del agujero y corte de la boquilla (12 / 16 / 24 / 32 divisiones)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Virolas · tapas · tanques",
+    "li": [
+     "Rolado de virola — perímetro, número de placas, distribución, peso",
+     "Disco de tapa — diámetro y peso",
+     "Volumen de tanque horizontal / vertical por nivel",
+     "Silleta de tanque · pétalos de esfera · serpentín de media caña"
+    ],
+    "p": []
+   },
+   {
+    "h": "Desarrollo de conos y transiciones",
+    "li": [
+     "Desarrollo de cono (reducción concéntrica) · reducción excéntrica · cono con nudillo",
+     "Cuadrado a redondo · rectángulo a redondo · cuadrado a redondo excéntrico",
+     "Tolva · tolva excéntrica (forma real de las 4 placas, ángulos de doblez)",
+     "Boquilla en cono (vertical · horizontal)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Tubería · codos",
+    "li": [
+     "Derivación 90° (te) · lateral · bifurcación Y (pantalón)",
+     "Codo a inglete · codo segmentado · corte inclinado de tubo",
+     "Reducción en tubo — cortes en V para cerrar la punta del tubo en reducción concéntrica o excéntrica"
+    ],
+    "p": []
+   },
+   {
+    "h": "Placa · estructuras · trazo",
+    "li": [
+     "Puntal diagonal — boca de lobo en un extremo y corte plano en el otro, ambos a la vez",
+     "Hélice de transportador · segmentos de anillo (brida de placa) · desarrollo de doblez (factor K)",
+     "Escaleras (zancas · peldaños) · escuadra por diagonales",
+     "Barrenos en círculo (PCD)",
+     "Peso — placa, tubo, viga H, ángulo, canal, PTR, canal con labio",
+     "Soldadura — CO2, FCAW, TIG, electrodo; varillas TIG de 1 m y metros de alambre"
+    ],
+    "p": []
+   },
+   {
+    "h": "Por qué es diferente",
+    "li": [
+     "Cotas dibujadas sobre la figura: siempre \"de dónde a dónde\"",
+     "Hojas de trazo en PDF y planos DXF (Pro): mide el DXF en CAD y obtienes tus medidas, 1:1",
+     "mm / pulgadas (fracciones de 1/16″, pies); decimales con punto o coma",
+     "Teclado calculadora en cada campo (+ − × ÷ · sin · cos · √)",
+     "Busca con palabras de taller: arco, tapa, reducción, te, tolva, pantalón …",
+     "Funciona sin internet, sin anuncios"
+    ],
+    "p": []
+   },
+   {
+    "h": "Uso gratis y Pro",
+    "li": [],
+    "p": [
+     "Prueba todo gratis y sin límite durante 3 días después de instalar. Luego tienes 3 cálculos gratis por semana entre todas las herramientas (se reinicia cada lunes). Abrir una herramienta o cambiar datos no cuenta.",
+     "Pro se ofrece como suscripción mensual o anual, o como compra única de por vida: cálculos ilimitados y exportación PDF y DXF. Cancela la suscripción cuando quieras en Google Play; restaura tus compras desde la app."
+    ]
+   }
+  ]
+ },
+ "pt": {
+  "intro": [
+   "Calculadora de caldeiraria para o caldeireiro que faz a traçagem direto na chapa. Converta a corda do desenho em comprimento de arco para marcar o costado do tanque. Localize o centro do bocal no tampo e confira as cotas de corte. Para traçar um cone ou uma redução na chapa, informe os diâmetros e a altura e consulte a planificação do cone."
+  ],
+  "sec": [
+   {
+    "h": "Traçagem de costados e tampos",
+    "li": [
+     "Corda → arco — converte a corda do desenho no comprimento de arco na superfície do costado. Marcação por fora ou por dentro, vários bocais de uma vez (tabela de divisões), e também arco → corda e ângulo → arco",
+     "Furo no tampo — tampos 2:1 elípticos, torisféricos 10 %, ASME F&D, Korbbogen e hemisféricos. Distância pela superfície do topo e da linha de tangência até o centro do bocal, planificação do furo e corte do bocal (12 / 16 / 24 / 32 divisões)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Costados · tampos · tanques",
+    "li": [
+     "Calandragem do costado — perímetro, número de chapas, distribuição, peso",
+     "Disco do tampo — diâmetro e peso",
+     "Volume de tanque horizontal / vertical por nível",
+     "Sela de tanque · pétalas de esfera · serpentina meia-cana"
+    ],
+    "p": []
+   },
+   {
+    "h": "Traçado de cones e transições",
+    "li": [
+     "Planificação de cone (redução concêntrica) · redução excêntrica · cone com rebordo",
+     "Quadrado para redondo · retângulo para redondo · quadrado para redondo excêntrico",
+     "Tremonha · tremonha excêntrica (forma real das 4 chapas, ângulos de dobra)",
+     "Bocal no cone (vertical · horizontal)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Tubulação · curvas",
+    "li": [
+     "Derivação 90° (tê, boca de lobo) · lateral · bifurcação Y (calça)",
+     "Curva em gomos (2 peças) · curva gomada · corte inclinado de tubo",
+     "Redução no tubo — cortes em V para fechar a ponta do tubo em redução concêntrica ou excêntrica"
+    ],
+    "p": []
+   },
+   {
+    "h": "Chapa · estruturas · marcação",
+    "li": [
+     "Escora diagonal — boca de lobo numa ponta e corte plano na outra, as duas de uma vez",
+     "Helicoide de rosca transportadora · segmentos de anel (flange de chapa) · planificação de dobra (fator K)",
+     "Escadas (banzos · degraus) · esquadro por diagonais",
+     "Furação em círculo (PCD)",
+     "Cálculo de peso de chapa, tubo, viga H, cantoneira, perfil U, tubo quadrado, perfil U enrijecido",
+     "Solda — MAG, arame tubular, TIG, eletrodo; varetas TIG de 1 m e metros de arame"
+    ],
+    "p": []
+   },
+   {
+    "h": "Por que é diferente",
+    "li": [
+     "Cotas desenhadas na figura: sempre \"de onde até onde\"",
+     "Folhas de marcação em PDF e desenhos DXF (Pro): meça o DXF no CAD e você tem suas medidas, 1:1",
+     "mm / polegadas (frações de 1/16″, pés); decimais com ponto ou vírgula",
+     "Teclado de calculadora em todos os campos (+ − × ÷ · sin · cos · √)",
+     "Busque com palavras da oficina: arco, tampo, redução, tê, tremonha, calça …",
+     "Funciona offline, sem anúncios"
+    ],
+    "p": []
+   },
+   {
+    "h": "Uso grátis e Pro",
+    "li": [],
+    "p": [
+     "Teste tudo grátis e sem limite por 3 dias após instalar. Depois, são 3 cálculos grátis por semana somando todas as ferramentas (reinicia toda segunda-feira). Abrir uma ferramenta ou alterar dados não conta.",
+     "O Pro vem como assinatura mensal ou anual, ou compra única vitalícia: cálculos ilimitados e exportação PDF e DXF. Cancele a assinatura quando quiser no Google Play; restaure suas compras no app."
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "intro": [
+   "タンクの胴板にノズル位置を出すとき、鏡板に穴を開けるとき — タンク製缶の現場でいちばんよく使う2つの計算を先頭に、製缶計算36種をひとつのアプリにまとめました。",
+   "寸法を入れるだけで、板にそのままケガける弧長・ケガキ寸法・展開図が出ます。現場で製缶・配管の仕事をしながら作ったアプリで、すべての計算式は3D座標で検算しています。"
+  ],
+  "sec": [
+   {
+    "h": "タンク製缶でいちばん使う2つ",
+    "li": [
+     "弦長 → 弧長 — 図面の弦長を胴板表面の弧長に変換。外面・内面のケガキ面を選択、複数ノズルを一度に(等分ケガキ表)、弧 → 弦・角度 → 弧にも対応",
+     "鏡板ノズル穴 — 2:1 半楕円・10% 皿形・ASME F&D・コルボーゲン・半球鏡板。頂点・T.L からノズル中心までの表面距離、穴展開、ノズルカット(12・16・24・32 等分)"
+    ],
+    "p": []
+   },
+   {
+    "h": "胴・鏡板・タンク",
+    "li": [
+     "胴の曲げ — 周長・板枚数・板割り・重量",
+     "鏡板ブランク(素板径)",
+     "横置き / 縦置きタンクの液位別容量",
+     "タンクサドル・花びら板(半球・球形タンク)・リンペットコイル(半割管ジャケット)"
+    ],
+    "p": []
+   },
+   {
+    "h": "コーン・トランジション",
+    "li": [
+     "コーン展開(レジューサ)・偏心コーン(偏心レジューサ)・ナックルコーン",
+     "角 → 丸・長方形 → 丸・偏心角 → 丸(ダクトのトランジション)",
+     "ホッパー・偏心ホッパー(4枚の実形・曲げ角)",
+     "コーンノズル(垂直・水平)"
+    ],
+    "p": []
+   },
+   {
+    "h": "配管・エルボ",
+    "li": [
+     "直角分岐(T)・斜め分岐(ラテラル)・Y分岐(ズボン管)",
+     "マイターエルボ・エビ曲げエルボ・パイプ斜め切断",
+     "既製管レジューサ — 管端を V 字に切り込んで絞る同心・偏心レジューサの切込み寸法"
+    ],
+    "p": []
+   },
+   {
+    "h": "板・構造物・ケガキ",
+    "li": [
+     "斜めブレース — 片側は管へのサドル、片側は斜め切断、両端の切断を一度に",
+     "スクリュー羽根・リング分割(板取りフランジ)・板曲げ展開(K値)",
+     "階段(側板・踏み板)・直角確認(対角線)",
+     "PCD ボルト穴",
+     "重量 — 板・パイプ・H形鋼・アングル・溝形鋼・角パイプ・リップ溝形鋼",
+     "溶接量 — CO2・FCW・TIG・被覆アーク、TIG 1 m 棒の本数・ワイヤ長さ(m)"
+    ],
+    "p": []
+   },
+   {
+    "h": "ここが違います",
+    "li": [
+     "図の上に「どこからどこまで」の寸法を直接表示",
+     "PDF ケガキ表・DXF 図面の出力(Pro) — DXF は CAD で測ると入力寸法そのまま(1:1)",
+     "mm / inch 切替(1/16″ 分数・フィート入力)、小数点はピリオド・カンマどちらも可",
+     "すべての数値欄に電卓キーパッド(四則演算・sin・cos・√)",
+     "現場用語で検索:弧長、鏡板、レジューサ、T、ホッパー、ズボン管 …",
+     "オフラインで動作、広告なし"
+    ],
+    "p": []
+   },
+   {
+    "h": "無料利用と Pro",
+    "li": [],
+    "p": [
+     "インストール後3日間はすべての機能を制限なく試せます。その後は全ツール合計で週3回まで無料で計算できます(毎週月曜にリセット)。画面を開く・入力を直すだけでは回数は減りません。",
+     "Pro は月額・年額のサブスクリプション、または1回払いの買い切りから選べ、回数無制限で PDF・DXF を出力できます。サブスクリプションは Google Play でいつでも解約でき、アプリ内で購入を復元できます。"
+    ]
+   }
+  ]
+ },
+ "de": {
+  "intro": [
+   "Stutzen am Behältermantel anreißen? Ein Loch in einen gewölbten Boden schneiden? Die zwei häufigsten Abwicklungen im Behälter- und Apparatebau stehen vorne – dazu 34 weitere, in einer App.",
+   "Maße eingeben und Bogenlängen, Anrissmaße und Abwicklungen erhalten, die direkt aufs Blech übertragen werden können. Entwickelt von einem Rohrschlosser, der diese Arbeit auf der Baustelle macht; jede Formel ist mit 3D-Geometrie gegengeprüft."
+  ],
+  "sec": [
+   {
+    "h": "Die zwei meistgenutzten Werkzeuge im Behälterbau",
+    "li": [
+     "Sehne → Bogen — rechnet die Sehne aus der Zeichnung in die Bogenlänge auf der Manteloberfläche um. Anriss außen oder innen, mehrere Stutzen auf einmal (Teilungstabelle), dazu Bogen → Sehne und Winkel → Bogen",
+     "Stutzenloch im Boden — Halbellipsoid 2:1, Klöpperboden 10 %, ASME F&D, Korbbogen und Halbkugel. Oberflächenabstand vom Scheitel und von der Tangentenlinie bis zur Stutzenmitte, Lochabwicklung und Stutzenzuschnitt (12 / 16 / 24 / 32 Teilungen)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Mäntel · Böden · Behälter",
+    "li": [
+     "Mantel rollen — Umfang, Anzahl Bleche, Blecheinteilung, Gewicht",
+     "Bodenzuschnitt (Rondendurchmesser)",
+     "Inhalt liegender / stehender Behälter nach Füllstand",
+     "Behältersattel · Kugelsegmente · Halbrohrschlange"
+    ],
+    "p": []
+   },
+   {
+    "h": "Kegel · Übergänge",
+    "li": [
+     "Kegel / konzentrische Reduzierung · exzentrische Reduzierung · Kegel mit Krempe",
+     "Eckig → rund · Rechteck → rund · versetzt eckig → rund",
+     "Trichter · versetzter Trichter (wahre Form aller 4 Bleche, Kantwinkel)",
+     "Stutzen am Kegel (senkrecht · waagerecht)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Rohr · Bögen",
+    "li": [
+     "Abzweig 90° (T-Stück) · Schrägabzweig · Hosenrohr",
+     "Gehrungsbogen · Segmentbogen · schräger Rohrschnitt",
+     "Geschnittene Reduzierung — V-Schnitte, um ein Rohrende zur konzentrischen oder exzentrischen Reduzierung zu schließen"
+    ],
+    "p": []
+   },
+   {
+    "h": "Blech · Stahlbau · Anriss",
+    "li": [
+     "Diagonalstrebe — Sattelschnitt an einem Ende, Planschnitt am anderen, beide auf einmal",
+     "Schneckenwendel · Ringsegmente (Flansch aus Blech) · Biegeabwicklung (K-Faktor)",
+     "Treppen (Wangen · Stufen) · Winkelprüfung (Diagonalen)",
+     "Lochkreis (PCD)",
+     "Gewicht — Blech, Rohr, HEB/IPE, Winkel, U-Profil, Vierkantrohr, C-Profil",
+     "Schweißgut — MAG, Fülldraht, WIG, Elektrode; WIG-Stäbe (1 m) und Drahtlänge (m)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Was anders ist",
+    "li": [
+     "Maße direkt im Bild – immer „von wo bis wo“",
+     "PDF-Anrissblätter und DXF-Zeichnungen (Pro) – im CAD gemessen ergibt das DXF genau Ihre Eingabemaße, 1:1",
+     "mm / Zoll (1/16″-Brüche, Fuß-Eingabe); Dezimalpunkt oder -komma",
+     "Rechner-Tastatur in jedem Feld (+ − × ÷ · sin · cos · √)",
+     "Suche mit Werkstattbegriffen: Bogen, Boden, Reduzierung, T-Stück, Trichter, Hosenrohr …",
+     "Funktioniert offline, keine Werbung"
+    ],
+    "p": []
+   },
+   {
+    "h": "Kostenlos nutzen und Pro",
+    "li": [],
+    "p": [
+     "Nach der Installation 3 Tage alle Funktionen unbegrenzt testen. Danach 3 kostenlose Berechnungen pro Woche über alle Werkzeuge (jeden Montag zurückgesetzt). Werkzeug öffnen oder Werte ändern zählt nicht.",
+     "Pro gibt es als Monats- oder Jahresabo oder als einmaligen Kauf auf Lebenszeit: unbegrenzte Berechnungen plus PDF- und DXF-Export. Abos jederzeit in Google Play kündbar; Käufe lassen sich in der App wiederherstellen."
+    ]
+   }
+  ]
+ },
+ "fr": {
+  "intro": [
+   "Implanter des tubulures sur la virole d'un réservoir ? Percer un trou dans un fond bombé ? Les deux traçages les plus fréquents en chaudronnerie de réservoirs passent en premier, plus 34 autres, dans une seule appli.",
+   "Saisissez vos cotes et obtenez longueurs d'arc, cotes de traçage et développés à reporter directement sur la tôle. Conçue par un tuyauteur qui fait ce travail sur chantier ; chaque formule est vérifiée en géométrie 3D."
+  ],
+  "sec": [
+   {
+    "h": "Les deux outils les plus utilisés sur réservoir",
+    "li": [
+     "Corde → arc — convertit la corde du plan en longueur d'arc sur la virole. Traçage côté extérieur ou intérieur, plusieurs tubulures d'un coup (tableau de divisions), ainsi qu'arc → corde et angle → arc",
+     "Trou de tubulure sur fond — fonds GRC 2:1, torisphériques 10 %, ASME F&D, Korbbogen et hémisphériques. Distance en surface depuis le sommet et depuis la ligne de tangence jusqu'à l'axe de la tubulure, développé du trou et coupe de la tubulure (12 / 16 / 24 / 32 divisions)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Viroles · fonds · réservoirs",
+    "li": [
+     "Roulage de virole — pourtour, nombre de tôles, calepinage, poids",
+     "Flan de fond (diamètre du flan)",
+     "Volume de réservoir horizontal / vertical selon le niveau",
+     "Berceau de réservoir · fuseaux de sphère · serpentin demi-coquille"
+    ],
+    "p": []
+   },
+   {
+    "h": "Cônes · transitions",
+    "li": [
+     "Cône / réduction concentrique · réduction excentrée · cône à carres",
+     "Carré → rond · rectangle → rond · carré → rond décalé",
+     "Trémie · trémie décalée (vraie forme des 4 tôles, angles de pliage)",
+     "Tubulure sur cône (verticale · horizontale)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Tuyauterie · coudes",
+    "li": [
+     "Piquage 90° (té) · piquage oblique · culotte Y",
+     "Coude à onglet · coude à segments · coupe biaise de tube",
+     "Réduction découpée — coupes en V pour refermer un bout de tube en réduction concentrique ou excentrée"
+    ],
+    "p": []
+   },
+   {
+    "h": "Tôle · structures · traçage",
+    "li": [
+     "Contreventement — gueule de loup à un bout, coupe plane à l'autre, les deux d'un coup",
+     "Spire de vis sans fin · segments d'anneau (bride dans la tôle) · développé de pliage (facteur K)",
+     "Escaliers (limons · marches) · contrôle d'équerrage (diagonales)",
+     "Perçages sur cercle (PCD)",
+     "Poids — tôle, tube, poutrelle H, cornière, UPN, tube carré, profil C à lèvres",
+     "Métal d'apport — MAG, fil fourré, TIG, électrode ; baguettes TIG de 1 m et longueur de fil (m)"
+    ],
+    "p": []
+   },
+   {
+    "h": "Ce qui change",
+    "li": [
+     "Cotes tracées sur la figure : toujours « d'où à où »",
+     "Fiches de traçage PDF et plans DXF (Pro) — mesurez le DXF en CAO, vous retrouvez vos cotes, 1:1",
+     "mm / pouces (fractions 1/16″, pieds) ; décimales avec point ou virgule",
+     "Pavé calculatrice dans chaque champ (+ − × ÷ · sin · cos · √)",
+     "Recherche avec les mots d'atelier : arc, fond, réduction, té, trémie, culotte …",
+     "Fonctionne hors ligne, sans publicité"
+    ],
+    "p": []
+   },
+   {
+    "h": "Usage gratuit et Pro",
+    "li": [],
+    "p": [
+     "Essayez toutes les fonctions gratuitement et sans limite pendant 3 jours après l'installation. Ensuite, 3 calculs gratuits par semaine, tous outils confondus (remis à zéro chaque lundi). Ouvrir un outil ou modifier les valeurs ne compte pas.",
+     "Pro existe en abonnement mensuel ou annuel, ou en achat unique à vie : calculs illimités et export PDF et DXF. Résiliez l'abonnement à tout moment dans Google Play ; restaurez vos achats depuis l'appli."
+    ]
+   }
+  ]
+ }
+}

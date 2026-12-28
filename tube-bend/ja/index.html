@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チューブ曲げ計算アプリ｜曲げマーキング位置・ゲイン・切断長さ</title>
+<meta name="description" content="ハンドベンダー用のチューブ・配管曲げ計算アプリ。アイソメで描いて芯〜芯の寸法を入れると、マーキング位置、ゲイン、オフセット、切断長さを計算し、3Dで確認できます。計算式も掲載。">
+<link rel="canonical" href="https://gua091016.github.io/tube-bend/ja/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/tube-bend/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/tube-bend/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/tube-bend/ja/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/tube-bend/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/tube-bend/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/tube-bend/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/tube-bend/fr/">
+<link rel="alternate" hreflang="id" href="https://gua091016.github.io/tube-bend/id/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/tube-bend/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="チューブ曲げ計算アプリ｜曲げマーキング位置・ゲイン・切断長さ">
+<meta property="og:description" content="ハンドベンダー用のチューブ・配管曲げ計算アプリ。アイソメで描いて芯〜芯の寸法を入れると、マーキング位置、ゲイン、オフセット、切断長さを計算し、3Dで確認できます。計算式も掲載。">
+<meta property="og:url" content="https://gua091016.github.io/tube-bend/ja/">
+<meta property="og:image" content="https://gua091016.github.io/tube-bend/assets/ja_3d.jpg">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--ink:#142235;--muted:#566473;--line:#dce6ef;--paper:#f3f5f7;--surface:#fff;--blue:#1d5c8f;--deep:#0d2236;--accent:#f2a93b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}a{color:var(--blue)}.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.topbar{min-height:64px;display:flex;align-items:center;justify-content:space-between}.topbar a{color:var(--ink);text-decoration:none;font-weight:800}.topbar{gap:12px;padding:10px 0}.langs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.topbar .langs a{font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px}.topbar .langs a[aria-current]{background:var(--blue);color:#fff}.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;margin:0;list-style:none}.more a{display:block;height:100%;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-weight:700}
+.hero{background:linear-gradient(120deg,#1d5c8f,var(--deep));color:#fff;border-radius:24px;padding:44px 40px 0;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;overflow:hidden}
+.hero .txt{padding-bottom:44px}.hero .ic{width:76px;height:76px;border-radius:18px;margin-bottom:18px}.hero h1{margin:0;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.2;letter-spacing:-.02em}.hero p{margin:14px 0 0;opacity:.9;max-width:52ch}
+.hero .ph{align-self:end;height:400px;overflow:hidden;border-radius:26px 26px 0 0;border:8px solid #050b12;border-bottom:0;max-width:280px;margin:0 auto;background:#fff}
+.cta{display:inline-block;margin-top:24px;background:var(--accent);color:#1b1203;font-weight:800;padding:12px 22px;border-radius:12px;text-decoration:none}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:.88rem}
+section{margin-top:52px}h2{font-size:1.45rem;margin:0 0 16px;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:1.05rem}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.shots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}.shots img{width:100%}.shots figcaption{padding:14px 16px;border-top:1px solid var(--line);font-size:.93rem;color:var(--muted)}.shots b{display:block;color:var(--ink);font-size:1rem}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}html[lang=ja] body{word-break:normal}.box,.shots figure,.hero .txt{min-width:0;overflow-wrap:anywhere}.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}.box h3{color:var(--blue)}.box ul{margin:0;padding-left:18px;color:var(--muted)}
+.box p{margin:0 0 12px}.box p:last-child{margin:0}.f{background:var(--paper);border-radius:10px;padding:12px 14px;font-weight:600}.tw{overflow-x:auto;margin:0 0 12px}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qa{display:grid;gap:12px}.muted{color:var(--muted)}footer{margin:52px 0 36px;color:var(--muted);font-size:.9rem}footer a{margin-left:12px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:32px 24px 0}.hero .txt{padding-bottom:0}.hero .ph{height:320px;max-width:240px}.shots{grid-template-columns:1fr 1fr;gap:12px}.groups,.two{grid-template-columns:1fr}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"最初の3日間は全機能を無料で試せます（自動課金なし）。その後は毎週5ラインまで無料で計算できます。Proは月額・年額・買い切りから選べます。"}},{"@type":"Question","name":"オフラインで使えますか？","acceptedAnswer":{"@type":"Answer","text":"計算は端末内で行います。無料体験の確認、購入、アップデート確認にはインターネットが必要です。"}},{"@type":"Question","name":"手持ちのベンダーに対応しますか？","acceptedAnswer":{"@type":"Answer","text":"市販ベンダーの表を内蔵しています。一覧にない場合は、試し曲げの結果を入力して補正できます。"}}]}</script>
+<script src="/ga.js?v=be004d96228e" defer></script>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><a href="../../">KOREA FITTER</a><nav class="langs" aria-label="Language"><a href="/tube-bend/" hreflang="ko" lang="ko">KO</a><a href="/tube-bend/en/" hreflang="en" lang="en">EN</a><a href="/tube-bend/ja/" hreflang="ja" lang="ja" aria-current="page">JA</a><a href="/tube-bend/es/" hreflang="es" lang="es">ES</a><a href="/tube-bend/pt/" hreflang="pt" lang="pt">PT</a><a href="/tube-bend/de/" hreflang="de" lang="de">DE</a><a href="/tube-bend/fr/" hreflang="fr" lang="fr">FR</a><a href="/tube-bend/id/" hreflang="id" lang="id">ID</a></nav></div>
+<header class="hero"><div class="txt"><img class="ic" src="../icon.png" alt="" width="76" height="76"><h1>チューブ曲げマーキング計算</h1><p>アイソメでチューブラインを描き、芯〜芯の寸法を入れるだけ。すべての曲げマークを片端からの距離で表示し、曲げ角度・振り・切断長さも一緒に出ます。</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.gua091016.tubebend&amp;referrer=utm_source%3Dkoreafitter_website%26utm_medium%3Dreferral%26utm_campaign%3Dtube_bend_website%26utm_content%3Dja" target="_blank" rel="noopener">Google Play で入手</a>
+<div class="badges"><span>3/16&quot;–1 1/4&quot; · 6–30 mm</span><span>16言語 · mm / inch</span><span>広告なし</span></div></div>
+<div class="ph"><img src="../assets/ja_3d.jpg" alt="曲げる前に3Dで確認" width="600" height="1185"></div></header>
+<main>
+<section><h2>画面</h2><div class="shots"><figure><img src="../assets/ja_sketch.jpg" alt="描いて寸法を入れる" width="600" height="1185" loading="lazy"><figcaption><b>描いて寸法を入れる</b>アイソメ画面に指で描きます。</figcaption></figure>
+<figure><img src="../assets/ja_result.jpg" alt="マークを一度に" width="600" height="1185" loading="lazy"><figcaption><b>マークを一度に</b>片端からの位置と切断長さ。</figcaption></figure>
+<figure><img src="../assets/ja_3d.jpg" alt="曲げる前に3Dで確認" width="600" height="1185" loading="lazy"><figcaption><b>曲げる前に3Dで確認</b>赤い帯がマーキング位置です。</figcaption></figure>
+<figure><img src="../assets/ja_job.jpg" alt="複数ラインを1つの作業に" width="600" height="1185" loading="lazy"><figcaption><b>複数ラインを1つの作業に</b>まとめて見て干渉を確認。</figcaption></figure>
+<figure><img src="../assets/ja_gather.jpg" alt="間隔合わせ" width="600" height="1185" loading="lazy"><figcaption><b>間隔合わせ</b>複数ラインを一定の間隔に。</figcaption></figure>
+<figure><img src="../assets/ja_fan.jpg" alt="扇形曲げ" width="600" height="1185" loading="lazy"><figcaption><b>扇形曲げ</b>角を回る束のマーキング。</figcaption></figure></div></section>
+<section><h2>機能</h2><div class="groups"><div class="box"><h3>アイソメスケッチ</h3><ul><li>線は6方向にそろいます</li><li>線をタップして芯〜芯の長さを入力</li><li>22.5°・45°・67.5°の傾きとローリング</li><li>斜辺・進み・オフセットのどれか1つで残りを計算</li></ul></div>
+<div class="box"><h3>曲げマーキング</h3><ul><li>片端基準のマーキング位置</li><li>曲げ角度と振り（U字・Z字・90°）</li><li>ゲイン込みの切断長さ</li><li>継手まわりの直線不足を警告</li></ul></div>
+<div class="box"><h3>ベンダー設定</h3><ul><li>0目盛・角度目盛に対応</li><li>市販ベンダーの表を内蔵</li><li>試し曲げで自分のベンダーを補正</li></ul></div>
+<div class="box"><h3>複数ライン</h3><ul><li>プロジェクトと製作一覧</li><li>ライン同士の干渉確認</li><li>間隔合わせ・扇形曲げ・束</li></ul></div></div></section>
+<section><h2>チューブ曲げの計算式：ゲインと切断長さ</h2><div class="box"><p>チューブは角ではなく半径に沿って曲がるため、必要な長さは芯〜芯寸法の合計より短くなります。この差がゲインです。</p><p class="f">ゲイン = 2 × R × tan(角度 ÷ 2) − R × 角度(ラジアン)  ·  切断長さ = 芯〜芯寸法の合計 − ゲインの合計</p><div class="tw"><table><thead><tr><th>曲げ角度</th><th>ゲイン（R＝中心半径）</th><th>R 30 mm の場合</th></tr></thead><tbody><tr><td>90°</td><td>約 0.429 × R</td><td>約 12.9 mm</td></tr><tr><td>45°</td><td>約 0.043 × R</td><td>約 1.3 mm</td></tr></tbody></table></div></div></section>
+<section><h2>オフセット曲げの係数</h2><div class="box"><div class="tw"><table><thead><tr><th>角度</th><th>斜辺（芯〜芯）</th><th>進み</th></tr></thead><tbody><tr><td>22.5°</td><td>オフセット × 2.613</td><td>オフセット × 2.414</td></tr><tr><td>45°</td><td>オフセット × 1.414</td><td>オフセット × 1.000</td></tr><tr><td>67.5°</td><td>オフセット × 1.082</td><td>オフセット × 0.414</td></tr></tbody></table></div><p class="muted">例：オフセット180 mmを45°で逃がすと、斜辺は254.6 mmです。表は計算上の値です。実際の値はベンダーや材質で変わるため、試し曲げで確認してください。</p></div></section>
+<section><h2>よくある質問</h2><div class="qa"><div class="box"><h3>無料で使えますか？</h3><p>最初の3日間は全機能を無料で試せます（自動課金なし）。その後は毎週5ラインまで無料で計算できます。Proは月額・年額・買い切りから選べます。</p></div>
+<div class="box"><h3>オフラインで使えますか？</h3><p>計算は端末内で行います。無料体験の確認、購入、アップデート確認にはインターネットが必要です。</p></div>
+<div class="box"><h3>手持ちのベンダーに対応しますか？</h3><p>市販ベンダーの表を内蔵しています。一覧にない場合は、試し曲げの結果を入力して補正できます。</p></div></div></section>
+<section><h2>配管・製缶のほかのツール</h2><ul class="more"><li><a href="/pipe-iso/ja/">配管アイソメ図と切断長</a></li><li><a href="/dummy-support/ja/">枝管サドルカット・トラニオン展開</a></li><li><a href="/boilermaker/ja/">コーン・鏡板・製缶展開図</a></li><li><a href="/pipe-saddle-template/">サドル型紙PDF（無料・英語）</a></li></ul></section>
+<section class="box"><p class="muted">スケッチ・寸法・ベンダー設定は端末内にのみ保存されます。サーバーに残るのは、無料体験を1台1回にするための暗号化された端末値と体験開始時刻だけです。</p></section>
+</main>
+<footer>© KOREA FITTER · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a><a href="../privacy.html#en">プライバシーポリシー</a><a href="../terms.html#en">利用規約</a></footer>
+</div>
+</body>
+</html>

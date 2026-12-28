@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>製缶展開図アプリ｜コーン展開・鏡板ノズル・弦長→弧長 計算</title>
+<meta name="description" content="製缶・板金の展開計算Androidアプリ。コーン・レジューサ・角→丸の展開図、鏡板ノズル穴、弦長→弧長のケガキ、エビ曲げエルボ、タンク容量、重量まで36種。PDFと1:1 DXF出力。">
+<link rel="canonical" href="https://gua091016.github.io/boilermaker/ja/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/boilermaker/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/boilermaker/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/boilermaker/ja/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/boilermaker/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/boilermaker/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/boilermaker/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/boilermaker/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/boilermaker/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="製缶展開図アプリ｜コーン展開・鏡板ノズル・弦長→弧長 計算">
+<meta property="og:description" content="製缶・板金の展開計算Androidアプリ。コーン・レジューサ・角→丸の展開図、鏡板ノズル穴、弦長→弧長のケガキ、エビ曲げエルボ、タンク容量、重量まで36種。PDFと1:1 DXF出力。">
+<meta property="og:url" content="https://gua091016.github.io/boilermaker/ja/">
+<meta property="og:image" content="https://gua091016.github.io/boilermaker/icon.png">
+<link rel="icon" href="../icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #5e6b76;
+    --line: #dce6ef;
+    --paper: #f3f5f7;
+    --surface: #ffffff;
+    --blue: #1d5c8f;
+    --deep: #123e68;
+    --red: #c8161e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { color: var(--ink); text-decoration: none; font-weight: 800; }
+  .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .lang a {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; text-decoration: none;
+  }
+  .lang a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+  .hero {
+    background: linear-gradient(120deg, #2a70a8, var(--deep));
+    color: #fff;
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero > * { position: relative; }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+  .hero p { margin: 10px 0 0; opacity: .9; max-width: 56ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badges span, .badges a {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+    color: #fff; text-decoration: none; border-radius: 999px; padding: 5px 12px; font-size: .9rem;
+  }
+
+  section { margin-top: 40px; }
+  h2 { font-size: 1.35rem; margin: 0 0 14px; }
+  .shots { display: grid; gap: 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .phones img { width: 100%; }
+  .shots img { height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .group h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--blue); }
+  .group ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .point { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: .95rem; }
+
+  .privacy { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  footer { margin: 48px 0 32px; color: var(--muted); font-size: .9rem; }
+
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"製缶計算機：展開図とケガキ","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"ja","description":"製缶・板金の展開計算Androidアプリ。コーン・レジューサ・角→丸の展開図、鏡板ノズル穴、弦長→弧長のケガキ、エビ曲げエルボ、タンク容量、重量まで36種。PDFと1:1 DXF出力。","url":"https://gua091016.github.io/boilermaker/ja/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script src="/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="/">KOREA FITTER</a>
+    <div class="lang">
+      <a href="/boilermaker/" hreflang="ko" lang="ko">KO</a>
+      <a href="/boilermaker/en/" hreflang="en" lang="en">EN</a>
+      <a href="/boilermaker/ja/" hreflang="ja" lang="ja" aria-current="page">JA</a>
+      <a href="/boilermaker/es/" hreflang="es" lang="es">ES</a>
+      <a href="/boilermaker/pt/" hreflang="pt" lang="pt">PT</a>
+      <a href="/boilermaker/de/" hreflang="de" lang="de">DE</a>
+      <a href="/boilermaker/fr/" hreflang="fr" lang="fr">FR</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>製缶計算機：展開図とケガキ</h1>
+      <p>タンクの胴板にノズル位置を出すとき、鏡板に穴を開けるとき — タンク製缶の現場でいちばんよく使う2つの計算を先頭に、製缶計算36種をひとつのアプリにまとめました。</p>
+      <p>寸法を入れるだけで、板にそのままケガける弧長・ケガキ寸法・展開図が出ます。現場で製缶・配管の仕事をしながら作ったアプリで、すべての計算式は3D座標で検算しています。</p>
+      <div class="badges">
+        <a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener">Google Play で入手</a>
+        <span>mm / inch</span>
+        <span>広告なし · 16言語</span>
+        <a href="../privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section>
+    <h2>画面</h2>
+    <div class="shots"><div class="phones">
+      <img src="../shots/ja-cone.webp" alt="コーンと角→丸の入力" width="540" height="960" loading="lazy">
+      <img src="../shots/ja-shell.webp" alt="胴板と鏡板ノズルの入力" width="540" height="960" loading="lazy">
+      <img src="../shots/ja-head.webp" alt="鏡板ノズルのカット表" width="540" height="960" loading="lazy">
+      <img src="../shots/ja-s2r.webp" alt="角→丸の展開図" width="540" height="960" loading="lazy">
+      <img src="../shots/ja-branch.webp" alt="枝管カットと主管の穴" width="540" height="960" loading="lazy">
+    </div></div>
+  </section>
+
+  <section>
+    <h2>タンク製缶でいちばん使う2つ</h2>
+    <div class="group"><ul>
+      <li><b>弦長 → 弧長</b> — 図面の弦長を胴板表面の弧長に変換。外面・内面のケガキ面を選択、複数ノズルを一度に(等分ケガキ表)、弧 → 弦・角度 → 弧にも対応</li>
+      <li><b>鏡板ノズル穴</b> — 2:1 半楕円・10% 皿形・ASME F&amp;D・コルボーゲン・半球鏡板。頂点・T.L からノズル中心までの表面距離、穴展開、ノズルカット(12・16・24・32 等分)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>胴・鏡板・タンク</h2>
+    <div class="group"><ul>
+      <li><b>胴の曲げ</b> — 周長・板枚数・板割り・重量</li>
+      <li>鏡板ブランク(素板径)</li>
+      <li>横置き / 縦置きタンクの液位別容量</li>
+      <li>タンクサドル・花びら板(半球・球形タンク)・リンペットコイル(半割管ジャケット)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>コーン・トランジション</h2>
+    <div class="group"><ul>
+      <li>コーン展開(レジューサ)・偏心コーン(偏心レジューサ)・ナックルコーン</li>
+      <li>角 → 丸・長方形 → 丸・偏心角 → 丸(ダクトのトランジション)</li>
+      <li>ホッパー・偏心ホッパー(4枚の実形・曲げ角)</li>
+      <li>コーンノズル(垂直・水平)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>配管・エルボ</h2>
+    <div class="group"><ul>
+      <li>直角分岐(T)・斜め分岐(ラテラル)・Y分岐(ズボン管)</li>
+      <li>マイターエルボ・エビ曲げエルボ・パイプ斜め切断</li>
+      <li><b>既製管レジューサ</b> — 管端を V 字に切り込んで絞る同心・偏心レジューサの切込み寸法</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>板・構造物・ケガキ</h2>
+    <div class="group"><ul>
+      <li><b>斜めブレース</b> — 片側は管へのサドル、片側は斜め切断、両端の切断を一度に</li>
+      <li>スクリュー羽根・リング分割(板取りフランジ)・板曲げ展開(K値)</li>
+      <li>階段(側板・踏み板)・直角確認(対角線)</li>
+      <li>PCD ボルト穴</li>
+      <li><b>重量</b> — 板・パイプ・H形鋼・アングル・溝形鋼・角パイプ・リップ溝形鋼</li>
+      <li><b>溶接量</b> — CO2・FCW・TIG・被覆アーク、TIG 1 m 棒の本数・ワイヤ長さ(m)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>ここが違います</h2>
+    <div class="group"><ul>
+      <li>図の上に「どこからどこまで」の寸法を直接表示</li>
+      <li><b>PDF ケガキ表・DXF 図面の出力(Pro)</b> — DXF は CAD で測ると入力寸法そのまま(1:1)</li>
+      <li>mm / inch 切替(1/16″ 分数・フィート入力)、小数点はピリオド・カンマどちらも可</li>
+      <li>すべての数値欄に電卓キーパッド(四則演算・sin・cos・√)</li>
+      <li>現場用語で検索:弧長、鏡板、レジューサ、T、ホッパー、ズボン管 …</li>
+      <li>オフラインで動作、広告なし</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>無料利用と Pro</h2>
+    <div class="group">
+      <p>インストール後3日間はすべての機能を制限なく試せます。その後は全ツール合計で週3回まで無料で計算できます(毎週月曜にリセット)。画面を開く・入力を直すだけでは回数は減りません。</p>
+      <p>Pro は月額・年額のサブスクリプション、または1回払いの買い切りから選べ、回数無制限で PDF・DXF を出力できます。サブスクリプションは Google Play でいつでも解約でき、アプリ内で購入を復元できます。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>配管・製缶のほかのツール</h2>
+    <ul class="guide-links">
+      <li><a href="/pipe-iso/ja/">配管アイソメ図と切断長</a></li>
+      <li><a href="/dummy-support/ja/">枝管サドルカット・トラニオン展開</a></li>
+      <li><a href="/tube-bend/ja/">チューブ曲げマーキング計算</a></li>
+      <li><a href="/pipe-saddle-template/">サドル型紙PDF（無料・英語）</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>© KOREA FITTER · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a></footer>
+</div>
+</body>
+</html>

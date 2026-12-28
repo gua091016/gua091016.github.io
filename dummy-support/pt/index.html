@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="App Android para encanador industrial: boca de lobo (corte de sela), lateral, trunnion em curva, dummy, suporte de viga H e corte de curvas. Tabela de traçagem, gabarito PDF em escala real e DXF 1:1.">
+<title>Calculadora de boca de lobo em tubo | Gabarito PDF 1:1 e trunnion</title>
+<link rel="canonical" href="https://gua091016.github.io/dummy-support/pt/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/dummy-support/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/dummy-support/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/dummy-support/ja/">
+<link rel="alternate" hreflang="zh" href="https://gua091016.github.io/dummy-support/zh/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/dummy-support/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/dummy-support/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/dummy-support/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/dummy-support/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/dummy-support/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de boca de lobo em tubo | Gabarito PDF 1:1 e trunnion">
+<meta property="og:description" content="App Android para encanador industrial: boca de lobo (corte de sela), lateral, trunnion em curva, dummy, suporte de viga H e corte de curvas. Tabela de traçagem, gabarito PDF em escala real e DXF 1:1.">
+<meta property="og:url" content="https://gua091016.github.io/dummy-support/pt/">
+<meta property="og:image" content="https://gua091016.github.io/dummy-support/icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #637386;
+    --line: #dce6ef;
+    --paper: #f5f8fb;
+    --surface: #ffffff;
+    --blue: #0d6f94;
+    --cyan: #0aa4c8;
+    --amber: #c97b20;
+    --green: #307a58;
+    --shadow: 0 18px 45px rgba(20,34,53,.12);
+  }
+
+  * { box-sizing: border-box; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-weight: 700; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand img { width: 38px; height: 38px; border-radius: 9px; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    align-items: center;
+  }
+  .nav a, .lang a {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.8);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+  }
+  .lang { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lang a[aria-current="page"] {
+    color: #fff;
+    border-color: var(--blue);
+    background: var(--blue);
+  }
+
+  .hero {
+    position: relative;
+    min-height: 610px;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: #fff;
+    background: #132838 url("../type_trunnion.png") center / cover no-repeat;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(9,22,34,.92) 0%, rgba(9,22,34,.74) 43%, rgba(9,22,34,.28) 100%),
+      linear-gradient(0deg, rgba(9,22,34,.68) 0%, rgba(9,22,34,.08) 55%);
+  }
+  .hero .wrap {
+    position: relative;
+    padding: 86px 0 78px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d8f5ff;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .kicker::before {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: var(--cyan);
+  }
+  h1 {
+    max-width: 760px;
+    margin: 14px 0 16px;
+    font-size: clamp(2.35rem, 6vw, 5.35rem);
+    line-height: .98;
+    letter-spacing: 0;
+  }
+  .hero p {
+    max-width: 620px;
+    margin: 0;
+    color: #e8f4f8;
+    font-size: clamp(1rem, 2vw, 1.28rem);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.32);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+  }
+  .button.primary {
+    color: #073348;
+    background: #fff;
+    border-color: #fff;
+  }
+  .button.dark {
+    color: var(--ink);
+    border-color: var(--line);
+    background: #fff;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.32);
+    color: #d8f5ff;
+    font-weight: 700;
+  }
+
+  section { padding: 64px 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 26px;
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-size: .78rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+  .section-head p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--muted);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .gallery img { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fact {
+    border-left: 4px solid var(--cyan);
+    background: #fff;
+    padding: 15px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .fact:nth-child(2) { border-left-color: var(--amber); }
+  .fact:nth-child(3) { border-left-color: var(--green); }
+  .fact b { display: block; margin-bottom: 2px; }
+  .fact span { color: var(--muted); font-size: .94rem; }
+
+  .types {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .type {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(20,34,53,.06);
+  }
+  .type img {
+    width: 100%;
+    aspect-ratio: 1.42;
+    object-fit: cover;
+    background: #eef3f6;
+  }
+  .type .body { padding: 18px; }
+  .type h3 { margin: 0 0 6px; font-size: 1.12rem; }
+  .type p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .feature {
+    min-height: 155px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    padding: 18px;
+  }
+  .feature .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e6f6fb;
+    color: var(--blue);
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .feature:nth-child(2) .num { background: #fff1df; color: var(--amber); }
+  .feature:nth-child(3) .num { background: #e8f5ee; color: var(--green); }
+  .feature:nth-child(4) .num { background: #edf0f7; color: #53627c; }
+  .feature b { display: block; margin-bottom: 6px; }
+  .feature span { color: var(--muted); font-size: .92rem; }
+
+  .privacy-band {
+    background: #122536;
+    color: #fff;
+    padding: 44px 0;
+  }
+  .privacy-band .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .privacy-band h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
+  .privacy-band p {
+    max-width: 650px;
+    margin: 8px 0 0;
+    color: #d8e5ee;
+  }
+  footer {
+    padding: 28px 0 54px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+
+  [data-lang-panel] { display: none; }
+  [data-lang-panel].active { display: block; }
+
+  @media (max-width: 860px) {
+    .hero { min-height: 560px; background-position: 58% center; }
+    .facts, .types, .features { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .section-head { display: block; }
+    .section-head p { margin-top: 10px; }
+    .privacy-band .wrap { display: block; }
+    .privacy-band .button { margin-top: 20px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: min(100% - 24px, 1120px); }
+    .topbar { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+    .nav { justify-content: flex-start; }
+    .hero .wrap { padding: 70px 0 56px; }
+    section { padding: 46px 0; }
+  }
+</style>
+<script src="/ga.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dummy Support Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"pt","description":"App Android para encanador industrial: boca de lobo (corte de sela), lateral, trunnion em curva, dummy, suporte de viga H e corte de curvas. Tabela de traçagem, gabarito PDF em escala real e DXF 1:1.","url":"https://gua091016.github.io/dummy-support/pt/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="/dummy-support/pt/" aria-label="Dummy Support Calculator home">
+    <img src="../icon.png" alt="">
+    <span>Dummy Support Calculator</span>
+  </a>
+  <nav class="nav" aria-label="Page navigation">
+    <a href="#outputs">Resultados</a>
+    <a href="#types">Tipos</a>
+    <a href="../privacy.html">Privacidade</a>
+    <div class="lang" aria-label="Language">
+      <a href="/dummy-support/" hreflang="ko" lang="ko">KO</a>
+      <a href="/dummy-support/en/" hreflang="en" lang="en">EN</a>
+      <a href="/dummy-support/ja/" hreflang="ja" lang="ja">JA</a>
+      <a href="/dummy-support/zh/" hreflang="zh" lang="zh">ZH</a>
+      <a href="/dummy-support/es/" hreflang="es" lang="es">ES</a>
+      <a href="/dummy-support/pt/" hreflang="pt" lang="pt" aria-current="page">PT</a>
+      <a href="/dummy-support/de/" hreflang="de" lang="de">DE</a>
+      <a href="/dummy-support/fr/" hreflang="fr" lang="fr">FR</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Calculadora de fabricação para suportes de tubulação</div>
+      <h1>Boca de lobo e trunnion em tubulação, prontos para a oficina</h1>
+      <p>Calcula as linhas de corte onde um tubo dummy encontra um tubo principal ou curva, gerando gabaritos em escala real e tabelas de coordenadas.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.gua091016.dummy" target="_blank" rel="noopener">Disponível no Google Play</a>
+        <a class="button" href="#outputs">Ver resultados</a>
+        <a class="button" href="../privacy.html">Política de privacidade</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="outputs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Output</div>
+          <h2>Do cálculo à marcação em um único fluxo.</h2>
+        </div>
+        <p>Seus dados viram curvas de desenvolvimento, medidas de corte e tabelas de coordenadas. Imprima o PDF em tamanho real para envolver o tubo ou envie um DXF 1:1 para CAD ou plasma.</p>
+      </div>
+      <div class="gallery" aria-label="App screens and output">
+        <img src="../shots/pt-01.webp" alt="Gabaritos em escala real" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-02.webp" alt="Revisão por coordenadas" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-03.webp" alt="Exportação DXF (Pro)" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-04.webp" alt="Sela a 90°" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-05.webp" alt="Lateral (sela em ângulo)" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-06.webp" alt="Trunnion em curva" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-07.webp" alt="Suporte de viga" width="540" height="960" loading="lazy">
+        <img src="../shots/pt-08.webp" alt="Espessura da parede (Pro)" width="540" height="960" loading="lazy">
+      </div>
+        <div class="facts">
+          <div class="fact"><b>Gabaritos em escala real</b><span>Imprima curvas de marcação 1:1 para conferência direta na oficina.</span></div>
+          <div class="fact"><b>Revisão por coordenadas</b><span>Cada ponto de divisão é listado para facilitar marcação manual e conferência.</span></div>
+          <div class="fact"><b>Processamento no dispositivo</b><span>Os cálculos principais e a geração de PDF são feitos no seu dispositivo.</span></div>
+        </div>
+    </div>
+  </section>
+
+  <section id="types">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Supported Types</div>
+          <h2>Seis formatos comuns de campo.</h2>
+        </div>
+        <p>Escolha a forma e informe valores práticos como NPS, altura ao centro e ângulo alvo.</p>
+      </div>
+      <div class="types">
+        <article class="type">
+          <img src="../type_straight.png" alt="Dummy reto">
+          <div class="body">
+            <h3>Dummy reto</h3>
+            <p>Corte fishmouth para um dummy soldado verticalmente sobre um tubo horizontal.</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_saddle.webp" alt="Sela a 90°">
+          <div class="body">
+            <h3>Sela a 90°</h3>
+            <p>Desenvolvimento do corte de sela para um ramal perpendicular ao tubo principal.</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_lateral.webp" alt="Lateral (sela em ângulo)">
+          <div class="body">
+            <h3>Lateral (sela em ângulo)</h3>
+            <p>Desenvolvimento do corte de sela para um ramal a 45° ou no ângulo informado.</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_trunnion.png" alt="Trunnion em curva">
+          <div class="body">
+            <h3>Trunnion em curva</h3>
+            <p>Desenvolvimento da interseção cilindro-toro para um dummy na superfície de uma curva.</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_beam.png" alt="Suporte de viga">
+          <div class="body">
+            <h3>Suporte de viga</h3>
+            <p>Cotas de recorte de mesa e alma e comprimento de um suporte de viga H sob tubo reto ou curva.</p>
+          </div>
+        </article>
+        <article class="type">
+          <img src="../type_miter.png" alt="Miter de curva">
+          <div class="body">
+            <h3>Miter de curva</h3>
+            <p>Comprimentos de arco de costas e garganta para cortar uma curva padrão de 45 ou 90 graus.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Features</div>
+          <h2>Trabalho complexo de desenvolvimento em etapas práticas.</h2>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature"><span class="num">1</span><b>Seleção NPS</b><span>Escolha o tamanho e o diâmetro externo é aplicado automaticamente.</span></div>
+        <div class="feature"><span class="num">2</span><b>Baseado na altura ao centro</b><span>Calcule o comprimento do dummy pela altura ao centro H.</span></div>
+        <div class="feature"><span class="num">3</span><b>Exportação DXF (Pro)</b><span>Desenhos 1:1 com linhas de corte, divisão e emenda em camadas separadas.</span></div>
+        <div class="feature"><span class="num">4</span><b>Exportação PDF</b><span>Salve e compartilhe gabaritos de marcação e tabelas de coordenadas.</span></div>
+        <div class="feature"><span class="num">5</span><b>Trabalhos salvos (Pro)</b><span>Salve um trabalho calculado e abra de novo para editar.</span></div>
+        <div class="feature"><span class="num">6</span><b>Espessura da parede (Pro)</b><span>Ajuste tubos grossos pelo Ø externo, interno ou médio e pela espessura medida.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy-band">
+    <div class="wrap">
+      <div>
+        <h2>Os dados de cálculo ficam no dispositivo por padrão.</h2>
+        <p>O app não coleta identificadores diretos como nome, email, telefone ou localização. Não há anúncios; o plano gratuito permite 3 usos por semana e o Pro é uma assinatura mensal ou anual, ou uma compra única vitalícia. Detalhes na política de privacidade.</p>
+      </div>
+      <a class="button primary" href="../privacy.html">Ler política</a>
+    </div>
+  </section>
+  <section class="more-tools">
+    <div class="wrap">
+      <h2>Mais ferramentas para tubulação e caldeiraria</h2>
+      <ul class="guide-links">
+        <li><a href="/pipe-iso/pt/">Isométrico de tubulação e corte</a></li>
+        <li><a href="/boilermaker/pt/">Planificação de cones e tampos</a></li>
+        <li><a href="/tube-bend/pt/">Marcas e ganho para dobrar tubos</a></li>
+        <li><a href="/pipe-saddle-template/">Gabarito PDF grátis de boca de lobo (em inglês)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 gua091016</span>
+    <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

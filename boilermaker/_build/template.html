@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="콘·레듀샤, 사각→원형 각원, 호퍼, 가지관·바지관, 새우등 엘보와 경판·탱크 등 제관 전개 계산 앱. 전개도 그리는 법, PCD·중량·절곡 마킹 사용법을 확인하세요.">
+<title>제관 계산기 | 콘·각원·새우등 전개도·마킹</title>
+<link rel="canonical" href="https://gua091016.github.io/boilermaker/">
+<!--ALT-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="제관 계산기 | 콘·각원·새우등 전개도·마킹">
+<meta property="og:description" content="콘·각원·가지관·새우등·경판·탱크와 판재 작업별 전개 계산 사용법">
+<meta property="og:url" content="https://gua091016.github.io/boilermaker/">
+<meta property="og:image" content="https://gua091016.github.io/boilermaker/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #5e6b76;
+    --line: #dce6ef;
+    --paper: #f3f5f7;
+    --surface: #ffffff;
+    --blue: #1d5c8f;
+    --deep: #123e68;
+    --red: #c8161e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { color: var(--ink); text-decoration: none; font-weight: 800; }
+  .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .lang a {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; text-decoration: none;
+  }
+  .lang a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+  .hero {
+    background: linear-gradient(120deg, #2a70a8, var(--deep));
+    color: #fff;
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero > * { position: relative; }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+  .hero p { margin: 10px 0 0; opacity: .9; max-width: 56ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badges span, .badges a {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+    color: #fff; text-decoration: none; border-radius: 999px; padding: 5px 12px; font-size: .9rem;
+  }
+
+  section { margin-top: 40px; }
+  h2 { font-size: 1.35rem; margin: 0 0 14px; }
+  .shots { display: grid; gap: 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .phones img { width: 100%; }
+  .shots img { height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .group h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--blue); }
+  .group ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .point { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: .95rem; }
+
+  .privacy { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  footer { margin: 48px 0 32px; color: var(--muted); font-size: .9rem; }
+
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; }
+  }
+</style>
+<script src="/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="../">코리아피터</a>
+<!--LANG-->
+  </div>
+
+  <header class="hero">
+    <img src="icon.png" alt="">
+    <div>
+      <h1>제관 계산기</h1>
+      <p>콘·레듀샤, 사각→원형, 가지관, 새우등, 경판, 탱크까지 제관 계산 도구 36가지를 한 앱에 담았습니다. 그림을 보고 고르면 판에 바로 그릴 수 있는 치수와 전개도가 나옵니다.</p>
+      <div class="badges">
+        <a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener">Google Play에서 받기</a>
+        <span>mm / inch</span>
+        <span>광고 없음 · 16개 언어</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="guides-title">
+    <h2 id="guides-title">제관 전개도·마킹 계산 사용법</h2>
+    <p>만들려는 형상의 치수 기준과 입력·수정 순서, 전개 결과를 읽는 방법을 작업별로 정리했습니다.</p>
+    <ul class="guide-links">
+      <li><a href="guides/cone-development/">콘·레듀샤·편심 콘 전개도</a></li>
+      <li><a href="guides/square-to-round/">사각→원형 각원·호퍼 전개</a></li>
+      <li><a href="guides/branch-development/">가지관·Y분기 바지관 전개</a></li>
+      <li><a href="guides/lobster-back-elbow/">새우등 엘보 조각 수·절단각</a></li>
+      <li><a href="guides/head-nozzle/">경판 노즐 위치·호길이</a></li>
+      <li><a href="guides/tank-volume/">가로·세로 탱크 용량</a></li>
+      <li><a href="guides/pcd-marking/">PCD 볼트 구멍 등분·좌표</a></li>
+      <li><a href="guides/weight-calculation/">철판·파이프·형강 중량</a></li>
+      <li><a href="guides/screw-flight/">스크류 플라이트 날개 전개</a></li>
+      <li><a href="guides/plate-bending/">판재 절곡 전개 길이</a></li>
+    </ul>
+    <p><a href="guides/">제관 계산 사용법 전체 보기 →</a></p>
+  </section>
+
+  <section>
+    <h2>화면</h2>
+    <div class="shots">
+      <img src="tools36_ko.jpg" alt="제관 계산 도구 36가지" width="1080" height="800">
+      <div class="phones">
+        <img src="shots/ko-cone.webp" alt="콘·사각→원형 입력 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-shell.webp" alt="쉘·경판 노즐 입력 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-head.webp" alt="경판 노즐 컷 등분표" width="540" height="960" loading="lazy">
+        <img src="shots/ko-s2r.webp" alt="사각→원형 전개도" width="540" height="960" loading="lazy">
+        <img src="shots/ko-branch.webp" alt="가지관 컷과 주관 구멍" width="540" height="960" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>도구</h2>
+    <div class="groups">
+      <div class="group"><h3>쉘 · 경판 · 탱크</h3><ul><li>현 → 호 변환</li><li>쉘 롤링 · 경판 블랭크</li><li>경판 노즐 구멍</li><li>가로 / 세로 탱크 용량 · 새들</li><li>꽃잎판 · 림펫 코일</li></ul></div>
+      <div class="group"><h3>콘 · 트랜지션</h3><ul><li>콘 전개 · 편심 콘 · 너클 콘</li><li>사각 / 직사각 / 편심 사각 → 원형</li><li>호퍼 · 편심 호퍼</li><li>콘 노즐 (수직 · 수평 · 면에 직각)</li></ul></div>
+      <div class="group"><h3>파이프 · 엘보</h3><ul><li>정각 · 경사 가지관</li><li>Y 분기 (바지관)</li><li>마이터 · 새우등 엘보</li><li>파이프 경사 절단 · 경사 서포트</li><li>기성관 레듀샤 (동심 · 편심)</li></ul></div>
+      <div class="group"><h3>판 · 구조물 · 계산</h3><ul><li>스크류 플라이트 · 링 분할</li><li>판 절곡 전개 · 계단 · 직각 확인</li><li>PCD 볼트 구멍 · 중량 · 용접량</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>특징</h2>
+    <div class="points">
+      <div class="point"><b>도면 보고 입력</b><span>넣을 치수가 어디인지 계산 전부터 도면에 표시합니다.</span></div>
+      <div class="point"><b>mm / inch</b><span>1/16″ 분수 입력과 표시를 지원합니다.</span></div>
+      <div class="point"><b>검산된 계산식</b><span>모든 계산식은 3D 좌표로 검산했습니다.</span></div>
+      <div class="point"><b>PDF · DXF 내보내기</b><span>마킹표와 전개 도면을 파일로 받습니다 (Pro).</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>무료 이용과 Pro</h2>
+    <div class="points">
+      <div class="point"><b>무료</b><span>설치 후 3일은 모든 기능 무제한(기기당 한 번). 그다음에는 매주 3회 무료이며 월요일마다 다시 채워집니다.</span></div>
+      <div class="point"><b>Pro</b><span>횟수 제한 없이 계산하고 PDF·DXF로 내보냅니다. 월·연 구독 또는 평생 구매. 가격은 Google Play에 표시됩니다.</span></div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <p>입력한 치수와 계산 결과는 휴대폰 밖으로 나가지 않습니다. 앱 개선을 위해 오류 기록과 익명 사용 통계만 Firebase 로 보냅니다. <a href="privacy.html">개인정보처리방침 읽기</a></p>
+    
+  </section>
+
+  <footer>© 코리아피터 · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a></footer>
+</div>
+</body>
+</html>

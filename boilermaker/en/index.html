@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boilermaker Layout Calculator App | Cone Development, Dished Head Nozzles, Chord to Arc</title>
+<meta name="description" content="Android layout calculator for boilermakers and plate fabricators: cone and reducer flat patterns, square to round, dished head nozzle openings, chord to arc, lobster-back elbows, tank volume and weight. PDF and 1:1 DXF.">
+<link rel="canonical" href="https://gua091016.github.io/boilermaker/en/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/boilermaker/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/boilermaker/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/boilermaker/ja/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/boilermaker/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/boilermaker/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/boilermaker/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/boilermaker/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/boilermaker/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boilermaker Layout Calculator App | Cone Development, Dished Head Nozzles, Chord to Arc">
+<meta property="og:description" content="Android layout calculator for boilermakers and plate fabricators: cone and reducer flat patterns, square to round, dished head nozzle openings, chord to arc, lobster-back elbows, tank volume and weight. PDF and 1:1 DXF.">
+<meta property="og:url" content="https://gua091016.github.io/boilermaker/en/">
+<meta property="og:image" content="https://gua091016.github.io/boilermaker/icon.png">
+<link rel="icon" href="../icon.png">
+<style>
+  :root {
+    --ink: #142235;
+    --muted: #5e6b76;
+    --line: #dce6ef;
+    --paper: #f3f5f7;
+    --surface: #ffffff;
+    --blue: #1d5c8f;
+    --deep: #123e68;
+    --red: #c8161e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  .topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { color: var(--ink); text-decoration: none; font-weight: 800; }
+  .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .lang a {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; text-decoration: none;
+  }
+  .lang a[aria-current="page"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+  .hero {
+    background: linear-gradient(120deg, #2a70a8, var(--deep));
+    color: #fff;
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero > * { position: relative; }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
+  .hero p { margin: 10px 0 0; opacity: .9; max-width: 56ch; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badges span, .badges a {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+    color: #fff; text-decoration: none; border-radius: 999px; padding: 5px 12px; font-size: .9rem;
+  }
+
+  section { margin-top: 40px; }
+  h2 { font-size: 1.35rem; margin: 0 0 14px; }
+  .shots { display: grid; gap: 16px; }
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .phones img { width: 100%; }
+  .shots img { height: auto; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+  .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
+  .group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .group h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--blue); }
+  .group ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .point { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .point b { display: block; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: .95rem; }
+
+  .privacy { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  footer { margin: 48px 0 32px; color: var(--muted); font-size: .9rem; }
+
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+    .hero img { width: 88px; height: 88px; border-radius: 20px; }
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Boilermaker Layout Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"en","description":"Android layout calculator for boilermakers and plate fabricators: cone and reducer flat patterns, square to round, dished head nozzle openings, chord to arc, lobster-back elbows, tank volume and weight. PDF and 1:1 DXF.","url":"https://gua091016.github.io/boilermaker/en/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script src="/ga.js" defer></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="/">KOREA FITTER</a>
+    <div class="lang">
+      <a href="/boilermaker/" hreflang="ko" lang="ko">KO</a>
+      <a href="/boilermaker/en/" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="/boilermaker/ja/" hreflang="ja" lang="ja">JA</a>
+      <a href="/boilermaker/es/" hreflang="es" lang="es">ES</a>
+      <a href="/boilermaker/pt/" hreflang="pt" lang="pt">PT</a>
+      <a href="/boilermaker/de/" hreflang="de" lang="de">DE</a>
+      <a href="/boilermaker/fr/" hreflang="fr" lang="fr">FR</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img src="../icon.png" alt="">
+    <div>
+      <h1>Boilermaker Layout Calculator</h1>
+      <p>A fabrication calculator for boilermakers, plate and pipe fabricators, and sheet metal shops. Convert a chord on a tank drawing to an arc length you can mark on the shell. Locate nozzle openings on dished heads (dish ends), then check the cut dimensions by division. For sheet metal layout, enter the end sizes and height to get the cone development: a flat pattern for a cone or reducer.</p>
+      <div class="badges">
+        <a href="https://play.google.com/store/apps/details?id=com.gua091016.boilermaker" target="_blank" rel="noopener">Get it on Google Play</a>
+        <span>mm / inch</span>
+        <span>No ads · 16 languages</span>
+        <a href="../privacy.html">Privacy policy</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <section>
+    <h2>Screens</h2>
+    <div class="shots"><div class="phones">
+      <img src="../shots/en-cone.webp" alt="Cone and square-to-round input" width="540" height="960" loading="lazy">
+      <img src="../shots/en-shell.webp" alt="Shell and head nozzle input" width="540" height="960" loading="lazy">
+      <img src="../shots/en-head.webp" alt="Head nozzle cut table" width="540" height="960" loading="lazy">
+      <img src="../shots/en-s2r.webp" alt="Square to round flat pattern" width="540" height="960" loading="lazy">
+      <img src="../shots/en-branch.webp" alt="Branch cut and run-pipe hole" width="540" height="960" loading="lazy">
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Tank shell and head layout</h2>
+    <div class="group"><ul>
+      <li><b>Chord → arc</b> — turn a chord length from the drawing into the arc length on the shell surface. Mark on the outside or inside, many nozzles at once (division table), plus arc → chord and angle → arc</li>
+      <li><b>Head nozzle hole</b> — 2:1 ellipsoidal, 10% torispherical, ASME F&amp;D, Korbbogen and hemispherical heads. Surface distance from the crown and from the tangent line to the nozzle center, hole layout and nozzle cut (12 / 16 / 24 / 32 divisions)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Shells · heads · tanks</h2>
+    <div class="group"><ul>
+      <li><b>Shell development for rolling</b> — girth, plate count, plate layout, weight</li>
+      <li><b>Dish end blank</b> — blank diameter and weight</li>
+      <li>Horizontal / vertical tank volume by liquid level</li>
+      <li>Tank saddle · sphere petals · limpet coil (half-pipe jacket)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Cones · transitions</h2>
+    <div class="group"><ul>
+      <li>Cone layout (concentric reducer) · eccentric reducer · knuckle cone</li>
+      <li>Square to round · rectangle to round · offset square to round duct transitions</li>
+      <li>Hopper · offset hopper (true shape of all four plates, bend angles)</li>
+      <li>Nozzle on a cone (vertical · horizontal)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Pipe · elbows</h2>
+    <div class="group"><ul>
+      <li>90° branch (tee) · lateral · Y-branch (breeches)</li>
+      <li><b>Elbow layout</b> — miter elbow · lobster-back elbow · pipe angle cut</li>
+      <li><b>Pipe-cut reducer</b> — V-cuts to close a pipe end into a concentric or eccentric reducer</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Plate · structures · marking</h2>
+    <div class="group"><ul>
+      <li><b>Diagonal brace</b> — saddle on one end, plane cut on the other, both ends in one go</li>
+      <li>Screw flight · ring segments (flange from plate) · bend allowance (K-factor)</li>
+      <li>Stairs (stringer · treads) · square check (diagonals)</li>
+      <li>Bolt circle (PCD)</li>
+      <li><b>Weight</b> — plate, pipe, H-beam, angle, channel, square tube, lipped channel</li>
+      <li><b>Weld metal</b> — CO2, FCW, TIG, stick; TIG rod count (1 m) and wire length (m)</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Why it is different</h2>
+    <div class="group"><ul>
+      <li><b>Dimensions drawn on the picture</b> — always &quot;from where to where&quot;</li>
+      <li><b>PDF marking sheets and DXF drawings (Pro)</b> — measure the DXF in CAD and you get your input dimensions, 1:1</li>
+      <li>mm / inch (1/16″ fractions, feet input); decimal point or comma both work</li>
+      <li>Calculator keypad in every field (+ − × ÷ · sin · cos · √)</li>
+      <li>Search with shop words: arc, head, reducer, tee, hopper, breeches …</li>
+      <li>Works offline, no ads</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>Free use and Pro</h2>
+    <div class="group">
+      <p>Try every feature free and unlimited for 3 days after installing. After that, get 3 free calculations a week across all tools (reset every Monday). Opening a tool or editing inputs doesn't count.</p>
+      <p>Pro comes as a monthly or yearly subscription, or a one-time lifetime purchase: unlimited calculations plus PDF and DXF export. Cancel subscriptions anytime in Google Play; restore purchases from inside the app.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>More tools for pipe and plate work</h2>
+    <ul class="guide-links">
+      <li><a href="/pipe-iso/en/">Piping isometric and cut length</a></li>
+      <li><a href="/dummy-support/en/">Pipe saddle cut and trunnion</a></li>
+      <li><a href="/tube-bend/en/">Tube bending marks and gain</a></li>
+      <li><a href="/pipe-saddle-template/">Free printable pipe saddle template (PDF)</a></li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>© KOREA FITTER · <a href="mailto:gua091016@gmail.com">gua091016@gmail.com</a></footer>
+</div>
+</body>
+</html>

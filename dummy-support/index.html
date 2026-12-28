@@ -6,6 +6,15 @@
 <meta name="description" content="배관 더미 서포트 길이, 새들 컷·래터럴 전개, 엘보 트러니언, H빔 받침과 엘보 마이터를 계산하는 앱. 입력 치수·수정 순서와 실치수 마킹 템플릿 사용법을 확인하세요.">
 <title>더미 서포트 계산기 | 새들 컷·엘보 더미·H빔 전개</title>
 <link rel="canonical" href="https://gua091016.github.io/dummy-support/">
+<link rel="alternate" hreflang="ko" href="https://gua091016.github.io/dummy-support/">
+<link rel="alternate" hreflang="en" href="https://gua091016.github.io/dummy-support/en/">
+<link rel="alternate" hreflang="ja" href="https://gua091016.github.io/dummy-support/ja/">
+<link rel="alternate" hreflang="zh" href="https://gua091016.github.io/dummy-support/zh/">
+<link rel="alternate" hreflang="es" href="https://gua091016.github.io/dummy-support/es/">
+<link rel="alternate" hreflang="pt" href="https://gua091016.github.io/dummy-support/pt/">
+<link rel="alternate" hreflang="de" href="https://gua091016.github.io/dummy-support/de/">
+<link rel="alternate" hreflang="fr" href="https://gua091016.github.io/dummy-support/fr/">
+<link rel="alternate" hreflang="x-default" href="https://gua091016.github.io/dummy-support/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="더미 서포트 계산기 | 새들 컷·엘보 더미·H빔 전개">
 <meta property="og:description" content="직관 더미·새들·엘보 트러니언·H빔·마이터 계산과 작업별 사용법">
@@ -26,7 +35,6 @@
   }
 
   * { box-sizing: border-box; }
-  html:not([lang="ko"]) .search-guides { display: none; }
   .guide-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
   .guide-links a { display: block; height: 100%; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 8px; font-weight: 700; }
   html { scroll-behavior: smooth; }
@@ -64,7 +72,7 @@
     gap: 8px;
     align-items: center;
   }
-  .nav a, .lang button {
+  .nav a, .lang a {
     border: 1px solid var(--line);
     background: rgba(255,255,255,.8);
     color: var(--ink);
@@ -76,7 +84,7 @@
     cursor: pointer;
   }
   .lang { display: flex; flex-wrap: wrap; gap: 6px; }
-  .lang button[aria-current="true"] {
+  .lang a[aria-current="page"] {
     color: #fff;
     border-color: var(--blue);
     background: var(--blue);
@@ -332,18 +340,18 @@
     <span>Dummy Support Calculator</span>
   </a>
   <nav class="nav" aria-label="Page navigation">
-    <a href="#outputs" data-i18n="navOutput">결과물</a>
-    <a href="#types" data-i18n="navTypes">지원 타입</a>
-    <a href="privacy.html" data-i18n="navPrivacy">개인정보처리방침</a>
+    <a href="#outputs">결과물</a>
+    <a href="#types">지원 타입</a>
+    <a href="privacy.html">개인정보처리방침</a>
     <div class="lang" aria-label="Language">
-      <button type="button" data-lang="ko" aria-current="true">KO</button>
-      <button type="button" data-lang="en" aria-current="false">EN</button>
-      <button type="button" data-lang="ja" aria-current="false">JA</button>
-      <button type="button" data-lang="zh" aria-current="false">ZH</button>
-      <button type="button" data-lang="es" aria-current="false">ES</button>
-      <button type="button" data-lang="pt" aria-current="false">PT</button>
-      <button type="button" data-lang="de" aria-current="false">DE</button>
-      <button type="button" data-lang="fr" aria-current="false">FR</button>
+      <a href="/dummy-support/" hreflang="ko" lang="ko" aria-current="page">KO</a>
+      <a href="/dummy-support/en/" hreflang="en" lang="en">EN</a>
+      <a href="/dummy-support/ja/" hreflang="ja" lang="ja">JA</a>
+      <a href="/dummy-support/zh/" hreflang="zh" lang="zh">ZH</a>
+      <a href="/dummy-support/es/" hreflang="es" lang="es">ES</a>
+      <a href="/dummy-support/pt/" hreflang="pt" lang="pt">PT</a>
+      <a href="/dummy-support/de/" hreflang="de" lang="de">DE</a>
+      <a href="/dummy-support/fr/" hreflang="fr" lang="fr">FR</a>
     </div>
   </nav>
 </header>
@@ -351,13 +359,13 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="kicker" data-i18n="kicker">배관 제작 현장용 계산 도구</div>
-      <h1 data-i18n="heroTitle">더미 서포트 전개선을 빠르고 정확하게</h1>
-      <p data-i18n="heroText">주관과 엘보 곡면에 붙는 더미 파이프의 새들 컷 라인을 계산하고, 현장에서 바로 쓸 수 있는 실물 크기 마킹 템플릿과 좌표표를 만듭니다.</p>
+      <div class="kicker">배관 제작 현장용 계산 도구</div>
+      <h1>더미 서포트 전개선을 빠르고 정확하게</h1>
+      <p>주관과 엘보 곡면에 붙는 더미 파이프의 새들 컷 라인을 계산하고, 현장에서 바로 쓸 수 있는 실물 크기 마킹 템플릿과 좌표표를 만듭니다.</p>
       <div class="hero-actions">
-        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.gua091016.dummy" target="_blank" rel="noopener" data-i18n="playStatus">Google Play에서 받기</a>
-        <a class="button" href="#outputs" data-i18n="seeOutput">결과물 보기</a>
-        <a class="button" href="privacy.html" data-i18n="privacyButton">개인정보처리방침</a>
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.gua091016.dummy" target="_blank" rel="noopener">Google Play에서 받기</a>
+        <a class="button" href="#outputs">결과물 보기</a>
+        <a class="button" href="privacy.html">개인정보처리방침</a>
       </div>
     </div>
   </section>
@@ -381,25 +389,25 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="outputEyebrow">Output</div>
-          <h2 data-i18n="outputTitle">계산에서 마킹까지 한 번에 이어집니다.</h2>
+          <div class="eyebrow">Output</div>
+          <h2>계산에서 마킹까지 한 번에 이어집니다.</h2>
         </div>
-        <p data-i18n="outputText">입력값으로 전개 곡선, 절단 치수, 좌표표를 만듭니다. 실물 크기 PDF로 뽑아 감거나, 1:1 DXF로 CAD·플라즈마에 보낼 수 있습니다.</p>
+        <p>입력값으로 전개 곡선, 절단 치수, 좌표표를 만듭니다. 실물 크기 PDF로 뽑아 감거나, 1:1 DXF로 CAD·플라즈마에 보낼 수 있습니다.</p>
       </div>
       <div class="gallery" aria-label="App screens and output">
-        <img data-shot="01" src="shots/ko-01.webp" alt="1:1 실치수 마킹 템플릿 PDF" width="540" height="960" loading="lazy">
-        <img data-shot="02" src="shots/ko-02.webp" alt="전개도와 좌표표 PDF" width="540" height="960" loading="lazy">
-        <img data-shot="03" src="shots/ko-03.webp" alt="CAD·플라즈마용 1:1 DXF" width="540" height="960" loading="lazy">
-        <img data-shot="04" src="shots/ko-04.webp" alt="90° 새들 화면" width="540" height="960" loading="lazy">
-        <img data-shot="05" src="shots/ko-05.webp" alt="래터럴(각도 새들) 화면" width="540" height="960" loading="lazy">
-        <img data-shot="06" src="shots/ko-06.webp" alt="엘보 더미 화면" width="540" height="960" loading="lazy">
-        <img data-shot="07" src="shots/ko-07.webp" alt="H빔 더미 화면" width="540" height="960" loading="lazy">
-        <img data-shot="08" src="shots/ko-08.webp" alt="두께 보정 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-01.webp" alt="1:1 실치수 마킹 템플릿 PDF" width="540" height="960" loading="lazy">
+        <img src="shots/ko-02.webp" alt="전개도와 좌표표 PDF" width="540" height="960" loading="lazy">
+        <img src="shots/ko-03.webp" alt="CAD·플라즈마용 1:1 DXF" width="540" height="960" loading="lazy">
+        <img src="shots/ko-04.webp" alt="90° 새들 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-05.webp" alt="래터럴(각도 새들) 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-06.webp" alt="엘보 더미 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-07.webp" alt="H빔 더미 화면" width="540" height="960" loading="lazy">
+        <img src="shots/ko-08.webp" alt="두께 보정 화면" width="540" height="960" loading="lazy">
       </div>
         <div class="facts">
-          <div class="fact"><b data-i18n="fact1Title">실물 크기 템플릿</b><span data-i18n="fact1Text">마킹 곡선을 1:1 크기로 출력해 제작 현장에서 바로 확인합니다.</span></div>
-          <div class="fact"><b data-i18n="fact2Title">좌표 기반 검토</b><span data-i18n="fact2Text">각 분할점의 좌표를 함께 제공해 수작업 마킹과 검산이 쉽습니다.</span></div>
-          <div class="fact"><b data-i18n="fact3Title">기기 내 계산</b><span data-i18n="fact3Text">핵심 계산과 PDF 생성은 사용자의 기기 안에서 처리됩니다.</span></div>
+          <div class="fact"><b>실물 크기 템플릿</b><span>마킹 곡선을 1:1 크기로 출력해 제작 현장에서 바로 확인합니다.</span></div>
+          <div class="fact"><b>좌표 기반 검토</b><span>각 분할점의 좌표를 함께 제공해 수작업 마킹과 검산이 쉽습니다.</span></div>
+          <div class="fact"><b>기기 내 계산</b><span>핵심 계산과 PDF 생성은 사용자의 기기 안에서 처리됩니다.</span></div>
         </div>
     </div>
   </section>
@@ -408,52 +416,52 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="typeEyebrow">Supported Types</div>
-          <h2 data-i18n="typeTitle">현장에서 자주 쓰는 6가지 형식을 지원합니다.</h2>
+          <div class="eyebrow">Supported Types</div>
+          <h2>현장에서 자주 쓰는 6가지 형식을 지원합니다.</h2>
         </div>
-        <p data-i18n="typeText">직관적인 형상 선택 후 NPS, 중심 높이, 목표 각도 같은 핵심값만 입력하면 됩니다.</p>
+        <p>직관적인 형상 선택 후 NPS, 중심 높이, 목표 각도 같은 핵심값만 입력하면 됩니다.</p>
       </div>
       <div class="types">
         <article class="type">
           <img src="type_straight.png" alt="Straight Dummy diagram">
           <div class="body">
-            <h3 data-i18n="straightTitle">직관 더미</h3>
-            <p data-i18n="straightText">수평 주관 위에 수직으로 붙는 더미 파이프의 fishmouth 새들 컷을 계산합니다.</p>
+            <h3>직관 더미</h3>
+            <p>수평 주관 위에 수직으로 붙는 더미 파이프의 fishmouth 새들 컷을 계산합니다.</p>
           </div>
         </article>
         <article class="type">
           <img src="type_saddle.webp" alt="90 degree saddle diagram">
           <div class="body">
-            <h3 data-i18n="saddleTitle">90° 새들</h3>
-            <p data-i18n="saddleText">주관에 직각으로 붙는 가지관의 새들 컷을 전개합니다.</p>
+            <h3>90° 새들</h3>
+            <p>주관에 직각으로 붙는 가지관의 새들 컷을 전개합니다.</p>
           </div>
         </article>
         <article class="type">
           <img src="type_lateral.webp" alt="Lateral saddle diagram">
           <div class="body">
-            <h3 data-i18n="lateralTitle">래터럴 (각도 새들)</h3>
-            <p data-i18n="lateralText">45° 등 원하는 각도로 붙는 가지관의 새들 컷을 전개합니다.</p>
+            <h3>래터럴 (각도 새들)</h3>
+            <p>45° 등 원하는 각도로 붙는 가지관의 새들 컷을 전개합니다.</p>
           </div>
         </article>
         <article class="type">
           <img src="type_trunnion.png" alt="Elbow Trunnion diagram">
           <div class="body">
-            <h3 data-i18n="trunnionTitle">엘보 트러니언</h3>
-            <p data-i18n="trunnionText">엘보 곡면 위에 붙는 더미의 원통-토러스 교차 전개선을 계산합니다.</p>
+            <h3>엘보 트러니언</h3>
+            <p>엘보 곡면 위에 붙는 더미의 원통-토러스 교차 전개선을 계산합니다.</p>
           </div>
         </article>
         <article class="type">
           <img src="type_beam.png" alt="Beam Dummy diagram">
           <div class="body">
-            <h3 data-i18n="beamTitle">빔 더미</h3>
-            <p data-i18n="beamText">직관이나 엘보 아래에 받치는 H빔의 플랜지·웹 따내기 치수와 길이를 계산합니다.</p>
+            <h3>빔 더미</h3>
+            <p>직관이나 엘보 아래에 받치는 H빔의 플랜지·웹 따내기 치수와 길이를 계산합니다.</p>
           </div>
         </article>
         <article class="type">
           <img src="type_miter.png" alt="Elbow Miter diagram">
           <div class="body">
-            <h3 data-i18n="miterTitle">엘보 마이터</h3>
-            <p data-i18n="miterText">표준 45도 또는 90도 엘보를 목표 각도로 절단하기 위한 배면과 목면 길이를 산출합니다.</p>
+            <h3>엘보 마이터</h3>
+            <p>표준 45도 또는 90도 엘보를 목표 각도로 절단하기 위한 배면과 목면 길이를 산출합니다.</p>
           </div>
         </article>
       </div>
@@ -464,17 +472,17 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow" data-i18n="featureEyebrow">Features</div>
-          <h2 data-i18n="featureTitle">복잡한 전개 작업을 작게 쪼개 줍니다.</h2>
+          <div class="eyebrow">Features</div>
+          <h2>복잡한 전개 작업을 작게 쪼개 줍니다.</h2>
         </div>
       </div>
       <div class="features">
-        <div class="feature"><span class="num">1</span><b data-i18n="feature1Title">NPS 규격 선택</b><span data-i18n="feature1Text">규격을 고르면 외경 값이 자동 적용됩니다.</span></div>
-        <div class="feature"><span class="num">2</span><b data-i18n="feature2Title">중심 높이 기준</b><span data-i18n="feature2Text">주관 또는 엘보 중심 높이 H를 기준으로 더미 길이를 계산합니다.</span></div>
-        <div class="feature"><span class="num">3</span><b data-i18n="feature3Title">DXF 내보내기 (Pro)</b><span data-i18n="feature3Text">절단선·등분선·이음선이 레이어로 나뉜 1:1 도면을 내보냅니다.</span></div>
-        <div class="feature"><span class="num">4</span><b data-i18n="feature4Title">PDF 내보내기</b><span data-i18n="feature4Text">마킹 템플릿과 좌표표를 PDF로 저장하고 공유합니다.</span></div>
-        <div class="feature"><span class="num">5</span><b data-i18n="feature5Title">작업 저장 (Pro)</b><span data-i18n="feature5Text">계산한 작업을 저장해 두고 다시 열어 고칩니다.</span></div>
-        <div class="feature"><span class="num">6</span><b data-i18n="feature6Title">두께 보정 (Pro)</b><span data-i18n="feature6Text">두꺼운 관은 외경·내경·평균 기준과 실측 두께로 맞춥니다.</span></div>
+        <div class="feature"><span class="num">1</span><b>NPS 규격 선택</b><span>규격을 고르면 외경 값이 자동 적용됩니다.</span></div>
+        <div class="feature"><span class="num">2</span><b>중심 높이 기준</b><span>주관 또는 엘보 중심 높이 H를 기준으로 더미 길이를 계산합니다.</span></div>
+        <div class="feature"><span class="num">3</span><b>DXF 내보내기 (Pro)</b><span>절단선·등분선·이음선이 레이어로 나뉜 1:1 도면을 내보냅니다.</span></div>
+        <div class="feature"><span class="num">4</span><b>PDF 내보내기</b><span>마킹 템플릿과 좌표표를 PDF로 저장하고 공유합니다.</span></div>
+        <div class="feature"><span class="num">5</span><b>작업 저장 (Pro)</b><span>계산한 작업을 저장해 두고 다시 열어 고칩니다.</span></div>
+        <div class="feature"><span class="num">6</span><b>두께 보정 (Pro)</b><span>두꺼운 관은 외경·내경·평균 기준과 실측 두께로 맞춥니다.</span></div>
       </div>
     </div>
   </section>
@@ -482,10 +490,10 @@
   <section class="privacy-band">
     <div class="wrap">
       <div>
-        <h2 data-i18n="privacyTitle">계산 데이터는 기본적으로 기기 안에 머뭅니다.</h2>
-        <p data-i18n="privacyText">앱은 이름, 이메일, 전화번호, 위치 같은 직접 식별 정보를 자체 수집하지 않습니다. 광고는 없으며, 무료는 주 3회 사용이고 Pro는 월·연 구독 또는 평생 구매입니다. 자세한 내용은 개인정보처리방침에서 확인할 수 있습니다.</p>
+        <h2>계산 데이터는 기본적으로 기기 안에 머뭅니다.</h2>
+        <p>앱은 이름, 이메일, 전화번호, 위치 같은 직접 식별 정보를 자체 수집하지 않습니다. 광고는 없으며, 무료는 주 3회 사용이고 Pro는 월·연 구독 또는 평생 구매입니다. 자세한 내용은 개인정보처리방침에서 확인할 수 있습니다.</p>
       </div>
-      <a class="button primary" href="privacy.html" data-i18n="privacyRead">정책 읽기</a>
+      <a class="button primary" href="privacy.html">정책 읽기</a>
     </div>
   </section>
 </main>
@@ -497,273 +505,5 @@
   </div>
 </footer>
 
-<script>
-const text = {
-  ko: {
-    navOutput: "결과물", navTypes: "지원 타입", navPrivacy: "개인정보처리방침",
-    kicker: "배관 제작 현장용 계산 도구",
-    heroTitle: "더미 서포트 전개선을 빠르고 정확하게",
-    heroText: "주관과 엘보 곡면에 붙는 더미 파이프의 새들 컷 라인을 계산하고, 현장에서 바로 쓸 수 있는 실물 크기 마킹 템플릿과 좌표표를 만듭니다.",
-    playStatus: "Google Play에서 받기", seeOutput: "결과물 보기", privacyButton: "개인정보처리방침",
-    outputEyebrow: "Output", outputTitle: "계산에서 마킹까지 한 번에 이어집니다.",
-    outputText: "입력값으로 전개 곡선, 절단 치수, 좌표표를 만듭니다. 실물 크기 PDF로 뽑아 감거나, 1:1 DXF로 CAD·플라즈마에 보낼 수 있습니다.",
-    fact1Title: "실물 크기 템플릿", fact1Text: "마킹 곡선을 1:1 크기로 출력해 제작 현장에서 바로 확인합니다.",
-    fact2Title: "좌표 기반 검토", fact2Text: "각 분할점의 좌표를 함께 제공해 수작업 마킹과 검산이 쉽습니다.",
-    fact3Title: "기기 내 계산", fact3Text: "핵심 계산과 PDF 생성은 사용자의 기기 안에서 처리됩니다.",
-    typeEyebrow: "Supported Types", typeTitle: "현장에서 자주 쓰는 6가지 형식을 지원합니다.",
-    typeText: "직관적인 형상 선택 후 NPS, 중심 높이, 목표 각도 같은 핵심값만 입력하면 됩니다.",
-    straightTitle: "직관 더미", straightText: "수평 주관 위에 수직으로 붙는 더미 파이프의 fishmouth 새들 컷을 계산합니다.",
-    saddleTitle: "90° 새들", saddleText: "주관에 직각으로 붙는 가지관의 새들 컷을 전개합니다.",
-    lateralTitle: "래터럴 (각도 새들)", lateralText: "45° 등 원하는 각도로 붙는 가지관의 새들 컷을 전개합니다.",
-    trunnionTitle: "엘보 트러니언", trunnionText: "엘보 곡면 위에 붙는 더미의 원통-토러스 교차 전개선을 계산합니다.",
-    beamTitle: "빔 더미", beamText: "직관이나 엘보 아래에 받치는 H빔의 플랜지·웹 따내기 치수와 길이를 계산합니다.",
-    miterTitle: "엘보 마이터", miterText: "표준 45도 또는 90도 엘보를 목표 각도로 절단하기 위한 배면과 목면 길이를 산출합니다.",
-    featureEyebrow: "Features", featureTitle: "복잡한 전개 작업을 작게 쪼개 줍니다.",
-    feature1Title: "NPS 규격 선택", feature1Text: "규격을 고르면 외경 값이 자동 적용됩니다.",
-    feature2Title: "중심 높이 기준", feature2Text: "주관 또는 엘보 중심 높이 H를 기준으로 더미 길이를 계산합니다.",
-    feature3Title: "DXF 내보내기 (Pro)", feature3Text: "절단선·등분선·이음선이 레이어로 나뉜 1:1 도면을 내보냅니다.",
-    feature4Title: "PDF 내보내기", feature4Text: "마킹 템플릿과 좌표표를 PDF로 저장하고 공유합니다.",
-    feature5Title: "작업 저장 (Pro)", feature5Text: "계산한 작업을 저장해 두고 다시 열어 고칩니다.",
-    feature6Title: "두께 보정 (Pro)", feature6Text: "두꺼운 관은 외경·내경·평균 기준과 실측 두께로 맞춥니다.",
-    privacyTitle: "계산 데이터는 기본적으로 기기 안에 머뭅니다.",
-    privacyText: "앱은 이름, 이메일, 전화번호, 위치 같은 직접 식별 정보를 자체 수집하지 않습니다. 광고는 없으며, 무료는 주 3회 사용이고 Pro는 월·연 구독 또는 평생 구매입니다. 자세한 내용은 개인정보처리방침에서 확인할 수 있습니다.",
-    privacyRead: "정책 읽기"
-  },
-  en: {
-    navOutput: "Outputs", navTypes: "Types", navPrivacy: "Privacy",
-    kicker: "Fabrication calculator for pipe supports",
-    heroTitle: "Dummy support saddle cuts, ready for the shop floor",
-    heroText: "Calculate saddle cut lines where a dummy pipe meets a run pipe or elbow, then produce full-scale marking templates and coordinate tables.",
-    playStatus: "Get it on Google Play", seeOutput: "View outputs", privacyButton: "Privacy Policy",
-    outputEyebrow: "Output", outputTitle: "From calculation to marking in one flow.",
-    outputText: "Your inputs become development curves, cut dimensions and coordinate tables. Print a full-scale PDF to wrap on the pipe, or send a 1:1 DXF to CAD or plasma.",
-    fact1Title: "Full-scale templates", fact1Text: "Print 1:1 marking curves for direct shop-floor checking.",
-    fact2Title: "Coordinate review", fact2Text: "Each division point is listed so manual marking and verification are easier.",
-    fact3Title: "On-device processing", fact3Text: "Core calculations and PDF generation are handled on your device.",
-    typeEyebrow: "Supported Types", typeTitle: "Six common field formats are supported.",
-    typeText: "Choose the shape, then enter practical values such as NPS, center height, and target angle.",
-    straightTitle: "Straight Dummy", straightText: "Fishmouth saddle cut for a dummy pipe welded vertically onto a horizontal run pipe.",
-    saddleTitle: "90° Saddle", saddleText: "Saddle cut development for a branch pipe set square on a header.",
-    lateralTitle: "Lateral (Angled Saddle)", lateralText: "Saddle cut development for a branch at 45° or any angle you enter.",
-    trunnionTitle: "Elbow Trunnion", trunnionText: "Cylinder-to-torus intersection development for a dummy on an elbow surface.",
-    beamTitle: "Beam Dummy", beamText: "Flange and web cope dimensions and length for an H-beam support under a straight pipe or elbow.",
-    miterTitle: "Elbow Miter", miterText: "Back and throat arc lengths for cutting a standard 45 or 90 degree elbow to a target angle.",
-    featureEyebrow: "Features", featureTitle: "Complex development work, broken into practical steps.",
-    feature1Title: "NPS size selection", feature1Text: "Pick a pipe size and the outside diameter is applied automatically.",
-    feature2Title: "Center-height based", feature2Text: "Calculate dummy length from the run pipe or elbow center height H.",
-    feature3Title: "DXF export (Pro)", feature3Text: "1:1 drawings with cut, division and seam lines on separate layers.",
-    feature4Title: "PDF export", feature4Text: "Save and share marking templates and coordinate tables as PDF files.",
-    feature5Title: "Saved jobs (Pro)", feature5Text: "Keep a calculated job and open it again to edit.",
-    feature6Title: "Wall thickness (Pro)", feature6Text: "Fit heavy-wall pipe by OD, ID or mean, with your measured thickness.",
-    privacyTitle: "Calculation data stays on your device by default.",
-    privacyText: "The app itself does not collect direct identifiers such as name, email, phone number, or location. There are no ads; the free plan allows 3 runs a week and Pro is a monthly or yearly subscription, or a one-time lifetime purchase. See the privacy policy for details.",
-    privacyRead: "Read policy"
-  },
-  ja: {
-    navOutput: "出力", navTypes: "対応タイプ", navPrivacy: "プライバシー",
-    kicker: "配管サポート製作用計算ツール",
-    heroTitle: "ダミーサポートのサドルカットを現場ですぐ使える形に",
-    heroText: "ランパイプやエルボに接続するダミーパイプのサドルカット線を計算し、実寸マーキングテンプレートと座標表を作成します。",
-    playStatus: "Google Play で入手", seeOutput: "出力を見る", privacyButton: "プライバシーポリシー",
-    outputEyebrow: "Output", outputTitle: "計算からマーキングまで一つの流れで。",
-    outputText: "入力値から展開曲線、切断寸法、座標表を作成します。実寸PDFを印刷して管に巻くか、1:1のDXFをCADやプラズマ切断機に渡せます。",
-    fact1Title: "実寸テンプレート", fact1Text: "1:1のマーキング曲線を印刷して、製作現場で直接確認できます。",
-    fact2Title: "座標で確認", fact2Text: "各分割点の座標を表示するため、手作業のマーキングや検算がしやすくなります。",
-    fact3Title: "端末内処理", fact3Text: "主要な計算とPDF生成はユーザーの端末内で処理されます。",
-    typeEyebrow: "Supported Types", typeTitle: "現場でよく使う6つの形式に対応。",
-    typeText: "形状を選び、NPS、中心高さ、目標角度などの実務値を入力するだけです。",
-    straightTitle: "直管ダミー", straightText: "水平ランパイプへ垂直に溶接するダミーパイプのfishmouthサドルカットを計算します。",
-    saddleTitle: "90°サドル", saddleText: "主管に直角に付く枝管のサドルカットを展開します。",
-    lateralTitle: "ラテラル（角度サドル）", lateralText: "45°など任意の角度で付く枝管のサドルカットを展開します。",
-    trunnionTitle: "エルボトラニオン", trunnionText: "エルボ曲面上のダミーについて、円筒とトーラスの交差展開線を計算します。",
-    beamTitle: "ビームダミー", beamText: "直管やエルボの下に入れるH形鋼のフランジ・ウェブの切り欠き寸法と長さを計算します。",
-    miterTitle: "エルボマイター", miterText: "標準45度または90度エルボを目標角度に切断するための背側・喉側の弧長を算出します。",
-    featureEyebrow: "Features", featureTitle: "複雑な展開作業を実用的な手順に分解します。",
-    feature1Title: "NPSサイズ選択", feature1Text: "サイズを選ぶと外径が自動で適用されます。",
-    feature2Title: "中心高さ基準", feature2Text: "ランパイプまたはエルボの中心高さHからダミー長さを計算します。",
-    feature3Title: "DXF出力（Pro）", feature3Text: "切断線・分割線・継ぎ目線をレイヤー分けした1:1図面を出力します。",
-    feature4Title: "PDF出力", feature4Text: "マーキングテンプレートと座標表をPDFで保存・共有できます。",
-    feature5Title: "作業の保存（Pro）", feature5Text: "計算した作業を保存し、開き直して編集できます。",
-    feature6Title: "肉厚補正（Pro）", feature6Text: "厚肉管は外径・内径・平均基準と実測肉厚で合わせられます。",
-    privacyTitle: "計算データは基本的に端末内に保存されます。",
-    privacyText: "アプリ自体は氏名、メール、電話番号、位置情報などの直接識別情報を収集しません。広告はなく、無料は週3回まで、Proは月額・年額サブスクリプション、または買い切りです。詳しくはプライバシーポリシーをご覧ください。",
-    privacyRead: "ポリシーを読む"
-  },
-  zh: {
-    navOutput: "输出", navTypes: "支持类型", navPrivacy: "隐私政策",
-    kicker: "管道支撑制作计算工具",
-    heroTitle: "快速生成 Dummy 支撑的马鞍口切割线",
-    heroText: "计算 Dummy 管与主管或弯头曲面相交处的马鞍口切割线，并生成可用于现场的 1:1 标记模板和坐标表。",
-    playStatus: "在 Google Play 下载", seeOutput: "查看输出", privacyButton: "隐私政策",
-    outputEyebrow: "Output", outputTitle: "从计算到现场标记，一次完成。",
-    outputText: "根据输入值生成展开曲线、切割尺寸和坐标表。可打印实际尺寸 PDF 包在管上划线，也可将 1:1 DXF 发送到 CAD 或等离子切割机。",
-    fact1Title: "1:1 实尺寸模板", fact1Text: "打印实际比例的标记曲线，便于现场直接检查。",
-    fact2Title: "坐标校核", fact2Text: "提供各分割点坐标，方便手工标记和复核。",
-    fact3Title: "设备内计算", fact3Text: "核心计算和 PDF 生成在用户设备上完成。",
-    typeEyebrow: "Supported Types", typeTitle: "支持现场常用的六种形式。",
-    typeText: "选择形状后，只需输入 NPS、中心高度、目标角度等关键参数。",
-    straightTitle: "直管 Dummy", straightText: "计算垂直焊接在水平主管上的 Dummy 管 fishmouth 马鞍口。",
-    saddleTitle: "90° 马鞍口", saddleText: "展开与主管垂直相接的支管马鞍口。",
-    lateralTitle: "斜三通（角度马鞍口）", lateralText: "展开以 45° 或任意角度相接的支管马鞍口。",
-    trunnionTitle: "弯头 Trunnion", trunnionText: "计算弯头曲面上 Dummy 管的圆柱-环面交线展开。",
-    beamTitle: "H 型钢支撑", beamText: "计算直管或弯头下方 H 型钢支撑的翼缘、腹板切口尺寸和长度。",
-    miterTitle: "弯头 Miter", miterText: "计算标准45度或90度弯头切至目标角度所需的背弧和喉弧长度。",
-    featureEyebrow: "Features", featureTitle: "把复杂展开工作拆成实用步骤。",
-    feature1Title: "NPS 规格选择", feature1Text: "选择规格后自动应用外径。",
-    feature2Title: "基于中心高度", feature2Text: "根据主管或弯头中心高度 H 计算 Dummy 长度。",
-    feature3Title: "DXF 导出（Pro）", feature3Text: "导出 1:1 图纸，切割线、等分线、接缝线分图层。",
-    feature4Title: "PDF 导出", feature4Text: "将标记模板和坐标表保存并分享为 PDF。",
-    feature5Title: "保存作业（Pro）", feature5Text: "保存计算好的作业，随时打开修改。",
-    feature6Title: "壁厚修正（Pro）", feature6Text: "厚壁管可按外径、内径或平均值，并输入实测壁厚。",
-    privacyTitle: "计算数据默认保留在设备内。",
-    privacyText: "应用本身不收集姓名、邮箱、电话、位置等直接识别信息。应用不含广告，免费版每周可用 3 次，Pro 可按月、按年订阅，或一次性永久购买。详情请查看隐私政策。",
-    privacyRead: "阅读政策"
-  },
-  es: {
-    navOutput: "Resultados", navTypes: "Tipos", navPrivacy: "Privacidad",
-    kicker: "Calculadora de fabricación para soportes de tubería",
-    heroTitle: "Cortes saddle para dummy support, listos para taller",
-    heroText: "Calcula las líneas de corte donde un tubo dummy se une a una tubería o codo, y genera plantillas a escala real y tablas de coordenadas.",
-    playStatus: "Disponible en Google Play", seeOutput: "Ver resultados", privacyButton: "Política de privacidad",
-    outputEyebrow: "Output", outputTitle: "Del cálculo al marcado en un solo flujo.",
-    outputText: "Con tus datos se generan curvas de desarrollo, medidas de corte y tablas de coordenadas. Imprime el PDF a escala real para envolver el tubo o envía un DXF 1:1 a CAD o plasma.",
-    fact1Title: "Plantillas a escala real", fact1Text: "Imprime curvas de marcado 1:1 para revisarlas directamente en taller.",
-    fact2Title: "Revisión por coordenadas", fact2Text: "Cada punto de división se lista para facilitar el marcado manual y la verificación.",
-    fact3Title: "Procesamiento local", fact3Text: "Los cálculos principales y la generación de PDF se realizan en tu dispositivo.",
-    typeEyebrow: "Supported Types", typeTitle: "Seis formatos comunes de campo.",
-    typeText: "Elige la forma e introduce valores prácticos como NPS, altura al centro y ángulo objetivo.",
-    straightTitle: "Dummy recto", straightText: "Corte fishmouth para un dummy soldado verticalmente sobre una tubería horizontal.",
-    saddleTitle: "Silla a 90°", saddleText: "Desarrollo del corte de silla para un ramal perpendicular al cabezal.",
-    lateralTitle: "Lateral (silla en ángulo)", lateralText: "Desarrollo del corte de silla para un ramal a 45° o al ángulo que indiques.",
-    trunnionTitle: "Trunnion en codo", trunnionText: "Desarrollo de intersección cilindro-toro para un dummy sobre la superficie de un codo.",
-    beamTitle: "Soporte de viga", beamText: "Cotas de recorte de ala y alma y longitud de un soporte de viga H bajo un tubo recto o un codo.",
-    miterTitle: "Miter de codo", miterText: "Longitudes de arco de espalda y garganta para cortar un codo estándar de 45 o 90 grados.",
-    featureEyebrow: "Features", featureTitle: "Trabajo de desarrollo complejo, dividido en pasos prácticos.",
-    feature1Title: "Selección NPS", feature1Text: "Elige el tamaño y el diámetro exterior se aplica automáticamente.",
-    feature2Title: "Basado en altura al centro", feature2Text: "Calcula la longitud del dummy desde la altura al centro H.",
-    feature3Title: "Exportación DXF (Pro)", feature3Text: "Planos 1:1 con líneas de corte, división y costura en capas separadas.",
-    feature4Title: "Exportación PDF", feature4Text: "Guarda y comparte plantillas de marcado y tablas de coordenadas.",
-    feature5Title: "Trabajos guardados (Pro)", feature5Text: "Guarda un trabajo calculado y vuelve a abrirlo para editarlo.",
-    feature6Title: "Espesor de pared (Pro)", feature6Text: "Ajusta tubos gruesos por Ø exterior, interior o medio y con el espesor medido.",
-    privacyTitle: "Los datos de cálculo permanecen en tu dispositivo por defecto.",
-    privacyText: "La app no recopila identificadores directos como nombre, email, teléfono o ubicación. No hay anuncios; el plan gratuito permite 3 usos por semana y Pro es una suscripción mensual o anual, o una compra única de por vida. Detalles en la política de privacidad.",
-    privacyRead: "Leer política"
-  },
-  pt: {
-    navOutput: "Resultados", navTypes: "Tipos", navPrivacy: "Privacidade",
-    kicker: "Calculadora de fabricação para suportes de tubulação",
-    heroTitle: "Cortes saddle para dummy support, prontos para a oficina",
-    heroText: "Calcula as linhas de corte onde um tubo dummy encontra um tubo principal ou curva, gerando gabaritos em escala real e tabelas de coordenadas.",
-    playStatus: "Disponível no Google Play", seeOutput: "Ver resultados", privacyButton: "Política de privacidade",
-    outputEyebrow: "Output", outputTitle: "Do cálculo à marcação em um único fluxo.",
-    outputText: "Seus dados viram curvas de desenvolvimento, medidas de corte e tabelas de coordenadas. Imprima o PDF em tamanho real para envolver o tubo ou envie um DXF 1:1 para CAD ou plasma.",
-    fact1Title: "Gabaritos em escala real", fact1Text: "Imprima curvas de marcação 1:1 para conferência direta na oficina.",
-    fact2Title: "Revisão por coordenadas", fact2Text: "Cada ponto de divisão é listado para facilitar marcação manual e conferência.",
-    fact3Title: "Processamento no dispositivo", fact3Text: "Os cálculos principais e a geração de PDF são feitos no seu dispositivo.",
-    typeEyebrow: "Supported Types", typeTitle: "Seis formatos comuns de campo.",
-    typeText: "Escolha a forma e informe valores práticos como NPS, altura ao centro e ângulo alvo.",
-    straightTitle: "Dummy reto", straightText: "Corte fishmouth para um dummy soldado verticalmente sobre um tubo horizontal.",
-    saddleTitle: "Sela a 90°", saddleText: "Desenvolvimento do corte de sela para um ramal perpendicular ao tubo principal.",
-    lateralTitle: "Lateral (sela em ângulo)", lateralText: "Desenvolvimento do corte de sela para um ramal a 45° ou no ângulo informado.",
-    trunnionTitle: "Trunnion em curva", trunnionText: "Desenvolvimento da interseção cilindro-toro para um dummy na superfície de uma curva.",
-    beamTitle: "Suporte de viga", beamText: "Cotas de recorte de mesa e alma e comprimento de um suporte de viga H sob tubo reto ou curva.",
-    miterTitle: "Miter de curva", miterText: "Comprimentos de arco de costas e garganta para cortar uma curva padrão de 45 ou 90 graus.",
-    featureEyebrow: "Features", featureTitle: "Trabalho complexo de desenvolvimento em etapas práticas.",
-    feature1Title: "Seleção NPS", feature1Text: "Escolha o tamanho e o diâmetro externo é aplicado automaticamente.",
-    feature2Title: "Baseado na altura ao centro", feature2Text: "Calcule o comprimento do dummy pela altura ao centro H.",
-    feature3Title: "Exportação DXF (Pro)", feature3Text: "Desenhos 1:1 com linhas de corte, divisão e emenda em camadas separadas.",
-    feature4Title: "Exportação PDF", feature4Text: "Salve e compartilhe gabaritos de marcação e tabelas de coordenadas.",
-    feature5Title: "Trabalhos salvos (Pro)", feature5Text: "Salve um trabalho calculado e abra de novo para editar.",
-    feature6Title: "Espessura da parede (Pro)", feature6Text: "Ajuste tubos grossos pelo Ø externo, interno ou médio e pela espessura medida.",
-    privacyTitle: "Os dados de cálculo ficam no dispositivo por padrão.",
-    privacyText: "O app não coleta identificadores diretos como nome, email, telefone ou localização. Não há anúncios; o plano gratuito permite 3 usos por semana e o Pro é uma assinatura mensal ou anual, ou uma compra única vitalícia. Detalhes na política de privacidade.",
-    privacyRead: "Ler política"
-  },
-  de: {
-    navOutput: "Ausgaben", navTypes: "Typen", navPrivacy: "Datenschutz",
-    kicker: "Fertigungsrechner für Rohrstützen",
-    heroTitle: "Sattelschnitte für Dummy Supports, bereit für die Werkstatt",
-    heroText: "Berechnet die Schnittlinien, an denen ein Dummy-Rohr auf ein Laufrohr oder einen Bogen trifft, und erzeugt 1:1-Markierschablonen mit Koordinatentabellen.",
-    playStatus: "Jetzt bei Google Play", seeOutput: "Ausgaben ansehen", privacyButton: "Datenschutzerklärung",
-    outputEyebrow: "Output", outputTitle: "Vom Rechnen zum Markieren in einem Ablauf.",
-    outputText: "Aus Ihren Eingaben entstehen Abwicklungskurven, Schnittmaße und Koordinatentabellen. Als PDF in Originalgröße drucken und ums Rohr legen oder als 1:1-DXF an CAD oder Plasma senden.",
-    fact1Title: "1:1-Schablonen", fact1Text: "Markierkurven im Originalmaßstab drucken und direkt in der Werkstatt prüfen.",
-    fact2Title: "Koordinatenprüfung", fact2Text: "Jeder Teilungspunkt wird aufgelistet, damit manuelles Markieren und Prüfen leichter wird.",
-    fact3Title: "Verarbeitung auf dem Gerät", fact3Text: "Kernberechnungen und PDF-Erstellung erfolgen auf Ihrem Gerät.",
-    typeEyebrow: "Supported Types", typeTitle: "Sechs gängige Formate für die Praxis.",
-    typeText: "Form auswählen und praktische Werte wie NPS, Mittenhöhe und Zielwinkel eingeben.",
-    straightTitle: "Gerader Dummy", straightText: "Fishmouth-Sattelschnitt für ein Dummy-Rohr, das senkrecht auf ein horizontales Laufrohr geschweißt wird.",
-    saddleTitle: "90°-Sattel", saddleText: "Sattelschnitt-Abwicklung für einen Abzweig rechtwinklig zum Hauptrohr.",
-    lateralTitle: "Schrägabzweig", lateralText: "Sattelschnitt-Abwicklung für einen Abzweig mit 45° oder beliebigem Winkel.",
-    trunnionTitle: "Bogen-Trunnion", trunnionText: "Abwicklung der Zylinder-Torus-Schnittlinie für einen Dummy auf einer Bogenfläche.",
-    beamTitle: "Träger-Stütze", beamText: "Flansch- und Stegausklinkung sowie Länge einer H-Träger-Stütze unter geradem Rohr oder Bogen.",
-    miterTitle: "Bogen-Miter", miterText: "Rücken- und Kehlenbogenlängen zum Schneiden eines Standardbogens mit 45 oder 90 Grad.",
-    featureEyebrow: "Features", featureTitle: "Komplexe Abwicklungsarbeit in praktische Schritte zerlegt.",
-    feature1Title: "NPS-Auswahl", feature1Text: "Größe wählen, der Außendurchmesser wird automatisch übernommen.",
-    feature2Title: "Basierend auf Mittenhöhe", feature2Text: "Dummy-Länge aus der Mittenhöhe H von Rohr oder Bogen berechnen.",
-    feature3Title: "DXF-Export (Pro)", feature3Text: "1:1-Zeichnungen mit Schnitt-, Teilungs- und Nahtlinien auf getrennten Layern.",
-    feature4Title: "PDF-Export", feature4Text: "Markierschablonen und Koordinatentabellen als PDF speichern und teilen.",
-    feature5Title: "Gespeicherte Aufträge (Pro)", feature5Text: "Berechnete Aufträge speichern und später wieder bearbeiten.",
-    feature6Title: "Wanddicke (Pro)", feature6Text: "Dickwandige Rohre nach Außen-, Innen- oder mittlerem Ø und gemessener Wanddicke anpassen.",
-    privacyTitle: "Berechnungsdaten bleiben standardmäßig auf Ihrem Gerät.",
-    privacyText: "Die App selbst erfasst keine direkten Kennungen wie Name, E-Mail, Telefonnummer oder Standort. Es gibt keine Werbung; gratis sind 3 Nutzungen pro Woche, Pro gibt es als Monats- oder Jahresabo oder als einmaligen Dauerkauf. Details in der Datenschutzerklärung.",
-    privacyRead: "Erklärung lesen"
-  },
-  fr: {
-    navOutput: "Résultats", navTypes: "Types", navPrivacy: "Confidentialité",
-    kicker: "Calculateur de fabrication pour supports de tuyauterie",
-    heroTitle: "Coupes en selle pour dummy support, prêtes pour l'atelier",
-    heroText: "Calcule les lignes de coupe où un tube dummy rejoint un tube principal ou un coude, puis génère des gabarits à l'échelle 1 et des tables de coordonnées.",
-    playStatus: "Disponible sur Google Play", seeOutput: "Voir les résultats", privacyButton: "Politique de confidentialité",
-    outputEyebrow: "Output", outputTitle: "Du calcul au marquage dans un seul flux.",
-    outputText: "Vos données deviennent des courbes de développement, des cotes de coupe et des tables de coordonnées. Imprimez le PDF en taille réelle à enrouler sur le tube, ou envoyez un DXF 1:1 vers la CAO ou le plasma.",
-    fact1Title: "Gabarits à l'échelle 1", fact1Text: "Imprimez des courbes de marquage 1:1 pour vérification directe en atelier.",
-    fact2Title: "Vérification par coordonnées", fact2Text: "Chaque point de division est listé pour faciliter le marquage manuel et le contrôle.",
-    fact3Title: "Traitement sur l'appareil", fact3Text: "Les calculs principaux et la génération PDF sont effectués sur votre appareil.",
-    typeEyebrow: "Supported Types", typeTitle: "Six formats courants de terrain.",
-    typeText: "Choisissez la forme, puis saisissez les valeurs pratiques comme NPS, hauteur au centre et angle cible.",
-    straightTitle: "Dummy droit", straightText: "Coupe fishmouth pour un tube dummy soudé verticalement sur un tube horizontal.",
-    saddleTitle: "Piquage à 90°", saddleText: "Développé de la coupe pour un piquage perpendiculaire au collecteur.",
-    lateralTitle: "Piquage oblique", lateralText: "Développé de la coupe pour un piquage à 45° ou à l’angle saisi.",
-    trunnionTitle: "Trunnion sur coude", trunnionText: "Développement de l'intersection cylindre-tore pour un dummy sur la surface d'un coude.",
-    beamTitle: "Support en poutre", beamText: "Cotes de grugeage d’aile et d’âme et longueur d’un support en poutre H sous un tube droit ou un coude.",
-    miterTitle: "Miter de coude", miterText: "Longueurs d'arc dos et gorge pour couper un coude standard de 45 ou 90 degrés.",
-    featureEyebrow: "Features", featureTitle: "Un travail de développement complexe découpé en étapes pratiques.",
-    feature1Title: "Sélection NPS", feature1Text: "Choisissez la taille, le diamètre extérieur est appliqué automatiquement.",
-    feature2Title: "Basé sur la hauteur au centre", feature2Text: "Calculez la longueur du dummy depuis la hauteur au centre H.",
-    feature3Title: "Export DXF (Pro)", feature3Text: "Plans 1:1 avec lignes de coupe, de division et de joint sur des calques séparés.",
-    feature4Title: "Export PDF", feature4Text: "Enregistrez et partagez les gabarits de marquage et tables de coordonnées.",
-    feature5Title: "Travaux enregistrés (Pro)", feature5Text: "Enregistrez un travail calculé et rouvrez-le pour le modifier.",
-    feature6Title: "Épaisseur de paroi (Pro)", feature6Text: "Ajustez les tubes épais selon le Ø extérieur, intérieur ou moyen et l’épaisseur mesurée.",
-    privacyTitle: "Les données de calcul restent par défaut sur votre appareil.",
-    privacyText: "L'app ne collecte pas d'identifiants directs comme nom, e-mail, téléphone ou localisation. Il n'y a pas de publicité ; l'offre gratuite permet 3 utilisations par semaine et Pro est un abonnement mensuel ou annuel, ou un achat unique à vie. Détails dans la politique de confidentialité.",
-    privacyRead: "Lire la politique"
-  }
-};
-
-function applyLang(lang) {
-  const dict = text[lang] || text.ko;
-  document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const key = node.getAttribute("data-i18n");
-    if (dict[key]) node.textContent = dict[key];
-  });
-  document.querySelectorAll("[data-shot]").forEach((img) => {
-    img.src = "shots/" + (text[lang] ? lang : "ko") + "-" + img.dataset.shot + ".webp";
-  });
-  document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.setAttribute("aria-current", button.dataset.lang === lang ? "true" : "false");
-  });
-  document.documentElement.lang = lang;
-  try { localStorage.setItem("dummy-site-lang", lang); } catch (e) {}
-}
-
-document.querySelectorAll("[data-lang]").forEach((button) => {
-  button.addEventListener("click", () => applyLang(button.dataset.lang));
-});
-
-let preferred = "ko";
-try { preferred = localStorage.getItem("dummy-site-lang") || "ko"; } catch (e) {}
-applyLang(text[preferred] ? preferred : "ko");
-</script>
 </body>
 </html>
