@@ -330,15 +330,15 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
-    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
     .app-shots img { width: 100%; height: auto; border-radius: 10px; }
-    @media (max-width: 560px) { .app-shots { gap: 8px; } }
+    @media (max-width: 640px) { .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pipe ISO Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"id","description":"Gambar isometrik pipa di HP, masukkan ukuran center (CL), lalu dapatkan panjang potong setiap pipa yang sudah dikurangi elbow, tee dan flange. Rolling offset, offset pipa paralel, elbow miter, PDF dan DXF. mm atau feet-inch.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://gua091016.github.io/pipe-iso/id/","downloadUrl":"https://play.google.com/store/apps/details?id=com.gua091016.pipecuttingcalculator"}
   </script>
-  <script src="/ga.js?v=29a1aad3b03e" defer></script>
+  <script src="/ga.js?v=be004d96228e" defer></script>
 </head>
 <body>
   <header>
@@ -389,11 +389,20 @@
         </div>
         <div class="card">
           <h3>Cek 3D sketsa (Pro)</h3>
-          <p>Putar sketsa dalam 3D dan cek arah, ukuran serta fitting sebelum memotong. Tabel ukuran valve, strainer dan safety valve.</p>
+          <p>Putar sketsa dalam 3D dan cek arah, ukuran serta fitting sebelum memotong. Flange digambar sesuai ukuran standar (diameter, tebal, lubang baut) dan tampilannya bisa disimpan sebagai PDF.</p>
+        </div>
+        <div class="card">
+          <h3>Salin dan tempel sebagian jalur pipa</h3>
+          <p>Cabang yang sama tidak perlu digambar ulang. Pilih bagian yang diperlukan, salin, lalu dekatkan ke ujung pipa untuk menyambung.</p>
+        </div>
+        <div class="card">
+          <h3>Blind flange dan tabel ukuran</h3>
+          <p>Pasang blind flange (BL) pada flange, valve, dan strainer; gasket dan baut ikut dihitung. Ada tabel ukuran valve, strainer, safety valve, baut flange dan gasket.</p>
         </div>
       </div>
       <div class="app-shots">
         <img src="../assets/shots/id-3d.webp" alt="Cek 3D sketsa (Pro)" loading="lazy">
+        <img src="../assets/shots/id-copy.webp" alt="Salin dan tempel sebagian jalur pipa" loading="lazy">
         <img src="../assets/shots/id-cut.webp" alt="Panjang potong (CUT)" loading="lazy">
         <img src="../assets/shots/id-offset_3d.webp" alt="Offset dan miter" loading="lazy">
       </div>

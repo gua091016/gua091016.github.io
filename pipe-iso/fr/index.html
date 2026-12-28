@@ -330,15 +330,15 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
-    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
     .app-shots img { width: 100%; height: auto; border-radius: 10px; }
-    @media (max-width: 560px) { .app-shots { gap: 8px; } }
+    @media (max-width: 640px) { .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pipe ISO Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"fr","description":"Dessinez l’isométrique de tuyauterie sur le téléphone, saisissez les cotes d’axe (CL) et obtenez la longueur de coupe de chaque tube, coudes, tés et brides déduits. Décalage tournant, tubes parallèles, coude à segments, PDF et DXF. mm ou pied-pouce.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://gua091016.github.io/pipe-iso/fr/","downloadUrl":"https://play.google.com/store/apps/details?id=com.gua091016.pipecuttingcalculator"}
   </script>
-  <script src="/ga.js?v=29a1aad3b03e" defer></script>
+  <script src="/ga.js?v=be004d96228e" defer></script>
 </head>
 <body>
   <header>
@@ -389,11 +389,20 @@
         </div>
         <div class="card">
           <h3>Vérification 3D du croquis (Pro)</h3>
-          <p>Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper. Tableaux de cotes des vannes, filtres et soupapes de sécurité.</p>
+          <p>Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper. Les brides sont dessinées aux cotes normalisées (diamètre, épaisseur, trous) et la vue s’enregistre en PDF.</p>
+        </div>
+        <div class="card">
+          <h3>Copier-coller une partie de la tuyauterie</h3>
+          <p>Inutile de redessiner le même piquage. Choisissez les tronçons voulus, copiez-les et approchez-les d’une extrémité pour les raccorder.</p>
+        </div>
+        <div class="card">
+          <h3>Brides pleines et tableaux de cotes</h3>
+          <p>Ajoutez des brides pleines (BL) aux brides, vannes et filtres, joints et boulons compris dans le décompte. Tableaux de cotes des vannes, filtres, soupapes de sécurité, boulons et joints de bride.</p>
         </div>
       </div>
       <div class="app-shots">
         <img src="../assets/shots/fr-3d.webp" alt="Vérification 3D du croquis (Pro)" loading="lazy">
+        <img src="../assets/shots/fr-copy.webp" alt="Copier-coller une partie de la tuyauterie" loading="lazy">
         <img src="../assets/shots/fr-cut.webp" alt="Longueur de coupe (CUT)" loading="lazy">
         <img src="../assets/shots/fr-offset_3d.webp" alt="Décalages et coudes à segments" loading="lazy">
       </div>

@@ -330,15 +330,15 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
-    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
     .app-shots img { width: 100%; height: auto; border-radius: 10px; }
-    @media (max-width: 560px) { .app-shots { gap: 8px; } }
+    @media (max-width: 640px) { .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pipe ISO Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"de","description":"Rohrleitungs-Isometrie auf dem Handy skizzieren, Mittenmaße (CL) eingeben und die Zuschnittlänge jedes Rohrs mit abgezogenen Bogen-, T-Stück- und Flanschmaßen erhalten. Raumversatz, Parallelversatz, Segmentbogen, PDF und DXF. mm oder Fuß-Zoll.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://gua091016.github.io/pipe-iso/de/","downloadUrl":"https://play.google.com/store/apps/details?id=com.gua091016.pipecuttingcalculator"}
   </script>
-  <script src="/ga.js?v=29a1aad3b03e" defer></script>
+  <script src="/ga.js?v=be004d96228e" defer></script>
 </head>
 <body>
   <header>
@@ -389,11 +389,20 @@
         </div>
         <div class="card">
           <h3>3D-Prüfung der Skizze (Pro)</h3>
-          <p>Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen. Maßtabellen für Armaturen, Schmutzfänger und Sicherheitsventile.</p>
+          <p>Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen. Flansche werden in Normmaßen gezeichnet (Durchmesser, Dicke, Schraubenlöcher), die Ansicht lässt sich als PDF speichern.</p>
+        </div>
+        <div class="card">
+          <h3>Teile der Leitung kopieren und einfügen</h3>
+          <p>Gleiche Abzweige nicht neu zeichnen: nur die gewünschten Abschnitte wählen, kopieren und an ein Rohrende halten – schon verbunden.</p>
+        </div>
+        <div class="card">
+          <h3>Blindflansche und Maßtabellen</h3>
+          <p>Blindflansche (BL) an Flansche, Armaturen und Schmutzfänger setzen – Dichtungen und Schrauben werden mitgezählt. Maßtabellen für Armaturen, Schmutzfänger, Sicherheitsventile, Flanschschrauben und Dichtungen.</p>
         </div>
       </div>
       <div class="app-shots">
         <img src="../assets/shots/de-3d.webp" alt="3D-Prüfung der Skizze (Pro)" loading="lazy">
+        <img src="../assets/shots/de-copy.webp" alt="Teile der Leitung kopieren und einfügen" loading="lazy">
         <img src="../assets/shots/de-cut.webp" alt="Zuschnittlänge (CUT)" loading="lazy">
         <img src="../assets/shots/de-offset_3d.webp" alt="Versatz und Segmentbogen" loading="lazy">
       </div>

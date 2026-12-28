@@ -330,15 +330,15 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
-    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
     .app-shots img { width: 100%; height: auto; border-radius: 10px; }
-    @media (max-width: 560px) { .app-shots { gap: 8px; } }
+    @media (max-width: 640px) { .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pipe ISO Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"en","description":"Draw a piping isometric on your phone, enter centerline (CL) dimensions and get the cut length of every pipe with elbow, tee and flange take-offs subtracted. Rolling offset, parallel offset, elbow miter, PDF and DXF export. mm or ft-in.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://gua091016.github.io/pipe-iso/en/","downloadUrl":"https://play.google.com/store/apps/details?id=com.gua091016.pipecuttingcalculator"}
   </script>
-  <script src="/ga.js?v=29a1aad3b03e" defer></script>
+  <script src="/ga.js?v=be004d96228e" defer></script>
 </head>
 <body>
   <header>
@@ -389,11 +389,20 @@
         </div>
         <div class="card">
           <h3>3D check of your sketch (Pro)</h3>
-          <p>Turn the sketch in 3D and check directions, dimensions and fittings before you cut. Dimension tables for valves, strainers and safety valves.</p>
+          <p>Turn the sketch in 3D and check directions, dimensions and fittings before you cut. Flanges are drawn to standard size (OD, thickness, bolt holes), and the view can be saved as a PDF.</p>
+        </div>
+        <div class="card">
+          <h3>Copy and paste part of the piping</h3>
+          <p>No need to redraw the same branch. Pick just the runs you want, copy them, and touch a pipe end to join.</p>
+        </div>
+        <div class="card">
+          <h3>Blind flanges and dimension tables</h3>
+          <p>Add blind flanges (BL) to flanges, valves and strainers, with gaskets and bolts counted. Dimension tables cover valves, strainers, safety valves, flange bolts and gaskets.</p>
         </div>
       </div>
       <div class="app-shots">
         <img src="../assets/shots/en-3d.webp" alt="3D check of your sketch (Pro)" loading="lazy">
+        <img src="../assets/shots/en-copy.webp" alt="Copy and paste part of the piping" loading="lazy">
         <img src="../assets/shots/en-cut.webp" alt="Pipe cut length (CUT)" loading="lazy">
         <img src="../assets/shots/en-offset_3d.webp" alt="Offsets and miters" loading="lazy">
       </div>

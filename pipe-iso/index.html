@@ -524,7 +524,7 @@
     .pdf-paper img { height:auto; }
     @media(max-width:700px) { .access-grid {grid-template-columns:1fr;} }
   </style>
-  <script src="/ga.js?v=29a1aad3b03e" defer></script>
+  <script src="/ga.js?v=be004d96228e" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -605,10 +605,19 @@
       <article class="shot-card">
         <div class="shot-body">
           <h3 data-i18n="check3dTitle">스케치 3D 확인 (Pro)</h3>
-          <p data-i18n="check3dBody">그린 스케치를 3D로 돌려 보며 방향·치수·피팅이 맞는지 자르기 전에 확인합니다.</p>
+          <p data-i18n="check3dBody">그린 스케치를 3D로 돌려 보며 방향·치수·피팅을 자르기 전에 확인합니다. 플랜지는 규격 치수(외경·두께·볼트 구멍)로 그려지고, 보는 방향 그대로 PDF로 저장합니다.</p>
         </div>
         <div class="shot-img">
           <img data-shot="3d" src="assets/shots/ko-3d.webp" alt="3D check of a piping ISO sketch" loading="lazy">
+        </div>
+      </article>
+      <article class="shot-card">
+        <div class="shot-body">
+          <h3 data-i18n="copyTitle">배관 일부 복사·붙여넣기</h3>
+          <p data-i18n="copyBody">같은 가지배관은 다시 그리지 마세요. 필요한 구간만 골라 복사하고, 배관 끝에 대면 이어집니다.</p>
+        </div>
+        <div class="shot-img">
+          <img data-shot="copy" src="assets/shots/ko-copy.webp" alt="Copy part of a piping ISO sketch" loading="lazy">
         </div>
       </article>
       <article class="shot-card">
@@ -652,8 +661,8 @@
       <div class="card">
         <h2 data-i18n="cardSketchTitle">ISO 스케치</h2>
         <ul>
-          <li data-i18n="cardSketch1">점선 미리보기와 위치에 맞는 피팅 배치</li>
-          <li data-i18n="cardSketch2">수평·수직 각도 보정과 보조선·빗금 표시</li>
+          <li data-i18n="cardSketch1">점선 미리보기와 위치에 맞는 피팅 배치 · 구간 복사·붙여넣기</li>
+          <li data-i18n="cardSketch2">동서·남북·높이 치수로 각도 입력 · 보조선·빗금 표시</li>
           <li data-i18n="cardSketch3">드래그로 메모 영역 지정 · 도면 저장·불러오기</li>
         </ul>
       </div>
@@ -663,6 +672,7 @@
           <li data-i18n="cardCut1">P별 SIZE, CL, CUT 정리</li>
           <li data-i18n="cardCut2">CUT 최종수량 자동 집계</li>
           <li data-i18n="cardCut3">파이프 총 CUT 길이 확인</li>
+          <li data-i18n="cardCut4">블라인드 플랜지(BL)·가스켓·볼트 수량 집계</li>
         </ul>
       </div>
       <div class="card">
@@ -671,7 +681,7 @@
           <li data-i18n="cardTools1">2D 옵셋 · 평행 다관</li>
           <li data-i18n="cardTools2">엘보 마이타 절단 계산</li>
           <li data-i18n="cardTools3">PDF·DXF 내보내기 지원 · 무료 PDF도 워터마크 없이</li>
-          <li data-i18n="cardTools4">밸브·스트레이너·안전밸브 치수표</li>
+          <li data-i18n="cardTools4">밸브·스트레이너·안전밸브·플랜지 볼트·가스켓 치수표</li>
         </ul>
       </div>
     </section>
@@ -732,8 +742,8 @@
     "featuresTitle": "주요 기능",
     "featuresLead": "배관 ISO 스케치와 구간별 CL/CUT, 피팅 수량, 용접 포인트를 정리하고 2D 옵셋·엘보 마이타를 계산하세요.",
     "cardSketchTitle": "ISO 스케치",
-    "cardSketch1": "점선 미리보기와 위치에 맞는 피팅 배치",
-    "cardSketch2": "수평·수직 각도 보정과 보조선·빗금 표시",
+    "cardSketch1": "점선 미리보기와 위치에 맞는 피팅 배치 · 구간 복사·붙여넣기",
+    "cardSketch2": "동서·남북·높이 치수로 각도 입력 · 보조선·빗금 표시",
     "cardSketch3": "드래그로 메모 영역 지정 · 도면 저장·불러오기",
     "cardCutTitle": "커팅 리스트",
     "cardCut1": "P별 SIZE, CL, CUT 정리",
@@ -758,9 +768,12 @@
     "quotaDetails": "매주 월요일 0시, 기기 현지 시간 기준으로 초기화됩니다. 남은 횟수는 이월되지 않습니다. 스케치 작성·편집과 피팅 치수표 열람은 횟수를 차감하지 않습니다. 무료 PDF에도 워터마크가 없습니다.",
     "legacyBody": "기존 영구 구매자는 추가 결제 없이 Pro를 계속 이용할 수 있습니다. 구매한 Google Play 계정으로 구매를 복원하세요. 신규 구독은 자동 갱신되며 Google Play에서 해지할 수 있고, 해지 후에도 결제한 기간까지 이용할 수 있습니다.",
     "check3dTitle": "스케치 3D 확인 (Pro)",
-    "check3dBody": "그린 스케치를 3D로 돌려 보며 방향·치수·피팅이 맞는지 자르기 전에 확인합니다.",
+    "check3dBody": "그린 스케치를 3D로 돌려 보며 방향·치수·피팅을 자르기 전에 확인합니다. 플랜지는 규격 치수(외경·두께·볼트 구멍)로 그려지고, 보는 방향 그대로 PDF로 저장합니다.",
     "cutShotBody": "구간별 CL·CUT와 최종 수량을 한 화면에서 보고, 구간을 눌러 치수를 고칩니다.",
-    "cardTools4": "밸브·스트레이너·안전밸브 치수표"
+    "cardTools4": "밸브·스트레이너·안전밸브·플랜지 볼트·가스켓 치수표",
+    "copyTitle": "배관 일부 복사·붙여넣기",
+    "copyBody": "같은 가지배관은 다시 그리지 마세요. 필요한 구간만 골라 복사하고, 배관 끝에 대면 이어집니다.",
+    "cardCut4": "블라인드 플랜지(BL)·가스켓·볼트 수량 집계"
   },
   "en": {
     "title": "Pipe ISO Calculator | Field Pipe ISO Tool",
@@ -785,8 +798,8 @@
     "featuresTitle": "Key Features",
     "featuresLead": "Create piping ISO sketches, organize segment CL/CUT lengths, fittings and weld points, and calculate 2D offsets and elbow miters.",
     "cardSketchTitle": "ISO Sketch",
-    "cardSketch1": "Dashed drawing preview and position-aware fitting placement",
-    "cardSketch2": "Horizontal/vertical angle correction, guides and hatching",
+    "cardSketch1": "Dashed preview, position-aware fittings, copy and paste of runs",
+    "cardSketch2": "Angles from E-W, N-S and height · guides and hatching",
     "cardSketch3": "Drag to size notes · Save and load sketches",
     "cardCutTitle": "Cut List",
     "cardCut1": "Organize SIZE, CL, and CUT by pipe segment",
@@ -811,9 +824,12 @@
     "quotaDetails": "Allowances reset every Monday at 00:00 in your device’s local time, with no rollover. Sketch creation/editing and fitting dimension lookup do not use an allowance. Free PDFs have no watermark.",
     "legacyBody": "Existing lifetime owners retain Pro at no extra charge. Restore purchases with the original Google Play account. New subscriptions renew automatically and can be canceled through Google Play; access continues through the paid period.",
     "check3dTitle": "3D check of your sketch (Pro)",
-    "check3dBody": "Turn the sketch in 3D and check directions, dimensions and fittings before you cut.",
+    "check3dBody": "Turn the sketch in 3D and check directions, dimensions and fittings before you cut. Flanges are drawn to standard size (OD, thickness, bolt holes), and the view can be saved as a PDF.",
     "cutShotBody": "See CL and CUT for every run with final quantities, and tap a run to edit its length.",
-    "cardTools4": "Dimension tables for valves, strainers and safety valves"
+    "cardTools4": "Dimension tables: valves, strainers, safety valves, flange bolts and gaskets",
+    "copyTitle": "Copy and paste part of the piping",
+    "copyBody": "No need to redraw the same branch. Pick just the runs you want, copy them, and touch a pipe end to join.",
+    "cardCut4": "Blind flanges (BL), gaskets and bolts counted"
   },
   "es": {
     "title": "Calculadora ISO de Tuberías | Herramienta de campo",
@@ -838,8 +854,8 @@
     "featuresTitle": "Funciones principales",
     "featuresLead": "Dibuja croquis ISO de tuberías, organiza longitudes CL/CUT, accesorios y soldaduras, y calcula desvíos 2D e ingletes de codos.",
     "cardSketchTitle": "Croquis ISO",
-    "cardSketch1": "Vista previa discontinua y accesorios según su ubicación",
-    "cardSketch2": "Corrección angular horizontal/vertical, guías y rayado",
+    "cardSketch1": "Vista previa, accesorios según su ubicación, copiar y pegar tramos",
+    "cardSketch2": "Ángulos por E-O, N-S y altura · guías y rayado",
     "cardSketch3": "Define el área de las notas arrastrando · Guarda y abre croquis",
     "cardCutTitle": "Lista de corte",
     "cardCut1": "Organiza SIZE, CL y CUT por tramo",
@@ -864,9 +880,12 @@
     "quotaDetails": "Los límites se reinician los lunes a las 00:00 según la hora local del dispositivo, sin acumular usos. Crear/editar croquis y consultar medidas de accesorios no consume usos. PDF gratuito sin marca de agua.",
     "legacyBody": "Las compras vitalicias existentes conservan Pro sin coste adicional. Restaura con la cuenta original de Google Play. Las nuevas suscripciones se renuevan automáticamente; puedes cancelarlas en Google Play y conservar el acceso hasta finalizar el periodo pagado.",
     "check3dTitle": "Revisión 3D del croquis (Pro)",
-    "check3dBody": "Gira el croquis en 3D y comprueba direcciones, medidas y accesorios antes de cortar.",
+    "check3dBody": "Gira el croquis en 3D y comprueba direcciones, medidas y accesorios antes de cortar. Las bridas se dibujan con medidas normalizadas (diámetro, espesor, agujeros) y la vista se guarda en PDF.",
     "cutShotBody": "Consulta CL y CUT de cada tramo con las cantidades finales y toca un tramo para editarlo.",
-    "cardTools4": "Tablas de medidas de válvulas, filtros y válvulas de seguridad"
+    "cardTools4": "Tablas de medidas: válvulas, filtros, válvulas de seguridad, pernos y juntas de brida",
+    "copyTitle": "Copiar y pegar parte de la tubería",
+    "copyBody": "No vuelvas a dibujar el mismo ramal. Elige solo los tramos que necesitas, cópialos y acércalos a un extremo para unirlos.",
+    "cardCut4": "Recuento de bridas ciegas (BL), juntas y pernos"
   },
   "pt-BR": {
     "title": "Calculadora ISO de Tubulação | Ferramenta de campo",
@@ -891,8 +910,8 @@
     "featuresTitle": "Principais recursos",
     "featuresLead": "Desenhe tubulações em ISO, organize comprimentos CL/CUT, conexões e soldas, e calcule desvios 2D e cortes de cotovelos.",
     "cardSketchTitle": "Esboço ISO",
-    "cardSketch1": "Prévia tracejada e conexões adequadas à posição",
-    "cardSketch2": "Correção angular horizontal/vertical, guias e hachuras",
+    "cardSketch1": "Prévia tracejada, conexões por posição, copiar e colar trechos",
+    "cardSketch2": "Ângulos por L-O, N-S e altura · guias e hachuras",
     "cardSketch3": "Defina a área das notas arrastando · Salve e abra esboços",
     "cardCutTitle": "Lista de corte",
     "cardCut1": "Organize SIZE, CL e CUT por trecho",
@@ -917,9 +936,12 @@
     "quotaDetails": "Os limites reiniciam às segundas-feiras, à 0h, no horário local do dispositivo, sem acumular usos. Criar/editar esboços e consultar medidas de conexões não consome usos. PDF grátis sem marca-d’água.",
     "legacyBody": "Compras vitalícias anteriores mantêm o Pro sem custo adicional. Restaure usando a conta original do Google Play. Novas assinaturas renovam automaticamente e podem ser canceladas no Google Play, mantendo acesso até o fim do período pago.",
     "check3dTitle": "Verificação 3D do esboço (Pro)",
-    "check3dBody": "Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar.",
+    "check3dBody": "Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar. Os flanges são desenhados nas medidas da norma (diâmetro, espessura, furos) e a vista pode ser salva em PDF.",
     "cutShotBody": "Veja CL e CUT de cada trecho com as quantidades finais e toque em um trecho para editar.",
-    "cardTools4": "Tabelas de medidas de válvulas, filtros e válvulas de segurança"
+    "cardTools4": "Tabelas de medidas: válvulas, filtros, válvulas de segurança, parafusos e juntas de flange",
+    "copyTitle": "Copiar e colar parte da tubulação",
+    "copyBody": "Não redesenhe o mesmo ramal. Escolha só os trechos que precisa, copie e encoste em uma ponta para unir.",
+    "cardCut4": "Contagem de flanges cegos (BL), juntas e parafusos"
   },
   "ja": {
     "title": "配管ISO計算機 | 現場向け配管ISOツール",
@@ -944,8 +966,8 @@
     "featuresTitle": "主な機能",
     "featuresLead": "配管ISOスケッチ、区間別CL/CUT寸法、継手数量、溶接箇所を整理。2Dオフセットとエルボのマイター切断を計算できます。",
     "cardSketchTitle": "ISOスケッチ",
-    "cardSketch1": "破線プレビューと位置に応じた継手配置",
-    "cardSketch2": "水平・垂直の角度補正、補助線とハッチング",
+    "cardSketch1": "破線プレビュー、位置に応じた継手配置、区間のコピーと貼り付け",
+    "cardSketch2": "東西・南北・高さの寸法で角度を入力 · 補助線とハッチング",
     "cardSketch3": "ドラッグでメモ範囲を指定 · スケッチの保存と読込",
     "cardCutTitle": "カットリスト",
     "cardCut1": "P別にSIZE、CL、CUTを整理",
@@ -970,9 +992,12 @@
     "quotaDetails": "端末の現地時間で毎週月曜0時にリセット。残回数は繰り越されません。スケッチの作成・編集と継手寸法表の閲覧は回数を消費しません。無料PDFも透かしなし。",
     "legacyBody": "既存の買い切り購入者は追加料金なしでProを継続できます。購入時のGoogle Playアカウントで復元してください。新規プランは自動更新です。Google Playで解約でき、お支払い済みの期間末まで利用できます。",
     "check3dTitle": "スケッチの3D確認（Pro）",
-    "check3dBody": "スケッチを3Dで回しながら、方向・寸法・継手を切断前に確認できます。",
+    "check3dBody": "スケッチを3Dで回しながら、方向・寸法・継手を切断前に確認できます。フランジは規格寸法（外径・厚さ・ボルト穴）で描かれ、見ている向きのままPDFに保存できます。",
     "cutShotBody": "区間ごとのCL・CUTと最終数量を一画面で確認し、区間をタップして寸法を修正できます。",
-    "cardTools4": "バルブ・ストレーナ・安全弁の寸法表"
+    "cardTools4": "バルブ・ストレーナ・安全弁・フランジボルト・ガスケットの寸法表",
+    "copyTitle": "配管の一部をコピー・貼り付け",
+    "copyBody": "同じ枝管を描き直す必要はありません。必要な区間だけ選んでコピーし、配管の端に合わせるとつながります。",
+    "cardCut4": "閉止フランジ（BL）・ガスケット・ボルトの数量集計"
   },
   "de": {
     "title": "Rohrleitungs-ISO-Rechner | Feldwerkzeug",
@@ -997,8 +1022,8 @@
     "featuresTitle": "Hauptfunktionen",
     "featuresLead": "Rohrleitungs-ISO skizzieren, CL-/CUT-Längen, Fittings und Schweißpunkte erfassen sowie 2D-Versatz und Rohrbogen-Gehrungen berechnen.",
     "cardSketchTitle": "ISO-Skizze",
-    "cardSketch1": "Gestrichelte Vorschau und positionsabhängige Fitting-Platzierung",
-    "cardSketch2": "Horizontale/vertikale Winkelkorrektur, Hilfslinien und Schraffuren",
+    "cardSketch1": "Gestrichelte Vorschau, passende Fittings, Abschnitte kopieren und einfügen",
+    "cardSketch2": "Winkel über O-W, N-S und Höhe · Hilfslinien und Schraffuren",
     "cardSketch3": "Notizfelder aufziehen · Skizzen speichern und laden",
     "cardCutTitle": "Zuschnittliste",
     "cardCut1": "SIZE, CL und CUT je Segment organisieren",
@@ -1023,9 +1048,12 @@
     "quotaDetails": "Zurücksetzung montags um 00:00 Uhr nach Geräte-Ortszeit, ohne Übertrag. Skizzieren, Bearbeiten und Nachschlagen von Fitting-Maßen verbrauchen kein Kontingent. Kostenlose PDFs ohne Wasserzeichen.",
     "legacyBody": "Bestehende Dauerkäufe behalten Pro ohne Aufpreis. Käufe mit dem ursprünglichen Google Play-Konto wiederherstellen. Neue Abos verlängern sich automatisch; Kündigung über Google Play. Zugriff bis zum Ende des bezahlten Zeitraums.",
     "check3dTitle": "3D-Prüfung der Skizze (Pro)",
-    "check3dBody": "Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen.",
+    "check3dBody": "Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen. Flansche werden in Normmaßen gezeichnet (Durchmesser, Dicke, Schraubenlöcher), die Ansicht lässt sich als PDF speichern.",
     "cutShotBody": "CL und CUT je Abschnitt samt Endmengen ansehen und Abschnitte zum Bearbeiten antippen.",
-    "cardTools4": "Maßtabellen für Armaturen, Schmutzfänger und Sicherheitsventile"
+    "cardTools4": "Maßtabellen: Armaturen, Schmutzfänger, Sicherheitsventile, Flanschschrauben und Dichtungen",
+    "copyTitle": "Teile der Leitung kopieren und einfügen",
+    "copyBody": "Gleiche Abzweige nicht neu zeichnen: nur die gewünschten Abschnitte wählen, kopieren und an ein Rohrende halten – schon verbunden.",
+    "cardCut4": "Blindflansche (BL), Dichtungen und Schrauben werden gezählt"
   },
   "fr": {
     "title": "Calculateur ISO de Tuyauterie | Outil de terrain",
@@ -1050,8 +1078,8 @@
     "featuresTitle": "Fonctions principales",
     "featuresLead": "Dessinez vos tuyauteries en ISO, organisez longueurs CL/CUT, raccords et soudures, puis calculez les déports 2D et les coupes d’onglet des coudes.",
     "cardSketchTitle": "Croquis ISO",
-    "cardSketch1": "Aperçu en pointillés et raccords adaptés à leur position",
-    "cardSketch2": "Correction horizontale/verticale des angles, repères et hachures",
+    "cardSketch1": "Aperçu en pointillés, raccords selon la position, copier-coller de tronçons",
+    "cardSketch2": "Angles par E-O, N-S et hauteur · repères et hachures",
     "cardSketch3": "Dimensionnez les notes par glissement · Enregistrez vos croquis",
     "cardCutTitle": "Liste de coupe",
     "cardCut1": "Organise SIZE, CL et CUT par segment",
@@ -1076,9 +1104,12 @@
     "quotaDetails": "Réinitialisation le lundi à 00 h, heure locale de l’appareil, sans report. Créer/modifier des croquis et consulter les dimensions des raccords ne consomme pas de quota. PDF gratuit sans filigrane.",
     "legacyBody": "Les achats à vie existants conservent Pro sans supplément. Restaurez-les avec le compte Google Play d’origine. Les nouveaux abonnements se renouvellent automatiquement et sont résiliables dans Google Play ; l’accès reste valable jusqu’à la fin de la période payée.",
     "check3dTitle": "Vérification 3D du croquis (Pro)",
-    "check3dBody": "Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper.",
+    "check3dBody": "Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper. Les brides sont dessinées aux cotes normalisées (diamètre, épaisseur, trous) et la vue s’enregistre en PDF.",
     "cutShotBody": "Consultez CL et CUT de chaque tronçon avec les quantités finales et touchez un tronçon pour le modifier.",
-    "cardTools4": "Tableaux de cotes des vannes, filtres et soupapes de sécurité"
+    "cardTools4": "Tableaux de cotes : vannes, filtres, soupapes de sécurité, boulons et joints de bride",
+    "copyTitle": "Copier-coller une partie de la tuyauterie",
+    "copyBody": "Inutile de redessiner le même piquage. Choisissez les tronçons voulus, copiez-les et approchez-les d’une extrémité pour les raccorder.",
+    "cardCut4": "Brides pleines (BL), joints et boulons comptés"
   },
   "zh-CN": {
     "title": "管道 ISO 计算器 | 现场管道 ISO 工具",
@@ -1103,8 +1134,8 @@
     "featuresTitle": "主要功能",
     "featuresLead": "绘制管道ISO草图，整理各段CL/CUT尺寸、管件数量和焊点，并计算2D偏移及弯头斜切。",
     "cardSketchTitle": "ISO 草图",
-    "cardSketch1": "虚线绘制预览与按位置添加合适管件",
-    "cardSketch2": "水平／垂直角度校正、辅助线及剖面线",
+    "cardSketch1": "虚线预览、按位置添加管件、管段复制粘贴",
+    "cardSketch2": "按东西、南北、高度尺寸输入角度 · 辅助线及剖面线",
     "cardSketch3": "拖动划定备注区域 · 草图保存与加载",
     "cardCutTitle": "切割清单",
     "cardCut1": "按 P 段整理 SIZE、CL、CUT",
@@ -1129,9 +1160,12 @@
     "quotaDetails": "按设备当地时间每周一零点重置，剩余次数不结转。绘制／编辑草图及查看管件尺寸表不消耗次数。免费PDF同样不含水印。",
     "legacyBody": "原有永久购买用户无需额外付费，继续保留Pro权益。请使用购买时的Google Play账号恢复购买。新订阅自动续费，可在Google Play取消；取消后仍可使用至已付费周期结束。",
     "check3dTitle": "草图3D检查（Pro）",
-    "check3dBody": "将草图以3D旋转查看，切割前核对方向、尺寸和管件。",
+    "check3dBody": "将草图以3D旋转查看，切割前核对方向、尺寸和管件。法兰按标准尺寸（外径、厚度、螺栓孔）绘制，并可将当前视图保存为PDF。",
     "cutShotBody": "在同一界面查看各段CL、CUT及最终数量，点按管段即可修改尺寸。",
-    "cardTools4": "阀门、过滤器、安全阀尺寸表"
+    "cardTools4": "阀门、过滤器、安全阀、法兰螺栓、垫片尺寸表",
+    "copyTitle": "复制和粘贴部分管道",
+    "copyBody": "相同的支管无需重画。只选需要的管段复制，靠近管端即可连接。",
+    "cardCut4": "统计盲法兰（BL）、垫片和螺栓数量"
   }
 };
 

@@ -14,14 +14,22 @@
   gtag('js', new Date());
   gtag('config', ID);
   // Preserve existing source tags while identifying the page behind an install.
+  var CAMPAIGNS = {
+    'com.gua091016.pipecuttingcalculator': 'pipe_iso_website',
+    'com.gua091016.dummy': 'dummy_support_website',
+    'com.gua091016.boilermaker': 'boilermaker_website',
+    'com.gua091016.tubebend': 'tube_bend_website',
+    'com.gua091016.gongsucalendar': 'gongsu_website'
+  };
   document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) {
     var target = new URL(a.href, location.href);
-    if (target.hostname !== 'play.google.com' || target.pathname !== '/store/apps/details' ||
-        target.searchParams.get('id') !== 'com.gua091016.pipecuttingcalculator') return;
+    if (target.hostname !== 'play.google.com' || target.pathname !== '/store/apps/details') return;
+    var campaign = CAMPAIGNS[target.searchParams.get('id')];
+    if (!campaign) return;
     var referrer = new URLSearchParams(target.searchParams.get('referrer') || '');
     if (!referrer.has('utm_source')) referrer.set('utm_source', 'koreafitter_website');
     if (!referrer.has('utm_medium')) referrer.set('utm_medium', 'referral');
-    if (!referrer.has('utm_campaign')) referrer.set('utm_campaign', 'pipe_iso_website');
+    if (!referrer.has('utm_campaign')) referrer.set('utm_campaign', campaign);
     if (!referrer.has('utm_content')) referrer.set('utm_content', location.pathname);
     target.searchParams.set('referrer', referrer.toString());
     a.href = target.href;

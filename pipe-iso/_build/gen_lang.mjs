@@ -33,7 +33,9 @@ const T = {
       ['Pipe cut length (CUT)', 'Enter CL dimensions and get CUT lengths with ASME B16.9 butt-weld and B16.11 socket-weld/threaded take-offs, up to 24".'],
       ['Piping isometric sketch', 'Draw on an ISO grid, add elbows, tees, reducers, flanges, valves and olets, and check welds and the final cut list.'],
       ['Offsets and miters', '45°, rolling and 90°+45° offsets, parallel pipe offsets for 2–4 pipes, and elbow miter cutting.'],
-      ["3D check of your sketch (Pro)", "Turn the sketch in 3D and check directions, dimensions and fittings before you cut. Dimension tables for valves, strainers and safety valves."],
+      ["3D check of your sketch (Pro)", "Turn the sketch in 3D and check directions, dimensions and fittings before you cut. Flanges are drawn to standard size (OD, thickness, bolt holes), and the view can be saved as a PDF."],
+      ["Copy and paste part of the piping", "No need to redraw the same branch. Pick just the runs you want, copy them, and touch a pipe end to join."],
+      ["Blind flanges and dimension tables", "Add blind flanges (BL) to flanges, valves and strainers, with gaskets and bolts counted. Dimension tables cover valves, strainers, safety valves, flange bolts and gaskets."],
     ],
     ah: 'Free and Pro',
     a: [
@@ -67,7 +69,9 @@ const T = {
       ['Longitud de corte (CUT)', 'Ingresa las cotas CL y obtén el corte con los descuentos de accesorios ASME B16.9 a tope y B16.11 socket weld/roscados, hasta 24".'],
       ['Isométrico de tubería', 'Dibuja en la cuadrícula ISO, agrega codos, tees, reducciones, bridas, válvulas y olets, y revisa soldaduras y la lista de corte.'],
       ['Offsets y codo gajo', 'Offset a 45°, rodado y 90°+45°, offset de 2 a 4 tubos paralelos y corte de codo gajo (miter).'],
-      ["Revisión 3D del croquis (Pro)", "Gira el croquis en 3D y comprueba direcciones, medidas y accesorios antes de cortar. Tablas de medidas de válvulas, filtros y válvulas de seguridad."],
+      ["Revisión 3D del croquis (Pro)", "Gira el croquis en 3D y comprueba direcciones, medidas y accesorios antes de cortar. Las bridas se dibujan con medidas normalizadas (diámetro, espesor, agujeros) y la vista se guarda en PDF."],
+      ["Copiar y pegar parte de la tubería", "No vuelvas a dibujar el mismo ramal. Elige solo los tramos que necesitas, cópialos y acércalos a un extremo para unirlos."],
+      ["Bridas ciegas y tablas de medidas", "Añade bridas ciegas (BL) a bridas, válvulas y filtros, con juntas y pernos contados. Tablas de medidas de válvulas, filtros, válvulas de seguridad, pernos y juntas de brida."],
     ],
     ah: 'Gratis y Pro',
     a: [
@@ -101,7 +105,9 @@ const T = {
       ['Comprimento de corte (CUT)', 'Informe as cotas CL e obtenha o corte com descontos de conexões ASME B16.9 de topo e B16.11 encaixe/rosca, até 24".'],
       ['Isométrico de tubulação', 'Desenhe na grade ISO, inclua curvas, tês, reduções, flanges, válvulas e olets e confira soldas e a lista de corte.'],
       ['Offsets e gomos', 'Offset de 45°, rolado e 90°+45°, offset de 2 a 4 tubos paralelos e corte de curva em gomos.'],
-      ["Verificação 3D do esboço (Pro)", "Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar. Tabelas de medidas de válvulas, filtros e válvulas de segurança."],
+      ["Verificação 3D do esboço (Pro)", "Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar. Os flanges são desenhados nas medidas da norma (diâmetro, espessura, furos) e a vista pode ser salva em PDF."],
+      ["Copiar e colar parte da tubulação", "Não redesenhe o mesmo ramal. Escolha só os trechos que precisa, copie e encoste em uma ponta para unir."],
+      ["Flanges cegos e tabelas de medidas", "Adicione flanges cegos (BL) a flanges, válvulas e filtros, com juntas e parafusos contados. Tabelas de medidas de válvulas, filtros, válvulas de segurança, parafusos e juntas de flange."],
     ],
     ah: 'Grátis e Pro',
     a: [
@@ -135,7 +141,9 @@ const T = {
       ['Zuschnittlänge (CUT)', 'CL-Maße eingeben und Zuschnitte mit Abzügen für ASME B16.9 (Stumpfschweißen) und B16.11 (Muffe/Gewinde) bis 24" erhalten.'],
       ['Rohrleitungs-Isometrie', 'Auf dem ISO-Raster zeichnen, Bögen, T-Stücke, Reduzierungen, Flansche, Armaturen und Olets einfügen, Schweißnähte und Zuschnittliste prüfen.'],
       ['Versatz und Segmentbogen', '45°-, Raum- und 90°+45°-Versatz, Parallelversatz für 2–4 Rohre und Segmentbogen-Zuschnitt.'],
-      ["3D-Prüfung der Skizze (Pro)", "Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen. Maßtabellen für Armaturen, Schmutzfänger und Sicherheitsventile."],
+      ["3D-Prüfung der Skizze (Pro)", "Skizze in 3D drehen und Richtungen, Maße und Formstücke vor dem Schneiden prüfen. Flansche werden in Normmaßen gezeichnet (Durchmesser, Dicke, Schraubenlöcher), die Ansicht lässt sich als PDF speichern."],
+      ["Teile der Leitung kopieren und einfügen", "Gleiche Abzweige nicht neu zeichnen: nur die gewünschten Abschnitte wählen, kopieren und an ein Rohrende halten – schon verbunden."],
+      ["Blindflansche und Maßtabellen", "Blindflansche (BL) an Flansche, Armaturen und Schmutzfänger setzen – Dichtungen und Schrauben werden mitgezählt. Maßtabellen für Armaturen, Schmutzfänger, Sicherheitsventile, Flanschschrauben und Dichtungen."],
     ],
     ah: 'Kostenlos und Pro',
     a: [
@@ -169,7 +177,9 @@ const T = {
       ['Longueur de coupe (CUT)', 'Saisissez les cotes CL et obtenez les coupes avec déduction des raccords ASME B16.9 bout à bout et B16.11 à emboîter/filetés, jusqu’à 24".'],
       ['Isométrique de tuyauterie', 'Tracez sur la grille ISO, ajoutez coudes, tés, réductions, brides, vannes et olets, puis vérifiez soudures et liste de coupe.'],
       ['Décalages et coudes à segments', 'Décalage 45°, tournant et 90°+45°, décalage de 2 à 4 tubes parallèles et coupe de coude à segments.'],
-      ["Vérification 3D du croquis (Pro)", "Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper. Tableaux de cotes des vannes, filtres et soupapes de sécurité."],
+      ["Vérification 3D du croquis (Pro)", "Faites tourner le croquis en 3D et vérifiez directions, cotes et raccords avant de couper. Les brides sont dessinées aux cotes normalisées (diamètre, épaisseur, trous) et la vue s’enregistre en PDF."],
+      ["Copier-coller une partie de la tuyauterie", "Inutile de redessiner le même piquage. Choisissez les tronçons voulus, copiez-les et approchez-les d’une extrémité pour les raccorder."],
+      ["Brides pleines et tableaux de cotes", "Ajoutez des brides pleines (BL) aux brides, vannes et filtres, joints et boulons compris dans le décompte. Tableaux de cotes des vannes, filtres, soupapes de sécurité, boulons et joints de bride."],
     ],
     ah: 'Gratuit et Pro',
     a: [
@@ -203,7 +213,9 @@ const T = {
       ['Panjang potong (CUT)', 'Masukkan ukuran CL dan dapatkan panjang potong dengan pengurangan fitting ASME B16.9 butt weld dan B16.11 socket weld/ulir, hingga 24".'],
       ['Isometrik pipa', 'Gambar di grid ISO, tambahkan elbow, tee, reducer, flange, valve dan olet, lalu cek titik las dan cut list.'],
       ['Offset dan miter', 'Offset 45°, rolling dan 90°+45°, offset 2–4 pipa paralel, dan potongan elbow miter.'],
-      ["Cek 3D sketsa (Pro)", "Putar sketsa dalam 3D dan cek arah, ukuran serta fitting sebelum memotong. Tabel ukuran valve, strainer dan safety valve."],
+      ["Cek 3D sketsa (Pro)", "Putar sketsa dalam 3D dan cek arah, ukuran serta fitting sebelum memotong. Flange digambar sesuai ukuran standar (diameter, tebal, lubang baut) dan tampilannya bisa disimpan sebagai PDF."],
+      ["Salin dan tempel sebagian jalur pipa", "Cabang yang sama tidak perlu digambar ulang. Pilih bagian yang diperlukan, salin, lalu dekatkan ke ujung pipa untuk menyambung."],
+      ["Blind flange dan tabel ukuran", "Pasang blind flange (BL) pada flange, valve, dan strainer; gasket dan baut ikut dihitung. Ada tabel ukuran valve, strainer, safety valve, baut flange dan gasket."],
     ],
     ah: 'Gratis dan Pro',
     a: [
@@ -230,9 +242,9 @@ for (const l of LANGS) {
   const css = style.replace(/font-family:[^;]*;/, `font-family: ${t.font};`).replace('</style>', `    .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
-    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
     .app-shots img { width: 100%; height: auto; border-radius: 10px; }
-    @media (max-width: 560px) { .app-shots { gap: 8px; } }
+    @media (max-width: 640px) { .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     footer a { margin: 0 2px; }
   </style>`);
   const html = `<!DOCTYPE html>
@@ -293,7 +305,7 @@ ${alt()}
 ${t.f.map(([h, p]) => `        <div class="card">\n          <h3>${h}</h3>\n          <p>${p}</p>\n        </div>`).join('\n')}
       </div>
       <div class="app-shots">
-${['3d', 'cut', 'offset_3d'].map((n, i) => `        <img src="../assets/shots/${l}-${n}.webp" alt="${t.f[[3, 0, 2][i]][0]}" loading="lazy">`).join('\n')}
+${['3d', 'copy', 'cut', 'offset_3d'].map((n, i) => `        <img src="../assets/shots/${l}-${n}.webp" alt="${t.f[[3, 4, 0, 2][i]][0]}" loading="lazy">`).join('\n')}
       </div>
     </section>
 

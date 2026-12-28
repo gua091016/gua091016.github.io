@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-cross",
+  "id": "2026-12-tube",
   "active": true,
   "activeByApp": {
     "com.gua091016.pipecuttingcalculator": true,
@@ -10,7 +10,7 @@
   "minUses": 3,
   "minAgeHours": 24,
   "text": {
-    "ko": { "title": "현장 계산 앱도 써 보세요", "body": "같은 개발자가 만든 배관·제관 앱이에요.", "close": "닫기" },
+    "ko": { "title": "현장 계산 앱도 써 보세요", "body": "같은 개발자가 만든 배관·제관·튜빙 앱이에요.", "close": "닫기" },
     "en": { "title": "More tools for the job", "body": "Field calculators from the same developer, made for pipe fitters and fabricators.", "close": "Close" },
     "ja": { "title": "現場で使える計算アプリ", "body": "同じ開発者が作った配管・製缶の現場向けアプリです。", "close": "閉じる" },
     "zh": { "title": "更多现场计算工具", "body": "同一开发者为管道工和钣金工制作的现场计算应用。", "close": "关闭" },
@@ -28,6 +28,31 @@
     "ro": { "title": "Mai multe unelte pentru șantier", "body": "Calculatoare de șantier de la același dezvoltator, pentru instalatori de țevi și lăcătuși.", "close": "Închide" }
   },
   "apps": [
+    {
+      "key": "tube",
+      "package": "com.gua091016.tubebend",
+      "langs": ["ko", "en", "ja", "zh", "es", "pt", "de", "fr", "hi", "id", "vi", "ru", "tr", "it", "pl", "ro"],
+      "icon": "https://gua091016.github.io/promo/tube.png",
+      "name": { "ko": "튜브 밴딩 마킹", "en": "Tube Bending Calculator" },
+      "sub": {
+        "ko": "아이소로 그리면 마킹 위치 · 절단 길이",
+        "en": "Bend marks, gain and cut length from a sketch",
+        "ja": "曲げマーク位置・ゲイン・切断長",
+        "zh": "弯管划线位置、补偿量、下料长度",
+        "es": "Marcas de doblado, ganancia y corte",
+        "pt": "Marcas de dobra, ganho e corte",
+        "de": "Biegemarken, Biegezugabe und Zuschnitt",
+        "fr": "Repères de cintrage et longueur de coupe",
+        "hi": "बेंड के निशान, गेन और कट लंबाई",
+        "id": "Tanda tekuk, gain, dan panjang potong",
+        "vi": "Dấu uốn, gain và chiều dài cắt",
+        "ru": "Метки гиба и длина реза",
+        "tr": "Büküm işaretleri ve kesim boyu",
+        "it": "Segni di piega e lunghezza di taglio",
+        "pl": "Znaczniki gięcia i długość cięcia",
+        "ro": "Marcaje de îndoire și lungime de tăiere"
+      }
+    },
     {
       "key": "iso",
       "package": "com.gua091016.pipecuttingcalculator",
@@ -56,7 +81,7 @@
     {
       "key": "dummy",
       "package": "com.gua091016.dummy",
-      "langs": ["ko", "en", "ja", "zh", "es", "pt"],
+      "langs": ["ko", "en", "ja", "zh", "es", "pt", "de", "fr", "hi", "id", "vi", "ru", "tr", "it", "pl", "ro"],
       "icon": "https://gua091016.github.io/promo/dummy.png",
       "name": { "ko": "더미 서포트 계산기", "en": "Pipe Saddle Cut: Dummy Support" },
       "sub": {
@@ -65,13 +90,23 @@
         "ja": "サドルカット・トラニオン・マイター展開",
         "zh": "鞍形切割、耳轴、斜接展开样板",
         "es": "Plantillas de silla, muñón e inglete",
-        "pt": "Gabaritos de sela, munhão e meia-esquadria"
+        "pt": "Gabaritos de sela, munhão e meia-esquadria",
+        "de": "Sattelschnitt-, Stutzen- und Gehrungsschablonen",
+        "fr": "Gabarits de selle, tourillon et onglet",
+        "hi": "सैडल कट, ट्रनियन और माइटर टेम्पलेट",
+        "id": "Template saddle cut, trunnion, dan miter",
+        "vi": "Dưỡng cắt yên ngựa, trunnion và miter",
+        "ru": "Шаблоны седловых врезок, опор и косых резов",
+        "tr": "Semer kesimi, trunnion ve gönye şablonları",
+        "it": "Sagome per tagli a sella, trunnion e quartabuono",
+        "pl": "Szablony wycięć siodłowych, trunnionów i ukosów",
+        "ro": "Șabloane pentru tăieturi șa, trunnion și unghi"
       }
     },
     {
       "key": "boilermaker",
       "package": "com.gua091016.boilermaker",
-      "langs": ["ko", "en", "ja", "zh", "es", "pt"],
+      "langs": ["ko", "en", "ja", "zh", "es", "pt", "de", "fr", "hi", "id", "vi", "ru", "tr", "it", "pl", "ro"],
       "icon": "https://gua091016.github.io/promo/boilermaker.png",
       "name": { "ko": "제관 계산기", "en": "Boilermaker Calc: Layouts" },
       "sub": {
@@ -80,7 +115,17 @@
         "ja": "コーン・レジューサー・角丸ダクト展開",
         "zh": "锥体、异径管、天圆地方展开",
         "es": "Desarrollos de cono, reducción y cuadrado a redondo",
-        "pt": "Planificação de cone, redução e quadrado para redondo"
+        "pt": "Planificação de cone, redução e quadrado para redondo",
+        "de": "Abwicklungen: Konus, Reduzierung, Rechteck auf Rund",
+        "fr": "Développés de cône, réduction, carré-rond",
+        "hi": "कोन, रिड्यूसर और चौकोर-से-गोल लेआउट",
+        "id": "Bentangan cone, reducer, dan persegi ke bulat",
+        "vi": "Khai triển côn, côn thu và vuông sang tròn",
+        "ru": "Развёртки конуса, перехода и квадрат-круг",
+        "tr": "Koni, redüksiyon ve kareden yuvarlağa açınım",
+        "it": "Sviluppi di cono, riduzione e quadro-tondo",
+        "pl": "Rozwinięcia stożka, redukcji i kwadrat-koło",
+        "ro": "Desfășurate de con, reducție și pătrat-rotund"
       }
     }
   ]

@@ -330,15 +330,15 @@
       .hero > div { min-width: 0; }
     .app-visual img { max-width: 100%; }
     h1 { overflow-wrap: anywhere; }
-    .app-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
+    .app-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; }
     .app-shots img { width: 100%; height: auto; border-radius: 10px; }
-    @media (max-width: 560px) { .app-shots { gap: 8px; } }
+    @media (max-width: 640px) { .app-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
     footer a { margin: 0 2px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pipe ISO Calculator","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":"pt","description":"Desenhe o isométrico de tubulação no celular, informe as cotas de centro (CL) e obtenha o comprimento de corte de cada tubo já descontando curvas, tês e flanges. Offset rolado, tubos paralelos, gomos de curva, PDF e DXF. mm ou pé-polegada.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://gua091016.github.io/pipe-iso/pt/","downloadUrl":"https://play.google.com/store/apps/details?id=com.gua091016.pipecuttingcalculator"}
   </script>
-  <script src="/ga.js?v=29a1aad3b03e" defer></script>
+  <script src="/ga.js?v=be004d96228e" defer></script>
 </head>
 <body>
   <header>
@@ -389,11 +389,20 @@
         </div>
         <div class="card">
           <h3>Verificação 3D do esboço (Pro)</h3>
-          <p>Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar. Tabelas de medidas de válvulas, filtros e válvulas de segurança.</p>
+          <p>Gire o esboço em 3D e confira direções, medidas e conexões antes de cortar. Os flanges são desenhados nas medidas da norma (diâmetro, espessura, furos) e a vista pode ser salva em PDF.</p>
+        </div>
+        <div class="card">
+          <h3>Copiar e colar parte da tubulação</h3>
+          <p>Não redesenhe o mesmo ramal. Escolha só os trechos que precisa, copie e encoste em uma ponta para unir.</p>
+        </div>
+        <div class="card">
+          <h3>Flanges cegos e tabelas de medidas</h3>
+          <p>Adicione flanges cegos (BL) a flanges, válvulas e filtros, com juntas e parafusos contados. Tabelas de medidas de válvulas, filtros, válvulas de segurança, parafusos e juntas de flange.</p>
         </div>
       </div>
       <div class="app-shots">
         <img src="../assets/shots/pt-3d.webp" alt="Verificação 3D do esboço (Pro)" loading="lazy">
+        <img src="../assets/shots/pt-copy.webp" alt="Copiar e colar parte da tubulação" loading="lazy">
         <img src="../assets/shots/pt-cut.webp" alt="Comprimento de corte (CUT)" loading="lazy">
         <img src="../assets/shots/pt-offset_3d.webp" alt="Offsets e gomos" loading="lazy">
       </div>
