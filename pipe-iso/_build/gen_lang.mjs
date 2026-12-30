@@ -41,7 +41,7 @@ const T = {
     ah: 'Free and Pro',
     a: [
       ['Free', 'Everything is unlimited for the first 3 days (once per device). After that, 5 free uses a week in total cover elbow miters, 2D offsets and PDF/DXF exports. Drawing and editing sketches and viewing the fitting table never use a credit.'],
-      ['Pro', 'Removes the weekly limit. The available plans and local prices are shown in Google Play when you upgrade. No ads.'],
+      ['Pro', 'Removes the weekly limit and opens the 3D check of your sketch and extra drawing pages (up to 10). Monthly or yearly subscription, or a one-time lifetime purchase; local prices are shown in Google Play. No ads.'],
     ],
     note: 'Credits reset every Monday at 00:00 local time. Free PDFs have no watermark.',
     uh: 'Where it helps',
@@ -77,7 +77,7 @@ const T = {
     ah: 'Gratis y Pro',
     a: [
       ['Gratis', 'Todo sin límite los primeros 3 días (una vez por dispositivo). Después, 5 usos gratis por semana en total entre codo gajo, offsets 2D y exportación PDF/DXF. Dibujar, editar isométricos y ver la tabla de accesorios no consume usos.'],
-      ['Pro', 'Quita el límite semanal. Los planes disponibles y el precio local se muestran en Google Play al mejorar. Sin anuncios.'],
+      ['Pro', 'Quita el límite semanal y abre la revisión 3D del croquis y más páginas de dibujo (hasta 10). Suscripción mensual o anual, o compra única de por vida; el precio local aparece en Google Play. Sin anuncios.'],
     ],
     note: 'Los usos se reinician cada lunes a las 00:00 hora local. Los PDF gratuitos no llevan marca de agua.',
     uh: 'Dónde ayuda',
@@ -113,7 +113,7 @@ const T = {
     ah: 'Grátis e Pro',
     a: [
       ['Grátis', 'Tudo sem limite nos primeiros 3 dias (uma vez por aparelho). Depois, 5 usos grátis por semana no total entre curva em gomos, offsets 2D e exportação PDF/DXF. Desenhar, editar isométricos e consultar a tabela de conexões não gasta usos.'],
-      ['Pro', 'Remove o limite semanal. Os planos disponíveis e o preço local aparecem no Google Play ao assinar ou comprar. Sem anúncios.'],
+      ['Pro', 'Remove o limite semanal e libera a verificação 3D do esboço e mais páginas de desenho (até 10). Assinatura mensal ou anual, ou compra única vitalícia; o preço local aparece no Google Play. Sem anúncios.'],
     ],
     note: 'Os usos reiniciam toda segunda-feira às 00:00 no horário local. PDFs gratuitos não têm marca d’água.',
     uh: 'Onde ajuda',
@@ -149,7 +149,7 @@ const T = {
     ah: 'Kostenlos und Pro',
     a: [
       ['Kostenlos', 'In den ersten 3 Tagen ist alles unbegrenzt (einmal pro Gerät). Danach sind insgesamt 5 Nutzungen pro Woche gratis: Segmentbogen, 2D-Versatz und PDF/DXF-Export zusammen. Skizzieren, Bearbeiten und die Formstücktabelle verbrauchen keine Nutzung.'],
-      ['Pro', 'Hebt das Wochenlimit auf. Verfügbare Optionen und lokale Preise zeigt Google Play beim Upgrade. Keine Werbung.'],
+      ['Pro', 'Hebt das Wochenlimit auf und öffnet die 3D-Prüfung der Skizze sowie weitere Zeichnungsseiten (bis zu 10). Monats- oder Jahresabo oder einmaliger Dauerkauf; den lokalen Preis zeigt Google Play. Keine Werbung.'],
     ],
     note: 'Die Nutzungen werden jeden Montag um 00:00 Uhr Ortszeit zurückgesetzt. Kostenlose PDFs ohne Wasserzeichen.',
     uh: 'Wobei es hilft',
@@ -185,7 +185,7 @@ const T = {
     ah: 'Gratuit et Pro',
     a: [
       ['Gratuit', 'Tout est illimité pendant les 3 premiers jours (une fois par appareil). Ensuite, 5 utilisations gratuites par semaine au total pour le coude à segments, les décalages 2D et l’export PDF/DXF. Dessiner, modifier un isométrique et consulter le tableau des raccords ne consomment rien.'],
-      ['Pro', 'Supprime la limite hebdomadaire. Les offres disponibles et le prix local s’affichent dans Google Play. Sans publicité.'],
+      ['Pro', 'Supprime la limite hebdomadaire et ouvre la vérification 3D du croquis et des pages de dessin supplémentaires (jusqu’à 10). Abonnement mensuel ou annuel, ou achat unique à vie ; le prix local s’affiche dans Google Play. Sans publicité.'],
     ],
     note: 'Les utilisations sont remises à zéro chaque lundi à 00:00, heure locale. Les PDF gratuits sont sans filigrane.',
     uh: 'Où elle aide',
@@ -221,7 +221,7 @@ const T = {
     ah: 'Gratis dan Pro',
     a: [
       ['Gratis', 'Semua fitur tanpa batas selama 3 hari pertama (sekali per perangkat). Setelah itu total 5 kali gratis per minggu untuk elbow miter, offset 2D dan ekspor PDF/DXF. Menggambar, mengedit isometrik dan melihat tabel fitting tidak mengurangi kuota.'],
-      ['Pro', 'Menghapus batas mingguan. Pilihan paket dan harga lokal ditampilkan di Google Play. Tanpa iklan.'],
+      ['Pro', 'Menghapus batas mingguan serta membuka cek 3D sketsa dan halaman gambar tambahan (hingga 10). Langganan bulanan atau tahunan, atau sekali bayar seumur hidup; harga lokal ditampilkan di Google Play. Tanpa iklan.'],
     ],
     note: 'Kuota direset setiap Senin pukul 00:00 waktu setempat. PDF gratis tanpa watermark.',
     uh: 'Kapan berguna',
